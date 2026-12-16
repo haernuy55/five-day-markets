@@ -1168,7 +1168,7 @@ if (config.runsInWidget) {
     var list=MK.filter(function(m){return inRegion(m)&&m.dows.indexOf(dow)>=0;});
     list.sort(function(a,b){return (b.feat-a.feat)||(b.stores-a.stores)||a.name.localeCompare(b.name,'ko');});
     var head=document.getElementById('dayHead');
-    head.innerHTML='<span class="d">'+d.getMonth()+'월 '+d.getDate()+'일 <span class="dim">('+WEEK[d.getDay()]+')</span></span>'+
+    head.innerHTML='<span class="d">'+(d.getMonth()+1)+'월 '+d.getDate()+'일 <span class="dim">('+WEEK[d.getDay()]+')</span></span>'+
       '<span class="c">'+CYC[dow]+'장 · <span class="num">'+list.length+'</span>곳</span>';
     var show=state.dayAll?list:list.slice(0,12);
     var s=show.map(function(m){
