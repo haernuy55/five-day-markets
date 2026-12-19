@@ -1,0 +1,1117 @@
+{
+ "schema": 1,
+ "title": "제철 과채 도매시세",
+ "updated_at": "2026-12-19T20:05:26+09:00",
+ "price_date": "2026-12-18",
+ "prev_date": "2026-12-17",
+ "disclaimer": "공영도매시장 경락가 기준 · 소매·납품 가격은 별도",
+ "source_notes": {
+  "garak": "서울시농수산식품공사 가락시장 종합시황정보 · 품목별 가격(경매제) 2026-12-18 확정 자료. 등급(특·상·보통·하)은 경락가를 높은 순으로 물량 비중 5%·35%·40%·20%로 나눈 구간 평균이며, 표에는 통상 기준가로 쓰는 '상' 등급을 싣습니다.",
+  "guri": "구리농수산물공사 실시간 가격정보(2026-12-18 경락 집계). 같은 품목·규격의 낙찰 건을 수량으로 가중 평균한 전체 등급 값이며, 등급 표기는 출하자 표기 기준입니다.",
+  "unit_note": "가격은 표시된 규격 1단위(상자·망·단) 기준입니다. 가락과 구리는 규격·등급 집계 방식이 달라 같은 품목이라도 금액이 다를 수 있습니다."
+ },
+ "sources": [
+  {
+   "name": "가락시장 유통정보 · 품목별 가격",
+   "url": "https://www.garak.co.kr/youtong/G1000398/dashboard/typePrice.do"
+  },
+  {
+   "name": "가락시장",
+   "url": "https://www.garak.co.kr/"
+  },
+  {
+   "name": "구리농수산물공사 실시간 경락정보",
+   "url": "https://www.gamaco.co.kr/realTime/realTimeAuction/main"
+  },
+  {
+   "name": "구리농수산물공사",
+   "url": "https://www.gamaco.co.kr/"
+  }
+ ],
+ "items": [
+  {
+   "id": "garak-citrus",
+   "category": "국산 과일",
+   "name": "감귤",
+   "market": "가락시장",
+   "grade": "상",
+   "unit": "5kg 상자",
+   "price": 14201,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 13298,
+   "change_amount": 903,
+   "change_pct": 6.8,
+   "low": 11500,
+   "high": 19000,
+   "variety_note": "온주(노지) · 5kg 상자 기준. 3kg 상자 상 15,615원(-19.0%) · 10kg 상자 상 8,381원(+4.9%)",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 25083,
+     "prev_price": 27033,
+     "change_amount": -1950,
+     "change_pct": -7.2,
+     "low": 19000,
+     "high": 36000
+    },
+    {
+     "grade": "상",
+     "price": 14201,
+     "prev_price": 13298,
+     "change_amount": 903,
+     "change_pct": 6.8,
+     "low": 11500,
+     "high": 19000
+    },
+    {
+     "grade": "보통",
+     "price": 9106,
+     "prev_price": 8243,
+     "change_amount": 863,
+     "change_pct": 10.5,
+     "low": 7000,
+     "high": 11500
+    },
+    {
+     "grade": "하",
+     "price": 5877,
+     "prev_price": 4975,
+     "change_amount": 902,
+     "change_pct": 18.1,
+     "low": 2000,
+     "high": 7000
+    }
+   ]
+  },
+  {
+   "id": "guri-citrus",
+   "category": "국산 과일",
+   "name": "감귤",
+   "market": "구리시장",
+   "grade": "전체 등급",
+   "unit": "5kg 상자",
+   "price": 10167,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 9454,
+   "change_amount": 713,
+   "change_pct": 7.5,
+   "low": 3500,
+   "high": 31000,
+   "volume": 8152,
+   "volume_unit": "상자",
+   "variety_note": "조생귤 중심(가락은 온주)",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 10189,
+     "volume": 8085,
+     "low": 3500,
+     "high": 31000
+    },
+    {
+     "grade": "없음",
+     "price": 7530,
+     "volume": 67,
+     "low": 7000,
+     "high": 9000
+    }
+   ]
+  },
+  {
+   "id": "garak-strawberry",
+   "category": "국산 과일",
+   "name": "딸기",
+   "market": "가락시장",
+   "grade": "상",
+   "unit": "2kg 상자",
+   "price": 37120,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 33257,
+   "change_amount": 3863,
+   "change_pct": 11.6,
+   "low": 35000,
+   "high": 40000,
+   "variety_note": "설향 중심. 금실 2kg 상 49,105원(+1.1%) · 킹스베리 36,146원(보합) · 죽향 69,324원(보합)",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 45470,
+     "prev_price": 40596,
+     "change_amount": 4874,
+     "change_pct": 12.0,
+     "low": 40000,
+     "high": 65000
+    },
+    {
+     "grade": "상",
+     "price": 37120,
+     "prev_price": 33257,
+     "change_amount": 3863,
+     "change_pct": 11.6,
+     "low": 35000,
+     "high": 40000
+    },
+    {
+     "grade": "보통",
+     "price": 32648,
+     "prev_price": 30490,
+     "change_amount": 2158,
+     "change_pct": 7.1,
+     "low": 29000,
+     "high": 35000
+    },
+    {
+     "grade": "하",
+     "price": 22420,
+     "prev_price": 22735,
+     "change_amount": -315,
+     "change_pct": -1.4,
+     "low": 6000,
+     "high": 29000
+    }
+   ]
+  },
+  {
+   "id": "guri-strawberry",
+   "category": "국산 과일",
+   "name": "딸기",
+   "market": "구리시장",
+   "grade": "전체 등급",
+   "unit": "2kg 상자",
+   "price": 32396,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 31462,
+   "change_amount": 934,
+   "change_pct": 3.0,
+   "low": 1000,
+   "high": 55000,
+   "volume": 6802,
+   "volume_unit": "상자",
+   "variety_note": "설향(논산3호)",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 32396,
+     "volume": 6802,
+     "low": 1000,
+     "high": 55000
+    }
+   ]
+  },
+  {
+   "id": "garak-apple",
+   "category": "국산 과일",
+   "name": "사과",
+   "market": "가락시장",
+   "grade": "상",
+   "unit": "10kg 상자",
+   "price": 49968,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 48894,
+   "change_amount": 1074,
+   "change_pct": 2.2,
+   "low": 42000,
+   "high": 67000,
+   "variety_note": "부사 중심(전 품종 합산). 부사 10kg 상 56,082원(+12.6%) · 미시마 상 56,591원(+25.3%) · 감홍 52,250원(보합)",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 82860,
+     "prev_price": 87564,
+     "change_amount": -4704,
+     "change_pct": -5.4,
+     "low": 67000,
+     "high": 128000
+    },
+    {
+     "grade": "상",
+     "price": 49968,
+     "prev_price": 48894,
+     "change_amount": 1074,
+     "change_pct": 2.2,
+     "low": 42000,
+     "high": 67000
+    },
+    {
+     "grade": "보통",
+     "price": 32015,
+     "prev_price": 27931,
+     "change_amount": 4084,
+     "change_pct": 14.6,
+     "low": 22000,
+     "high": 42000
+    },
+    {
+     "grade": "하",
+     "price": 16735,
+     "prev_price": 14423,
+     "change_amount": 2312,
+     "change_pct": 16.0,
+     "low": 5000,
+     "high": 22000
+    }
+   ]
+  },
+  {
+   "id": "guri-apple",
+   "category": "국산 과일",
+   "name": "사과",
+   "market": "구리시장",
+   "grade": "전체 등급",
+   "unit": "10kg 상자",
+   "price": 35416,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 33769,
+   "change_amount": 1647,
+   "change_pct": 4.9,
+   "low": 6000,
+   "high": 100000,
+   "volume": 2436,
+   "volume_unit": "상자",
+   "variety_note": "부사·미시마·미안마·후지후브락스·로얄부사 등 품종 전체",
+   "grades": [
+    {
+     "grade": "없음",
+     "price": 33003,
+     "volume": 1326,
+     "low": 7000,
+     "high": 100000
+    },
+    {
+     "grade": "특",
+     "price": 38299,
+     "volume": 1110,
+     "low": 6000,
+     "high": 92000
+    }
+   ]
+  },
+  {
+   "id": "garak-pear",
+   "category": "국산 과일",
+   "name": "배",
+   "market": "가락시장",
+   "grade": "상",
+   "unit": "15kg 상자",
+   "price": 59414,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 55623,
+   "change_amount": 3791,
+   "change_pct": 6.8,
+   "low": 45000,
+   "high": 81000,
+   "variety_note": "신고 15kg. 7.5kg 상자 상 45,854원(보합) · 원황 15kg 상 31,757원(보합) · 화산 31,411원(보합)",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 90324,
+     "prev_price": 80146,
+     "change_amount": 10178,
+     "change_pct": 12.7,
+     "low": 81000,
+     "high": 100000
+    },
+    {
+     "grade": "상",
+     "price": 59414,
+     "prev_price": 55623,
+     "change_amount": 3791,
+     "change_pct": 6.8,
+     "low": 45000,
+     "high": 81000
+    },
+    {
+     "grade": "보통",
+     "price": 36825,
+     "prev_price": 36652,
+     "change_amount": 173,
+     "change_pct": 0.5,
+     "low": 28000,
+     "high": 45000
+    },
+    {
+     "grade": "하",
+     "price": 21946,
+     "prev_price": 21313,
+     "change_amount": 633,
+     "change_pct": 3.0,
+     "low": 10000,
+     "high": 28000
+    }
+   ]
+  },
+  {
+   "id": "guri-pear",
+   "category": "국산 과일",
+   "name": "배",
+   "market": "구리시장",
+   "grade": "전체 등급",
+   "unit": "15kg 상자",
+   "price": 47166,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 28005,
+   "change_amount": 19161,
+   "change_pct": 68.4,
+   "low": 12000,
+   "high": 83000,
+   "volume": 620,
+   "volume_unit": "상자",
+   "variety_note": "신고 15kg · 전일 거래가 25상자뿐이라 등락은 참고용",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 47166,
+     "volume": 620,
+     "low": 12000,
+     "high": 83000
+    }
+   ]
+  },
+  {
+   "id": "garak-persimmon",
+   "category": "국산 과일",
+   "name": "단감",
+   "market": "가락시장",
+   "grade": "상",
+   "unit": "10kg 상자",
+   "price": 30333,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 32169,
+   "change_amount": -1836,
+   "change_pct": -5.7,
+   "low": 24000,
+   "high": 40000,
+   "variety_note": "부유 10kg. 상서 상 34,129원(보합) · 태추 28,889원(보합) · 송본 21,840원(보합)",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 46107,
+     "prev_price": 47083,
+     "change_amount": -976,
+     "change_pct": -2.1,
+     "low": 40000,
+     "high": 66000
+    },
+    {
+     "grade": "상",
+     "price": 30333,
+     "prev_price": 32169,
+     "change_amount": -1836,
+     "change_pct": -5.7,
+     "low": 24000,
+     "high": 40000
+    },
+    {
+     "grade": "보통",
+     "price": 17054,
+     "prev_price": 18503,
+     "change_amount": -1449,
+     "change_pct": -7.8,
+     "low": 12000,
+     "high": 24000
+    },
+    {
+     "grade": "하",
+     "price": 9381,
+     "prev_price": 9444,
+     "change_amount": -63,
+     "change_pct": -0.7,
+     "low": 3000,
+     "high": 12000
+    }
+   ]
+  },
+  {
+   "id": "guri-persimmon",
+   "category": "국산 과일",
+   "name": "단감",
+   "market": "구리시장",
+   "grade": "전체 등급",
+   "unit": "10kg 상자",
+   "price": 22160,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 23039,
+   "change_amount": -879,
+   "change_pct": -3.8,
+   "low": 3000,
+   "high": 60000,
+   "volume": 1745,
+   "volume_unit": "상자",
+   "variety_note": "부유 10kg",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 22160,
+     "volume": 1745,
+     "low": 3000,
+     "high": 60000
+    }
+   ]
+  },
+  {
+   "id": "garak-shine-muscat",
+   "category": "국산 과일",
+   "name": "샤인머스캣",
+   "market": "가락시장",
+   "grade": "상",
+   "unit": "2kg 상자",
+   "price": 8717,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 9081,
+   "change_amount": -364,
+   "change_pct": -4.0,
+   "low": 7500,
+   "high": 10000,
+   "variety_note": "2kg 상자. 4kg 상자 상 19,158원(+1.6%) · 거봉 2kg 상 11,712원(보합) · 캠벨얼리 7,202원(보합) · 12월 물량은 저장분",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 12524,
+     "prev_price": 12833,
+     "change_amount": -309,
+     "change_pct": -2.4,
+     "low": 10000,
+     "high": 20000
+    },
+    {
+     "grade": "상",
+     "price": 8717,
+     "prev_price": 9081,
+     "change_amount": -364,
+     "change_pct": -4.0,
+     "low": 7500,
+     "high": 10000
+    },
+    {
+     "grade": "보통",
+     "price": 6613,
+     "prev_price": 6838,
+     "change_amount": -225,
+     "change_pct": -3.3,
+     "low": 5000,
+     "high": 7500
+    },
+    {
+     "grade": "하",
+     "price": 4662,
+     "prev_price": 4957,
+     "change_amount": -295,
+     "change_pct": -6.0,
+     "low": 2000,
+     "high": 5000
+    }
+   ]
+  },
+  {
+   "id": "guri-shine-muscat",
+   "category": "국산 과일",
+   "name": "샤인머스캣",
+   "market": "구리시장",
+   "grade": "전체 등급",
+   "unit": "2kg 상자",
+   "price": 7785,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 8387,
+   "change_amount": -602,
+   "change_pct": -7.2,
+   "low": 3000,
+   "high": 11000,
+   "volume": 3794,
+   "volume_unit": "상자",
+   "variety_note": "2kg 상자",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 7785,
+     "volume": 3794,
+     "low": 3000,
+     "high": 11000
+    }
+   ]
+  },
+  {
+   "id": "garak-cabbage",
+   "category": "국산 채소",
+   "name": "배추",
+   "market": "가락시장",
+   "grade": "상",
+   "unit": "10kg 망대",
+   "price": 3865,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 3816,
+   "change_amount": 49,
+   "change_pct": 1.3,
+   "low": 3300,
+   "high": 4600,
+   "variety_note": "월동·김장배추 10kg 망대. 쌈배추 8kg 상 11,585원(+0.2%) · 배추얼갈이 8kg 상 15,589원(+16.2%) · 알배기배추 8kg 상 13,827원(+12.8%)",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 4732,
+     "prev_price": 4604,
+     "change_amount": 128,
+     "change_pct": 2.8,
+     "low": 4600,
+     "high": 4800
+    },
+    {
+     "grade": "상",
+     "price": 3865,
+     "prev_price": 3816,
+     "change_amount": 49,
+     "change_pct": 1.3,
+     "low": 3300,
+     "high": 4600
+    },
+    {
+     "grade": "중",
+     "price": 2765,
+     "prev_price": 2868,
+     "change_amount": -103,
+     "change_pct": -3.6,
+     "low": 2000,
+     "high": 3300
+    },
+    {
+     "grade": "하",
+     "price": 1749,
+     "prev_price": 2147,
+     "change_amount": -398,
+     "change_pct": -18.5,
+     "low": 1000,
+     "high": 2000
+    }
+   ]
+  },
+  {
+   "id": "guri-cabbage",
+   "category": "국산 채소",
+   "name": "배추",
+   "market": "구리시장",
+   "grade": "전체 등급",
+   "unit": "10kg 상자",
+   "price": 4247,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 4598,
+   "change_amount": -351,
+   "change_pct": -7.6,
+   "low": 3800,
+   "high": 5000,
+   "volume": 2011,
+   "volume_unit": "상자",
+   "variety_note": "김장(가을)배추 10kg",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 4450,
+     "volume": 1016,
+     "low": 3800,
+     "high": 5000
+    },
+    {
+     "grade": "없음",
+     "price": 4040,
+     "volume": 995,
+     "low": 4000,
+     "high": 4200
+    }
+   ]
+  },
+  {
+   "id": "garak-radish",
+   "category": "국산 채소",
+   "name": "무",
+   "market": "가락시장",
+   "grade": "상",
+   "unit": "20kg 상자",
+   "price": 11358,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 11397,
+   "change_amount": -39,
+   "change_pct": -0.3,
+   "low": 9600,
+   "high": 13800,
+   "variety_note": "월동무 20kg 상자. 다발무 10kg 상 2,728원(보합) · 열무 4kg 상 15,388원(-3.8%)",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 15279,
+     "prev_price": 13718,
+     "change_amount": 1561,
+     "change_pct": 11.4,
+     "low": 13800,
+     "high": 16000
+    },
+    {
+     "grade": "상",
+     "price": 11358,
+     "prev_price": 11397,
+     "change_amount": -39,
+     "change_pct": -0.3,
+     "low": 9600,
+     "high": 13800
+    },
+    {
+     "grade": "중",
+     "price": 7750,
+     "prev_price": 7722,
+     "change_amount": 28,
+     "change_pct": 0.4,
+     "low": 6000,
+     "high": 9600
+    },
+    {
+     "grade": "하",
+     "price": 4655,
+     "prev_price": 4321,
+     "change_amount": 334,
+     "change_pct": 7.7,
+     "low": 1500,
+     "high": 6000
+    }
+   ]
+  },
+  {
+   "id": "guri-radish",
+   "category": "국산 채소",
+   "name": "무",
+   "market": "구리시장",
+   "grade": "전체 등급",
+   "unit": "20kg 상자",
+   "price": 9120,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 9840,
+   "change_amount": -720,
+   "change_pct": -7.3,
+   "low": 5000,
+   "high": 14000,
+   "volume": 640,
+   "volume_unit": "상자",
+   "variety_note": "구리 품목명 '무기타'",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 9120,
+     "volume": 640,
+     "low": 5000,
+     "high": 14000
+    }
+   ]
+  },
+  {
+   "id": "garak-spinach",
+   "category": "국산 채소",
+   "name": "시금치",
+   "market": "가락시장",
+   "grade": "상",
+   "unit": "4kg 상자",
+   "price": 15494,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 16381,
+   "change_amount": -887,
+   "change_pct": -5.4,
+   "low": 13900,
+   "high": 17800,
+   "variety_note": "노지 겨울 4kg 상자. 500g 단 상 2,735원(-1.9%) · 포항초 500g 상 3,276원(+2.7%) · 섬초 8kg 상 96,887원(+3.2%)",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 18678,
+     "prev_price": 18806,
+     "change_amount": -128,
+     "change_pct": -0.7,
+     "low": 17800,
+     "high": 19600
+    },
+    {
+     "grade": "상",
+     "price": 15494,
+     "prev_price": 16381,
+     "change_amount": -887,
+     "change_pct": -5.4,
+     "low": 13900,
+     "high": 17800
+    },
+    {
+     "grade": "중",
+     "price": 13015,
+     "prev_price": 14417,
+     "change_amount": -1402,
+     "change_pct": -9.7,
+     "low": 12000,
+     "high": 13900
+    },
+    {
+     "grade": "하",
+     "price": 11093,
+     "prev_price": 12051,
+     "change_amount": -958,
+     "change_pct": -7.9,
+     "low": 6600,
+     "high": 12000
+    }
+   ]
+  },
+  {
+   "id": "guri-spinach",
+   "category": "국산 채소",
+   "name": "시금치",
+   "market": "구리시장",
+   "grade": "전체 등급",
+   "unit": "4kg 상자",
+   "price": 9202,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 10171,
+   "change_amount": -969,
+   "change_pct": -9.5,
+   "low": 1200,
+   "high": 18000,
+   "volume": 1525,
+   "volume_unit": "상자",
+   "variety_note": "시금치(일반) 4kg",
+   "grades": [
+    {
+     "grade": "없음",
+     "price": 8564,
+     "volume": 1139,
+     "low": 1200,
+     "high": 13500
+    },
+    {
+     "grade": "특",
+     "price": 11085,
+     "volume": 386,
+     "low": 7500,
+     "high": 18000
+    }
+   ]
+  },
+  {
+   "id": "garak-bomdong",
+   "category": "국산 채소",
+   "name": "봄동",
+   "market": "가락시장",
+   "grade": "상",
+   "unit": "15kg 상자",
+   "price": 25032,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 21732,
+   "change_amount": 3300,
+   "change_pct": 15.2,
+   "low": 23000,
+   "high": 29000,
+   "variety_note": "봄동배추 15kg 상자 · 특 등급 미산출(상·중·하만). 상 25,032원(+15.2%)·보통 21,526원(+9.9%)로 이틀째 올라 한파로 출하가 줄어든 영향",
+   "grades": [
+    {
+     "grade": "상",
+     "price": 25032,
+     "prev_price": 21732,
+     "change_amount": 3300,
+     "change_pct": 15.2,
+     "low": 23000,
+     "high": 29000
+    },
+    {
+     "grade": "중",
+     "price": 21526,
+     "prev_price": 19586,
+     "change_amount": 1940,
+     "change_pct": 9.9,
+     "low": 20000,
+     "high": 23000
+    },
+    {
+     "grade": "하",
+     "price": 17678,
+     "prev_price": 17778,
+     "change_amount": -100,
+     "change_pct": -0.6,
+     "low": 16000,
+     "high": 20000
+    }
+   ]
+  },
+  {
+   "id": "garak-green-onion",
+   "category": "국산 채소",
+   "name": "대파",
+   "market": "가락시장",
+   "grade": "상",
+   "unit": "1kg 단",
+   "price": 2239,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 2137,
+   "change_amount": 102,
+   "change_pct": 4.8,
+   "low": 2080,
+   "high": 2420,
+   "variety_note": "대파(일반) 1kg 단. 10kg단 상 22,387원(+4.7%) · 쪽파 10kg 상 33,858원(-6.7%) · 깐쪽파 57,004원(-12.1%)",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 2519,
+     "prev_price": 2499,
+     "change_amount": 20,
+     "change_pct": 0.8,
+     "low": 2420,
+     "high": 2600
+    },
+    {
+     "grade": "상",
+     "price": 2239,
+     "prev_price": 2137,
+     "change_amount": 102,
+     "change_pct": 4.8,
+     "low": 2080,
+     "high": 2420
+    },
+    {
+     "grade": "중",
+     "price": 1887,
+     "prev_price": 1830,
+     "change_amount": 57,
+     "change_pct": 3.1,
+     "low": 1730,
+     "high": 2080
+    },
+    {
+     "grade": "하",
+     "price": 1610,
+     "prev_price": 1588,
+     "change_amount": 22,
+     "change_pct": 1.4,
+     "low": 1200,
+     "high": 1730
+    }
+   ]
+  },
+  {
+   "id": "guri-green-onion",
+   "category": "국산 채소",
+   "name": "대파",
+   "market": "구리시장",
+   "grade": "전체 등급",
+   "unit": "1kg 단",
+   "price": 1802,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 1978,
+   "change_amount": -176,
+   "change_pct": -8.9,
+   "low": 600,
+   "high": 2460,
+   "volume": 11055,
+   "volume_unit": "단",
+   "variety_note": "대파(일반) 1kg 단",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 1802,
+     "volume": 11055,
+     "low": 600,
+     "high": 2460
+    }
+   ]
+  },
+  {
+   "id": "garak-zucchini",
+   "category": "국산 채소",
+   "name": "애호박",
+   "market": "가락시장",
+   "grade": "상",
+   "unit": "20개",
+   "price": 41045,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 38939,
+   "change_amount": 2106,
+   "change_pct": 5.4,
+   "low": 39000,
+   "high": 43000,
+   "variety_note": "조선 애호박 20개. 둥근 애호박 10kg 상 31,667원(보합) · 쥬키니호박 10kg 상 67,568원(+1.5%)",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 46284,
+     "prev_price": 43027,
+     "change_amount": 3257,
+     "change_pct": 7.6,
+     "low": 43500,
+     "high": 62000
+    },
+    {
+     "grade": "상",
+     "price": 41045,
+     "prev_price": 38939,
+     "change_amount": 2106,
+     "change_pct": 5.4,
+     "low": 39000,
+     "high": 43000
+    },
+    {
+     "grade": "중",
+     "price": 36476,
+     "prev_price": 34479,
+     "change_amount": 1997,
+     "change_pct": 5.8,
+     "low": 33000,
+     "high": 39000
+    },
+    {
+     "grade": "하",
+     "price": 27604,
+     "prev_price": 26855,
+     "change_amount": 749,
+     "change_pct": 2.8,
+     "low": 6500,
+     "high": 33000
+    }
+   ]
+  },
+  {
+   "id": "guri-zucchini",
+   "category": "국산 채소",
+   "name": "애호박",
+   "market": "구리시장",
+   "grade": "전체 등급",
+   "unit": "8kg 상자",
+   "price": 39728,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 37500,
+   "change_amount": 2228,
+   "change_pct": 5.9,
+   "low": 17500,
+   "high": 47000,
+   "volume": 1504,
+   "volume_unit": "상자",
+   "variety_note": "애호박 8kg 상자",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 40145,
+     "volume": 1260,
+     "low": 20000,
+     "high": 47000
+    },
+    {
+     "grade": "없음",
+     "price": 37578,
+     "volume": 244,
+     "low": 17500,
+     "high": 46000
+    }
+   ]
+  },
+  {
+   "id": "garak-cucumber",
+   "category": "국산 채소",
+   "name": "오이",
+   "market": "가락시장",
+   "grade": "상",
+   "unit": "50개",
+   "price": 82146,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 77674,
+   "change_amount": 4472,
+   "change_pct": 5.8,
+   "low": 73000,
+   "high": 94500,
+   "variety_note": "백다다기 50개. 100개 규격 상 143,250원(+8.6%) · 취청 50개 상 78,858원(+21.8%) · 가시 50개 상 17,756원(보합)",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 101590,
+     "prev_price": 97136,
+     "change_amount": 4454,
+     "change_pct": 4.6,
+     "low": 94500,
+     "high": 109000
+    },
+    {
+     "grade": "상",
+     "price": 82146,
+     "prev_price": 77674,
+     "change_amount": 4472,
+     "change_pct": 5.8,
+     "low": 73000,
+     "high": 94500
+    },
+    {
+     "grade": "중",
+     "price": 60821,
+     "prev_price": 56171,
+     "change_amount": 4650,
+     "change_pct": 8.3,
+     "low": 48000,
+     "high": 73000
+    },
+    {
+     "grade": "하",
+     "price": 37131,
+     "prev_price": 36537,
+     "change_amount": 594,
+     "change_pct": 1.6,
+     "low": 6500,
+     "high": 48000
+    }
+   ]
+  },
+  {
+   "id": "guri-cucumber",
+   "category": "국산 채소",
+   "name": "오이",
+   "market": "구리시장",
+   "grade": "전체 등급",
+   "unit": "10kg 상자",
+   "price": 56042,
+   "price_date": "2026-12-18",
+   "prev_date": "2026-12-17",
+   "prev_price": 64130,
+   "change_amount": -8088,
+   "change_pct": -12.6,
+   "low": 20000,
+   "high": 90000,
+   "volume": 1232,
+   "volume_unit": "상자",
+   "variety_note": "백다다기 10kg 상자(가락은 50개 단위)",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 56000,
+     "volume": 1193,
+     "low": 20000,
+     "high": 90000
+    },
+    {
+     "grade": "없음",
+     "price": 57332,
+     "volume": 39,
+     "low": 43000,
+     "high": 80000
+    }
+   ]
+  }
+ ]
+}
