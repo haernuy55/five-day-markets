@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>제철 과채 도매시세 | root.table_</title>
-<meta name="description" content="가락·구리 공영도매시장 공식 경락가로 보는 국산 제철 과일·채소 도매시세. 기준일 2026.12.18.">
+<meta name="description" content="가락·구리 공영도매시장 공식 경락가로 보는 국산 제철 과일·채소 도매시세와 농수산물 제철 도감. 기준일 2026.12.18.">
 <meta name="theme-color" content="#F6F4EF">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
@@ -650,6 +650,65 @@
     background: var(--accent);
   }
 
+  /* ── 제철 도감 (품종 공부) ── */
+  .vcard[data-group="국산 과일"], .vcard[data-group="국산 채소"] { --gc: var(--accent-deep); --gw: var(--accent-wash); }
+  .vcard[data-group="수산물"] { --gc: #335F6B; --gw: #E9F1F2; }
+  .vcard[data-group="수입 과일"], .vcard[data-group="수입 채소"] { --gc: #7B6340; --gw: #F4EEE1; }
+  .vcard[data-group] { border-left: 3px solid var(--gc); }
+  .vgroup {
+    flex: none; padding: 2px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700;
+    color: var(--gc); background: var(--gw); letter-spacing: 0; line-height: 1.5;
+  }
+  .vcard .card-name { row-gap: 4px; }
+  .vcard .vfact dt { width: 72px; }
+
+  .smonths {
+    display: flex; gap: 6px; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain;
+    padding: 4px 0 9px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .smonths::-webkit-scrollbar { display: none; }
+  .smonth {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 8px 12px;
+    cursor: pointer; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13.5px; font-weight: 650; letter-spacing: -0.03em; color: var(--muted); background: var(--card);
+    border: 1px solid var(--line); border-radius: 999px;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+  .smonth .c { font-size: 11.5px; font-weight: 600; color: var(--faint); }
+  .smonth .now { font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: -0.01em; }
+  .smonth.is-active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+  .smonth.is-active .c { color: #FFFFFF; opacity: 0.85; }
+  .smonth:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .subpill .sgn { font-size: 11.5px; font-weight: 600; color: var(--faint); letter-spacing: -0.02em; }
+  .subpill.is-active .sgn { color: var(--accent-deep); opacity: 0.8; }
+
+  .ssummary { margin: 2px 2px 12px; color: var(--muted); font-size: 13.5px; line-height: 1.6; word-break: keep-all; }
+  .ssummary b { color: var(--ink); font-weight: 700; }
+  .ssummary span { color: var(--faint); }
+
+  .sgsec { display: flex; flex-direction: column; }
+  .sgh { display: flex; align-items: center; gap: 8px; margin: 14px 2px 8px; color: var(--ink); font-size: 13.5px; font-weight: 750; letter-spacing: -0.01em; }
+  .sgh:first-child { margin-top: 0; }
+  .sgh .n { color: var(--faint); font-size: 12.5px; font-weight: 600; }
+  .sgh::after { content: ""; flex: 1; height: 1px; background: var(--line-soft); }
+  .sgcards { display: flex; flex-direction: column; gap: 12px; }
+
+  .vmrow { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; margin: 8px 0 0; }
+  .vmchip {
+    display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+    font-weight: 650; letter-spacing: -0.03em; color: var(--gc); background: var(--card); border: 1px solid var(--line);
+  }
+  .vmchip.now { color: #FFFFFF; background: var(--gc); border-color: var(--gc); }
+
+  .vtext { margin: 0; color: #4A4640; font-size: 13px; line-height: 1.72; word-break: keep-all; }
+  .vfaq { padding: 10px 12px; background: var(--bg); border: 1px solid var(--line-soft); border-radius: 10px; }
+  .vfaq p { margin: 0; font-size: 13px; line-height: 1.7; word-break: keep-all; color: #4A4640; }
+  .vfaq p + p { margin-top: 5px; }
+  .vfaq .q { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .vfaq b { font-weight: 750; color: var(--ink); }
+
   /* ── Footer ── */
   .foot {
     margin-top: 30px;
@@ -777,9 +836,11 @@
         <li><a href="https://www.garak.co.kr/" target="_blank" rel="noopener noreferrer">가락시장 · 서울시농수산식품공사</a></li>
         <li><a href="https://www.gamaco.co.kr/realTime/realTimeAuction/main" target="_blank" rel="noopener noreferrer">구리농수산물공사 · 실시간 경락정보</a></li>
         <li><a href="https://www.gamaco.co.kr/" target="_blank" rel="noopener noreferrer">구리농수산물공사</a></li>
+        <li><a href="https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=64389&menuSeq=1011&searchCategory=16" target="_blank" rel="noopener noreferrer">해양수산부 · 수산자원의 금어기·금지체장 기준</a></li>
+        <li><a href="https://www.law.go.kr/LS/lsInfoR.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20260701&amp;lsiSeq=287151" target="_blank" rel="noopener noreferrer">국가법령정보센터 · 수산자원관리법 시행령</a></li>
       </ul>
 
-      <p class="method">가락시장 등급(특·상·보통·하)은 그날 경락가를 높은 순으로 물량 비중 5%·35%·40%·20%로 나눈 구간 평균이며, 표에는 통상 기준가로 쓰는 ‘상’ 등급을 싣습니다. 구리시장은 같은 품목·규격의 전체 낙찰을 수량으로 가중 평균한 값입니다. 두 시장은 규격과 등급 집계 방식이 달라 같은 품목이라도 금액이 다를 수 있습니다.<br>품종 공부의 품종·산지·출하 시기·고르는 법은 유통 일반 정보이며 해마다 2~4주씩 달라집니다.</p>
+      <p class="method">가락시장 등급(특·상·보통·하)은 그날 경락가를 높은 순으로 물량 비중 5%·35%·40%·20%로 나눈 구간 평균이며, 표에는 통상 기준가로 쓰는 ‘상’ 등급을 싣습니다. 구리시장은 같은 품목·규격의 전체 낙찰을 수량으로 가중 평균한 값입니다. 두 시장은 규격과 등급 집계 방식이 달라 같은 품목이라도 금액이 다를 수 있습니다.<br>품종 공부의 품종·산지·출하 시기·고르는 법·손질·보관법은 유통 일반 정보이며 해마다 2~4주씩 달라집니다. 수산물 금어기·금지체장은 수산자원관리법 시행령 별표1·별표2(2026.7.1 시행)와 해양수산부 고시 기준이고, ‘이하’는 그 크기와 같아도 잡을 수 없다는 뜻입니다. 시·도 고시와 마을어장(어촌계) 규칙은 따로 확인하세요.</p>
 
       <p class="copy">© root.table_</p>
     </footer>
@@ -797,8 +858,10 @@
   var board = document.getElementById('board');
   var basisEl = document.getElementById('basisDate');
   var buttons = Array.prototype.slice.call(document.querySelectorAll('.pill'));
-  var STUDY_GROUPS = ['국산 과일', '국산 채소', '수입 과일', '수입 채소'];
-  var state = { items: [], varieties: [], filter: 'all', studyGroup: '국산 과일' };
+  var STUDY_GROUPS = ['국산 과일', '국산 채소', '수산물', '수입 과일', '수입 채소'];
+  var STUDY_EMOJI = { '국산 과일': '🍎', '국산 채소': '🥬', '수산물': '🐟', '수입 과일': '🌍', '수입 채소': '🌍' };
+  var NOW_MONTH = new Date().getMonth() + 1;
+  var state = { items: [], varieties: [], filter: 'all', studyGroup: '전체', studyMonth: NOW_MONTH };
 
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
@@ -924,12 +987,39 @@
     '</li>';
   }
 
+  function hasMonth(v, m) {
+    return Object.prototype.toString.call(v.months) === '[object Array]' && v.months.indexOf(m) >= 0;
+  }
+
+  function monthsLabel(months) {
+    if (Object.prototype.toString.call(months) !== '[object Array]' || !months.length) return '';
+    if (months.length >= 12) return '연중';
+    var runs = [];
+    var s = months[0], p = months[0];
+    for (var i = 1; i < months.length; i++) {
+      var m = months[i], exp = p === 12 ? 1 : p + 1;
+      if (m === exp) { p = m; continue; }
+      runs.push([s, p]); s = m; p = m;
+    }
+    runs.push([s, p]);
+    return runs.map(function (r) { return r[0] === r[1] ? r[0] + '월' : r[0] + '~' + r[1] + '월'; }).join('·');
+  }
+
   function studyCardHTML(v) {
+    var isImport = v.kind === 'import';
+    var isSea = v.kind === 'seafood';
     var facts = '';
-    if (v.kind === 'import') {
+    if (isImport) {
       var places = (v.origins || []).map(function (o) { return o.place; }).join(' · ');
+      facts += factRow('제철', monthsLabel(v.months));
       facts += factRow('주요 산지', places);
       facts += factRow('맛·특징', v.taste);
+    } else if (isSea) {
+      facts += factRow('제철', v.season);
+      facts += factRow('주산지', v.region);
+      facts += factRow('맛·특징', v.taste);
+      facts += factRow('유통·형태', v.method);
+      facts += factRow('금어기·체장', v.closed_season);
     } else {
       facts += factRow('출하 시기', v.season);
       facts += factRow('주산지', v.region);
@@ -945,24 +1035,38 @@
         '<ul class="var-list">' + originRows.map(varItemHTML).join('') + '</ul></div>';
     }
     if ((v.vars || []).length) {
-      sections += '<div class="vsection"><h3 class="vsection-title">주요 품종</h3>' +
+      var vtitle = isSea ? '종류·품종 차이' : (isImport ? '주요 품종' : '주요 품종 비교');
+      sections += '<div class="vsection"><h3 class="vsection-title">' + vtitle + '</h3>' +
         '<ul class="var-list">' + v.vars.map(varItemHTML).join('') + '</ul></div>';
     }
     if ((v.picks || []).length) {
-      sections += '<div class="vsection"><h3 class="vsection-title">좋은 상품 고르는 법</h3>' +
+      sections += '<div class="vsection"><h3 class="vsection-title">고르는 법</h3>' +
         '<ul class="pick-list">' + v.picks.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>';
     }
+    if (v.prep) {
+      sections += '<div class="vsection"><h3 class="vsection-title">손질법</h3><p class="vtext">' + esc(v.prep) + '</p></div>';
+    }
+    if (v.storage) {
+      sections += '<div class="vsection"><h3 class="vsection-title">보관법</h3><p class="vtext">' + esc(v.storage) + '</p></div>';
+    }
+    if (v.faq && v.faq.q) {
+      sections += '<div class="vsection"><h3 class="vsection-title">궁금증 Q&amp;A</h3>' +
+        '<div class="vfaq"><p class="q"><b>Q.</b> ' + esc(v.faq.q) + '</p><p><b>A.</b> ' + esc(v.faq.a) + '</p></div></div>';
+    }
 
-    var summaryLabel = v.kind === 'import' ? '산지별 시기 · 품종 비교 · 고르는 법' : '품종 비교 · 고르는 법';
-    return '<article class="card vcard">' +
+    var isNow = hasMonth(v, NOW_MONTH);
+    var mlabel = monthsLabel(v.months);
+    return '<article class="card vcard" data-group="' + esc(v.group) + '" data-kind="' + esc(v.kind) + '">' +
       '<header class="card-head">' +
         '<h2 class="card-name"><span class="vemoji" aria-hidden="true">' + esc(v.emoji) + '</span>' + esc(v.name) + '</h2>' +
-        '<span class="cat">' + esc(v.group) + '</span>' +
+        '<span class="vgroup">' + esc(v.group) + '</span>' +
       '</header>' +
       (v.sub ? '<p class="vsub">' + esc(v.sub) + '</p>' : '') +
+      '<div class="vmrow">' + (isNow ? '<span class="vmchip now">' + NOW_MONTH + '월 제철</span>' : '') +
+        (mlabel ? '<span class="vmchip">' + esc(mlabel) + '</span>' : '') + '</div>' +
       '<dl class="vfacts">' + facts + '</dl>' +
       '<details class="more">' +
-        '<summary><span>' + summaryLabel + '</span><span class="toggle" aria-hidden="true"></span></summary>' +
+        '<summary><span>주요 품종 · 고르는 법 · 손질·보관 · Q&amp;A</span><span class="toggle" aria-hidden="true"></span></summary>' +
         '<div class="more-body"><section class="detail">' + sections + '</section></div>' +
       '</details>' +
     '</article>';
@@ -971,23 +1075,65 @@
   function renderStudy() {
     var all = state.varieties || [];
     if (!all.length) {
-      board.innerHTML = '<p class="state">품종 공부 자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>';
+      board.innerHTML = '<p class="state">제철 도감 자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>';
       return;
     }
     var groups = STUDY_GROUPS.filter(function (g) {
       return all.some(function (v) { return v.group === g; });
     });
-    if (groups.indexOf(state.studyGroup) < 0) state.studyGroup = groups[0];
-    var list = all.filter(function (v) { return v.group === state.studyGroup; });
-    var subnav = '<div class="study-subnav" role="group" aria-label="품종 분류">' +
-      groups.map(function (g) {
+    if (state.studyGroup !== '전체' && groups.indexOf(state.studyGroup) < 0) state.studyGroup = '전체';
+
+    var mCount = function (m) { return all.filter(function (v) { return hasMonth(v, m); }).length; };
+    var monthsHtml = '<div class="smonths" role="group" aria-label="월별 제철 필터">' +
+      '<button type="button" class="smonth' + (state.studyMonth === 0 ? ' is-active' : '') + '" data-sm="0" aria-pressed="' + (state.studyMonth === 0 ? 'true' : 'false') + '">전체<span class="c">' + all.length + '</span></button>';
+    for (var m = 1; m <= 12; m++) {
+      var on = state.studyMonth === m;
+      monthsHtml += '<button type="button" class="smonth' + (on ? ' is-active' : '') + '" data-sm="' + m + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        m + '월' + (m === NOW_MONTH ? '<span class="now">이번 달</span>' : '') + '<span class="c">' + mCount(m) + '</span></button>';
+    }
+    monthsHtml += '</div>';
+
+    var inMonth = all.filter(function (v) { return state.studyMonth === 0 || hasMonth(v, state.studyMonth); });
+    var subHtml = '<div class="study-subnav" role="group" aria-label="도감 분류">' +
+      ['전체'].concat(groups).map(function (g) {
+        var n = g === '전체' ? inMonth.length : inMonth.filter(function (v) { return v.group === g; }).length;
         var on = state.studyGroup === g;
-        return '<button type="button" class="subpill' + (on ? ' is-active' : '') + '" data-study="' + esc(g) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(g) + '</button>';
-      }).join('') +
-    '</div>';
-    board.innerHTML = '<p class="study-lead">품종·산지·출하 시기·고르는 법을 정리한 도감. 해마다 2~4주씩 달라질 수 있어요.</p>' +
-      subnav +
-      '<div class="vlist">' + list.map(studyCardHTML).join('') + '</div>';
+        return '<button type="button" class="subpill' + (on ? ' is-active' : '') + '" data-sg="' + esc(g) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          esc(g) + ' <span class="sgn">' + n + '</span></button>';
+      }).join('') + '</div>';
+
+    var list = inMonth.filter(function (v) { return state.studyGroup === '전체' || v.group === state.studyGroup; });
+    var mText = state.studyMonth === 0 ? '전체' : state.studyMonth + '월 제철';
+    var gText = state.studyGroup === '전체' ? '전체' : state.studyGroup;
+    var breakdown = groups.map(function (g) {
+      return g + ' ' + list.filter(function (v) { return v.group === g; }).length;
+    }).join(' · ');
+    var summary = '<p class="ssummary" aria-live="polite"><b>' + esc(mText) + ' · ' + esc(gText) + ' ' + list.length + '종</b>' +
+      (state.studyGroup === '전체' ? ' <span>(' + esc(breakdown) + ')</span>' : '') + '</p>';
+
+    var listHtml;
+    if (!list.length) {
+      listHtml = '<p class="state">이 달·이 분류에 해당하는 품목이 없어요. 다른 달이나 분류를 골라 주세요.</p>';
+    } else if (state.studyGroup === '전체') {
+      listHtml = groups.map(function (g) {
+        var arr = list.filter(function (v) { return v.group === g; });
+        if (!arr.length) return '';
+        return '<section class="sgsec" aria-label="' + esc(g) + '"><p class="sgh"><span>' + STUDY_EMOJI[g] + ' ' + esc(g) + '</span><span class="n">' + arr.length + '종</span></p>' +
+          '<div class="sgcards">' + arr.map(studyCardHTML).join('') + '</div></section>';
+      }).join('');
+    } else {
+      listHtml = '<div class="sgcards">' + list.map(studyCardHTML).join('') + '</div>';
+    }
+
+    board.innerHTML = '<p class="study-lead">농수산물 제철 도감 — 국산 과일·채소 13종, 수산물 10종, 수입 과채 17종의 제철 시기·고르는 법·손질·보관법과 궁금증을 정리했습니다. 달을 누르면 그 달에 제철인 품목을 한 번에 보고, 분류로 좁혀 볼 수 있어요.</p>' +
+      monthsHtml + subHtml + summary + listHtml;
+
+    var mbar = board.querySelector('.smonths');
+    var mact = mbar && mbar.querySelector('.smonth.is-active');
+    if (mbar && mact && mbar.clientWidth) {
+      var mr = mact.getBoundingClientRect(), mb = mbar.getBoundingClientRect();
+      mbar.scrollLeft = Math.max(0, (mr.left - mb.left + mbar.scrollLeft) - (mbar.clientWidth - mr.width) / 2);
+    }
   }
 
   function render() {
@@ -1019,7 +1165,7 @@
   buttons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       state.filter = btn.getAttribute('data-filter') || 'all';
-      if (state.filter === 'study') state.studyGroup = '국산 과일';
+      if (state.filter === 'study') state.studyGroup = '전체';
       buttons.forEach(function (b) {
         var on = b === btn;
         b.classList.toggle('is-active', on);
@@ -1030,10 +1176,19 @@
   });
 
   board.addEventListener('click', function (ev) {
-    var el = ev.target && ev.target.closest ? ev.target.closest('.subpill') : null;
-    if (!el) return;
-    state.studyGroup = el.getAttribute('data-study') || state.studyGroup;
-    renderStudy();
+    if (!ev.target || !ev.target.closest) return;
+    var gEl = ev.target.closest('[data-sg]');
+    if (gEl) {
+      state.studyGroup = gEl.getAttribute('data-sg') || '전체';
+      renderStudy();
+      return;
+    }
+    var mEl = ev.target.closest('[data-sm]');
+    if (mEl) {
+      state.studyMonth = Number(mEl.getAttribute('data-sm'));
+      if (state.studyMonth !== 0) state.studyGroup = '전체';
+      renderStudy();
+    }
   });
 
   fetch('./data.json', { cache: 'no-store' })
