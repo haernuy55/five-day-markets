@@ -663,8 +663,10 @@
   .vcard .vfact dt { width: 72px; }
 
   .smonths {
+    position: sticky; top: var(--filterh, 58px); z-index: 4;
     display: flex; gap: 6px; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain;
-    padding: 4px 0 9px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    padding: 6px 0 8px; margin: 0; background: var(--bg);
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
   }
   .smonths::-webkit-scrollbar { display: none; }
   .smonth {
@@ -1190,6 +1192,13 @@
       renderStudy();
     }
   });
+
+  var filtersEl = document.querySelector('.filters');
+  function syncFilterH() {
+    if (filtersEl) document.documentElement.style.setProperty('--filterh', filtersEl.offsetHeight + 'px');
+  }
+  syncFilterH();
+  window.addEventListener('resize', syncFilterH);
 
   fetch('./data.json', { cache: 'no-store' })
     .then(function (res) {
