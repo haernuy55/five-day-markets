@@ -151,7 +151,7 @@
     z-index: 5;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     margin: 0 -4px 4px;
     padding: 12px 4px 12px;
     background: var(--bg);
@@ -164,9 +164,9 @@
     background: var(--card);
     color: var(--ink);
     border-radius: 999px;
-    padding: 9px 16px;
+    padding: 9px 12px;
     font: inherit;
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 650;
     line-height: 1.2;
     letter-spacing: -0.01em;
@@ -477,6 +477,179 @@
     word-break: keep-all;
   }
 
+  /* ── 품종 공부 ── */
+  .board.is-study { gap: 10px; }
+
+  .study-lead {
+    margin: 2px 2px 0;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.65;
+    word-break: keep-all;
+  }
+
+  .study-subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0;
+  }
+
+  .subpill {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .subpill.is-active {
+    background: var(--accent-wash);
+    border-color: #BFC9B8;
+    color: var(--accent-deep);
+    font-weight: 700;
+  }
+
+  .subpill:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .vlist {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .vcard { padding-bottom: 4px; }
+
+  .vcard .card-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .vemoji { font-size: 20px; line-height: 1; }
+
+  .vsub {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+
+  .vfacts {
+    margin: 10px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .vfact {
+    display: flex;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 13.5px;
+    line-height: 1.62;
+    word-break: keep-all;
+  }
+
+  .vfact dt {
+    flex: none;
+    width: 58px;
+    padding-top: 1px;
+    color: var(--faint);
+    font-size: 12.5px;
+    font-weight: 650;
+    letter-spacing: 0;
+  }
+
+  .vfact dd {
+    margin: 0;
+    color: #4A4640;
+  }
+
+  .vsection + .vsection {
+    margin-top: 14px;
+    padding-top: 13px;
+    border-top: 1px solid #EFEAE0;
+  }
+
+  .vsection-title {
+    margin: 0 0 7px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: -0.01em;
+  }
+
+  .var-list,
+  .pick-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .var-item {
+    padding: 7px 0;
+    border-top: 1px solid #EFEAE0;
+    font-size: 13px;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+
+  .var-item:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .var-name {
+    display: block;
+    margin-bottom: 1px;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .var-period {
+    display: block;
+    margin-bottom: 1px;
+    color: var(--accent-deep);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .var-desc { color: #55514A; }
+
+  .pick-list li {
+    position: relative;
+    padding: 4px 0 4px 13px;
+    color: #55514A;
+    font-size: 13px;
+    line-height: 1.62;
+    word-break: keep-all;
+  }
+
+  .pick-list li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 12px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
   /* ── Footer ── */
   .foot {
     margin-top: 30px;
@@ -549,13 +722,14 @@
   @media (hover: hover) and (pointer: fine) {
     .pill:hover { border-color: #C9C2B3; }
     .pill.is-active:hover { border-color: var(--accent-deep); background: var(--accent-deep); }
+    .subpill:hover { border-color: #C9C2B3; }
     .card { transition: border-color 0.16s ease; }
     .back:hover { color: var(--ink); }
     .sources a:hover { color: var(--ink); }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .pill, .card { transition: none; }
+    .pill, .subpill, .card { transition: none; }
   }
 
   @media (max-width: 360px) {
@@ -563,6 +737,10 @@
     .card { padding-left: 14px; padding-right: 14px; }
     .q-price { font-size: 21px; }
     .hero h1 { font-size: 27px; }
+    .filters { gap: 5px; }
+    .pill { padding: 8px 10px; font-size: 13px; }
+    .study-subnav { gap: 4px; }
+    .subpill { padding: 6px 8px; font-size: 12.5px; }
   }
 </style>
 </head>
@@ -583,6 +761,7 @@
       <button type="button" class="pill is-active" data-filter="all" aria-pressed="true">전체</button>
       <button type="button" class="pill" data-filter="국산 과일" aria-pressed="false">국산 과일</button>
       <button type="button" class="pill" data-filter="국산 채소" aria-pressed="false">국산 채소</button>
+      <button type="button" class="pill" data-filter="study" aria-pressed="false">품종 공부</button>
     </nav>
 
     <section class="board" id="board" aria-live="polite">
@@ -600,7 +779,7 @@
         <li><a href="https://www.gamaco.co.kr/" target="_blank" rel="noopener noreferrer">구리농수산물공사</a></li>
       </ul>
 
-      <p class="method">가락시장 등급(특·상·보통·하)은 그날 경락가를 높은 순으로 물량 비중 5%·35%·40%·20%로 나눈 구간 평균이며, 표에는 통상 기준가로 쓰는 ‘상’ 등급을 싣습니다. 구리시장은 같은 품목·규격의 전체 낙찰을 수량으로 가중 평균한 값입니다. 두 시장은 규격과 등급 집계 방식이 달라 같은 품목이라도 금액이 다를 수 있습니다.</p>
+      <p class="method">가락시장 등급(특·상·보통·하)은 그날 경락가를 높은 순으로 물량 비중 5%·35%·40%·20%로 나눈 구간 평균이며, 표에는 통상 기준가로 쓰는 ‘상’ 등급을 싣습니다. 구리시장은 같은 품목·규격의 전체 낙찰을 수량으로 가중 평균한 값입니다. 두 시장은 규격과 등급 집계 방식이 달라 같은 품목이라도 금액이 다를 수 있습니다.<br>품종 공부의 품종·산지·출하 시기·고르는 법은 유통 일반 정보이며 해마다 2~4주씩 달라집니다.</p>
 
       <p class="copy">© root.table_</p>
     </footer>
@@ -618,7 +797,8 @@
   var board = document.getElementById('board');
   var basisEl = document.getElementById('basisDate');
   var buttons = Array.prototype.slice.call(document.querySelectorAll('.pill'));
-  var state = { items: [], filter: 'all' };
+  var STUDY_GROUPS = ['국산 과일', '국산 채소', '수입 과일', '수입 채소'];
+  var state = { items: [], varieties: [], filter: 'all', studyGroup: '국산 과일' };
 
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
@@ -731,7 +911,91 @@
     '</article>';
   }
 
+  function factRow(label, value) {
+    if (!value) return '';
+    return '<div class="vfact"><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd></div>';
+  }
+
+  function varItemHTML(item) {
+    return '<li class="var-item">' +
+      '<span class="var-name">' + esc(item.name) + '</span>' +
+      (item.period ? '<span class="var-period">' + esc(item.period) + '</span>' : '') +
+      (item.desc ? '<span class="var-desc">' + esc(item.desc) + '</span>' : '') +
+    '</li>';
+  }
+
+  function studyCardHTML(v) {
+    var facts = '';
+    if (v.kind === 'import') {
+      var places = (v.origins || []).map(function (o) { return o.place; }).join(' · ');
+      facts += factRow('주요 산지', places);
+      facts += factRow('맛·특징', v.taste);
+    } else {
+      facts += factRow('출하 시기', v.season);
+      facts += factRow('주산지', v.region);
+      facts += factRow('맛·특징', v.taste);
+    }
+
+    var sections = '';
+    if ((v.origins || []).length) {
+      var originRows = v.origins.map(function (o) {
+        return { name: o.place, period: o.period, desc: o.note };
+      });
+      sections += '<div class="vsection"><h3 class="vsection-title">산지별 출하 시기</h3>' +
+        '<ul class="var-list">' + originRows.map(varItemHTML).join('') + '</ul></div>';
+    }
+    if ((v.vars || []).length) {
+      sections += '<div class="vsection"><h3 class="vsection-title">주요 품종</h3>' +
+        '<ul class="var-list">' + v.vars.map(varItemHTML).join('') + '</ul></div>';
+    }
+    if ((v.picks || []).length) {
+      sections += '<div class="vsection"><h3 class="vsection-title">좋은 상품 고르는 법</h3>' +
+        '<ul class="pick-list">' + v.picks.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>';
+    }
+
+    var summaryLabel = v.kind === 'import' ? '산지별 시기 · 품종 비교 · 고르는 법' : '품종 비교 · 고르는 법';
+    return '<article class="card vcard">' +
+      '<header class="card-head">' +
+        '<h2 class="card-name"><span class="vemoji" aria-hidden="true">' + esc(v.emoji) + '</span>' + esc(v.name) + '</h2>' +
+        '<span class="cat">' + esc(v.group) + '</span>' +
+      '</header>' +
+      (v.sub ? '<p class="vsub">' + esc(v.sub) + '</p>' : '') +
+      '<dl class="vfacts">' + facts + '</dl>' +
+      '<details class="more">' +
+        '<summary><span>' + summaryLabel + '</span><span class="toggle" aria-hidden="true"></span></summary>' +
+        '<div class="more-body"><section class="detail">' + sections + '</section></div>' +
+      '</details>' +
+    '</article>';
+  }
+
+  function renderStudy() {
+    var all = state.varieties || [];
+    if (!all.length) {
+      board.innerHTML = '<p class="state">품종 공부 자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>';
+      return;
+    }
+    var groups = STUDY_GROUPS.filter(function (g) {
+      return all.some(function (v) { return v.group === g; });
+    });
+    if (groups.indexOf(state.studyGroup) < 0) state.studyGroup = groups[0];
+    var list = all.filter(function (v) { return v.group === state.studyGroup; });
+    var subnav = '<div class="study-subnav" role="group" aria-label="품종 분류">' +
+      groups.map(function (g) {
+        var on = state.studyGroup === g;
+        return '<button type="button" class="subpill' + (on ? ' is-active' : '') + '" data-study="' + esc(g) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(g) + '</button>';
+      }).join('') +
+    '</div>';
+    board.innerHTML = '<p class="study-lead">품종·산지·출하 시기·고르는 법을 정리한 도감. 해마다 2~4주씩 달라질 수 있어요.</p>' +
+      subnav +
+      '<div class="vlist">' + list.map(studyCardHTML).join('') + '</div>';
+  }
+
   function render() {
+    board.classList.toggle('is-study', state.filter === 'study');
+    if (state.filter === 'study') {
+      renderStudy();
+      return;
+    }
     var items = state.items.filter(function (item) {
       return state.filter === 'all' || item.category === state.filter;
     });
@@ -755,6 +1019,7 @@
   buttons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       state.filter = btn.getAttribute('data-filter') || 'all';
+      if (state.filter === 'study') state.studyGroup = '국산 과일';
       buttons.forEach(function (b) {
         var on = b === btn;
         b.classList.toggle('is-active', on);
@@ -764,6 +1029,13 @@
     });
   });
 
+  board.addEventListener('click', function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest('.subpill') : null;
+    if (!el) return;
+    state.studyGroup = el.getAttribute('data-study') || state.studyGroup;
+    renderStudy();
+  });
+
   fetch('./data.json', { cache: 'no-store' })
     .then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -771,6 +1043,7 @@
     })
     .then(function (data) {
       state.items = Array.isArray(data.items) ? data.items : [];
+      state.varieties = Array.isArray(data.varieties) ? data.varieties : [];
       if (data.price_date && basisEl) {
         var label = basisLabel(data.price_date);
         if (label) basisEl.textContent = label;
