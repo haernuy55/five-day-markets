@@ -136,9 +136,10 @@ main{padding-bottom:8px}
   text-align:center;font-size:13.5px;font-weight:700;color:var(--ink2);background:var(--paper)}
 
 /* find */
-.searchbar{display:flex;gap:8px;margin-top:4px}
-.searchbar input{flex:1 1 auto;min-width:0;background:var(--paper);border:1px solid var(--line2);border-radius:11px;
-  padding:12px 14px;font-size:15px;color:var(--ink);outline:none}
+.searchbar{display:flex;gap:8px;margin-top:4px;min-width:0;max-width:100%}
+.searchbar input{display:block;flex:1 1 auto;width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+  background:var(--paper);border:1px solid var(--line2);border-radius:11px;
+  padding:12px 14px;font-size:15px;color:var(--ink);outline:none;font-family:inherit}
 .searchbar input:focus{border-color:var(--ink2)}
 .fcount{font-size:12.5px;color:var(--muted);margin:10px 2px 2px;display:flex;justify-content:space-between;gap:10px}
 .mk{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
@@ -162,14 +163,17 @@ main{padding-bottom:8px}
 .emptybox{text-align:center;color:var(--muted);font-size:13.5px;padding:36px 10px}
 
 /* notes */
-.nform{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px}
-.field{margin-bottom:11px}
+.nform{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-width:0;max-width:100%}
+.fsec{min-width:0}
+.field{margin-bottom:11px;min-width:0;max-width:100%}
 .field label{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:5px}
-.field input,.field textarea{width:100%;background:var(--paper-2);border:1px solid var(--line2);border-radius:10px;
+.field input,.field textarea,.field select{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+  background:var(--paper-2);border:1px solid var(--line2);border-radius:10px;
   padding:11px 12px;font-size:15px;color:var(--ink);outline:none;font-family:inherit}
 .field textarea{min-height:74px;resize:vertical;line-height:1.55}
-.field input:focus,.field textarea:focus{border-color:var(--ink2)}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--ink2)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2>*{min-width:0;max-width:100%}
 .seg{display:flex;gap:8px}
 .seg button{flex:1 1 0;border:1px solid var(--line2);border-radius:10px;padding:10px;text-align:center;
   font-size:13.5px;font-weight:700;color:var(--ink2);background:var(--paper-2)}
@@ -196,7 +200,7 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0 20px;font
 footer a{border-bottom:1px solid var(--line2);color:var(--ink2)}
 .tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);
   padding:7px 0 calc(7px + env(safe-area-inset-bottom));z-index:20}
-.tabbar .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.tabbar .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0;font-size:11.5px;font-weight:700;color:var(--muted)}
 .tab .ic{font-size:17px;line-height:1}
 .tab[aria-selected="true"]{color:var(--clay)}
@@ -262,8 +266,14 @@ main{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 .ai-link:active{background:var(--clay-soft)}
 .fsec{border-top:1px solid var(--line);padding-top:12px;margin:4px 0 13px}
 .fsec-h{font-size:14.5px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);margin-bottom:9px}
-.field input[type=file]{padding:9px 10px;font-size:13.5px;background:var(--paper-2)}
-.field input[type=date]{min-height:44px}
+.field input[type=file]{padding:9px 10px;font-size:13.5px;background:var(--paper-2);width:100%;max-width:100%;min-width:0}
+/* iOS Safari·WebView는 <input type=date>의 네이티브 컨트롤 고유 너비를 그대로 써서
+   width:100%를 무시하고 카드 오른쪽 밖으로 넘친다. 네이티브 외형을 벗기고 폭을 100%로 고정한다. */
+.field input[type=date]{-webkit-appearance:none;appearance:none;display:block;
+  width:100%;max-width:100%;min-width:0;min-height:44px;text-align:center;line-height:1.5}
+.field input[type=date]::-webkit-date-and-time-value{text-align:center;min-width:0}
+.field input[type=date]::-webkit-datetime-edit{display:block;min-width:0;padding:0;text-align:center}
+.field input[type=date]:focus{text-align:center}
 .phint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
 .pgrid,.rec-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}
 .pcell{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;
@@ -318,6 +328,73 @@ main{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 .pwait{display:flex;align-items:center;justify-content:center;height:100%;font-size:11.5px;color:var(--muted);text-align:center;padding:4px}
 .pdrive{position:absolute;left:5px;bottom:5px;background:rgba(47,42,36,.76);color:#fff;border-radius:999px;
   padding:2px 7px;font-size:10.5px;font-weight:700;line-height:1.35}
+
+/* 파머스마켓 탭 */
+.fm-lede{font-size:13.5px;color:var(--ink2);line-height:1.62;margin:0 2px 12px}
+.fm-lede b{color:var(--ink);font-weight:700}
+.fmlist{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:620px){.fmlist{grid-template-columns:1fr 1fr}}
+.fmc{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 13px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column}
+.fmc-top{display:flex;gap:12px;align-items:flex-start}
+.fm-seal{flex:0 0 auto;width:56px;height:58px;border:1.5px solid var(--pine);border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--pine);
+  background:var(--pine-soft);box-shadow:inset 0 0 0 3px var(--paper)}
+.fm-seal .s1{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;line-height:1.1;letter-spacing:-0.02em}
+.fm-seal .s2{font-size:9.5px;letter-spacing:.06em;margin-top:3px;opacity:.88}
+.fmc-t{flex:1 1 auto;min-width:0}
+.fmc-t h3{font-size:17px;font-weight:800;line-height:1.35;letter-spacing:-0.03em}
+.fmc-sub{font-size:13px;color:var(--ink2);margin-top:3px;line-height:1.45}
+.fm-tag{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;margin-bottom:5px;
+  border:1px solid var(--line2);color:var(--ink2);background:var(--paper-2);white-space:nowrap}
+.fm-tag.soon{background:var(--clay);border-color:var(--clay);color:#fff}
+.fm-tag.season{color:var(--muted);border-style:dashed}
+.fm-feat{margin-top:10px;font-size:13.5px;color:var(--ink2);line-height:1.6}
+.fm-feat span{display:block}
+.fm-feat span::before{content:"· ";color:var(--clay)}
+.fm-note{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:6px}
+.fm-when{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line2);display:flex;flex-wrap:wrap;
+  gap:2px 10px;align-items:baseline}
+.fm-next{font-size:13px;color:var(--ink2);line-height:1.45}
+.fm-next b{color:var(--pine);font-weight:800}
+.fm-next b.hot{color:var(--clay)}
+.fm-hours{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted)}
+.fm-acts{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.fm-a{flex:1 1 0;min-width:0;text-align:center;font-size:13px;font-weight:700;color:var(--pine);background:var(--paper);
+  border:1px solid var(--pine);border-radius:10px;padding:10px 8px;line-height:1.3}
+.fm-a:active{background:var(--pine-soft)}
+.fm-a.rec{color:var(--ink2);border-color:var(--line2)}
+.fm-a.rec:active{background:var(--paper-2)}
+.fm-a.det::after{content:" ›";opacity:.55;font-weight:700}
+
+/* 파머스마켓 상세 정보 모달 */
+.fmsheet .wsheet-h h2{font-size:19px;line-height:1.32}
+.fm-head{margin-bottom:12px}
+.fm-head .wsub{margin-bottom:0}
+.fmdl{display:grid;grid-template-columns:auto 1fr;align-items:start;margin:0 0 12px;
+  border-top:1px solid var(--line)}
+.fmdl dt{font-size:12.5px;font-weight:800;color:var(--clay);padding:9px 12px 9px 0;
+  white-space:nowrap;border-bottom:1px solid var(--line);line-height:1.55}
+.fmdl dd{font-size:14px;color:var(--ink2);line-height:1.58;padding:9px 0;border-bottom:1px solid var(--line);
+  min-width:0;word-break:break-word}
+.fmdl dd ul{margin:0;padding:0;list-style:none}
+.fmdl dd li{position:relative;padding-left:11px}
+.fmdl dd li::before{content:"·";position:absolute;left:0;color:var(--clay)}
+.fm-note-box{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;margin-bottom:12px}
+.fm-note-box p{font-size:13px;color:var(--ink2);line-height:1.55;margin-top:3px}
+.fmlinkbox{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.fmlab{display:block;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.fmlink{display:block;font-size:15px;font-weight:800;color:var(--pine);line-height:1.42;
+  letter-spacing:-0.02em;margin-top:4px;word-break:break-all;min-height:24px}
+.fmlink:active{opacity:.66}
+.fmlink[aria-disabled="true"]{color:var(--muted);font-weight:700}
+.fmurl{display:block;width:100%;margin-top:8px;height:54px;resize:none;
+  background:var(--paper-2);border:1px solid var(--line2);border-radius:9px;padding:8px 9px;
+  font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.45;
+  color:var(--ink2);overflow:auto;-webkit-user-select:text;user-select:text;outline:none}
+.fmurl:focus{border-color:var(--ink2)}
+.fmcopy{margin-top:0}
 </style>
 </head>
 <body>
@@ -326,12 +403,12 @@ main{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
   <header class="top">
     <div class="top-row">
       <div class="top-t">
-        <p class="eyebrow">공공데이터포털 · 소상공인시장진흥공단</p>
-        <h1>전국 오일장 달력</h1>
+        <p class="eyebrow" id="hEyebrow">공공데이터포털 · 소상공인시장진흥공단</p>
+        <h1 id="hTitle">전국 오일장 달력</h1>
       </div>
       <button class="wbtn" id="wOpen" type="button" aria-haspopup="dialog" aria-controls="wModal" aria-expanded="false">📱 위젯 코드</button>
     </div>
-    <p class="lede">전국 <b class="num">379</b>곳의 오일장을 권역·장날·월별 달력으로.
+    <p class="lede" id="hLede">전국 <b class="num">379</b>곳의 오일장을 권역·장날·월별 달력으로.
        데이터 기준일 <b class="num">2026-11-09</b></p>
   </header>
 
@@ -388,6 +465,27 @@ main{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
       <div id="dayList"></div>
       <button class="morebtn" id="dayMore" hidden></button>
       <div class="note" id="dayNote"></div>
+    </div>
+  </section>
+
+  <!-- ───────────── 파머스마켓 ───────────── -->
+  <section id="view-fm" hidden>
+    <div class="sec">
+      <div class="sec-h">
+        <h2>국내 파머스마켓</h2>
+        <span class="side" id="fmcount">–</span>
+      </div>
+      <p class="fm-lede">농부와 요리사가 직접 서는 <b>직거래 장터</b>만 골랐어요. 다가오는 순서로 놓았고,
+        일정은 마켓이 공개한 공식 채널에서 확인한 값이에요.</p>
+      <div class="chips" role="group" aria-label="파머스마켓 권역 선택">
+        <button class="chip" data-fmregion="전체" aria-pressed="true">전체</button>
+        <button class="chip" data-fmregion="수도권" aria-pressed="false">수도권</button>
+        <button class="chip" data-fmregion="충청·강원" aria-pressed="false">충청·강원</button>
+        <button class="chip" data-fmregion="제주" aria-pressed="false">제주</button>
+      </div>
+      <div class="fmlist" id="fmlist"></div>
+      <div class="emptybox" id="fmempty" hidden>이 권역에 등록된 파머스마켓은 아직 없어요.</div>
+      <div class="note" id="fmnote"></div>
     </div>
   </section>
 
@@ -600,6 +698,7 @@ main{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 <nav class="tabbar" role="tablist" aria-label="화면 이동">
   <div class="in">
     <button class="tab" data-view="home" role="tab" aria-selected="true"><span class="ic">🏮</span>오일장</button>
+    <button class="tab" data-view="fm" role="tab" aria-selected="false"><span class="ic">🌾</span>파머스마켓</button>
     <button class="tab" data-view="find" role="tab" aria-selected="false"><span class="ic">🔍</span>찾기</button>
     <button class="tab" data-view="notes" role="tab" aria-selected="false"><span class="ic">📝</span>기록</button>
   </div>
@@ -1046,12 +1145,157 @@ if (config.runsInWidget) {
   </div>
 </div>
 
+<!-- 파머스마켓 상세 정보 모달 -->
+<div class="wmodal" id="fmModal" hidden>
+  <div class="wsheet fmsheet" role="dialog" aria-modal="true" aria-labelledby="fmTitle" tabindex="-1">
+    <div class="wsheet-h">
+      <h2 id="fmTitle">마켓 상세 정보</h2>
+      <button type="button" class="wclose" id="fmClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="fm-head">
+      <span class="fm-tag" id="fmKicker">–</span>
+      <p class="wsub" id="fmSub">–</p>
+    </div>
+    <dl class="fmdl">
+      <dt id="fmSchedK">일정</dt><dd id="fmSched">–</dd>
+      <dt id="fmHoursK">시간</dt><dd id="fmHours">–</dd>
+      <dt id="fmAddrK">주소</dt><dd id="fmAddr">–</dd>
+      <dt id="fmFeatK">특징</dt><dd id="fmFeat">–</dd>
+    </dl>
+    <div class="fm-note-box" id="fmNoteBox" hidden>
+      <span class="fmlab">덧붙임</span>
+      <p id="fmNoteText"></p>
+    </div>
+    <div class="fmlinkbox">
+      <span class="fmlab">공식 출처</span>
+      <a class="fmlink" id="fmLink" href="https://example.com" target="_blank" rel="noopener noreferrer">공식 링크</a>
+      <textarea class="fmurl" id="fmUrl" readonly rows="2" wrap="soft" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="공식 링크 주소"></textarea>
+    </div>
+    <button type="button" class="wcopy fmcopy" id="fmCopy">📋 링크 복사</button>
+    <div class="whint" id="fmHint" aria-live="polite">주소를 복사해 두면 나중에 붙여넣어 열 수 있어요.</div>
+  </div>
+</div>
+
+<!-- 국내 파머스마켓 데이터 — 이 JSON 블록만 갱신하면 파머스마켓 화면이 바뀝니다. -->
+<script type="application/json" id="fm-data">
+{
+  "updated": "2026-12-17",
+  "markets": [
+    {
+      "name": "문호리 리버마켓",
+      "region": "수도권",
+      "area": "경기 양평 · 서종면 북한강로 992",
+      "place": "경기도 양평군 서종면 북한강로 992",
+      "badge": "매주 주말",
+      "badge_kind": "weekly",
+      "weekdays": [6, 0],
+      "hours": "10:00~19:00",
+      "features": ["직접 농사짓고 만든 지역 농원·가공품", "상설 매일상회도 함께 열어요", "북한강변 야외 장터"],
+      "link": "https://www.threads.com/@river_market",
+      "link_label": "리버마켓 Threads"
+    },
+    {
+      "name": "과천 바로마켓",
+      "region": "수도권",
+      "area": "경기 과천 · 과천 경마공원",
+      "place": "경기도 과천시 경마공원대로 107 (과천 경마공원)",
+      "badge": "매주 화·수",
+      "badge_kind": "weekly",
+      "weekdays": [2, 3],
+      "hours": "10:00~17:00",
+      "features": ["전국 120여 농가가 참여", "전국 최대 규모 농축수산물 직거래장터", "한국마사회가 장소를 내줘요"],
+      "link": "https://baromarketgc.cafe24.com/",
+      "link_label": "바로마켓 홈페이지"
+    },
+    {
+      "name": "당진 농부시장 '당장'",
+      "region": "충청·강원",
+      "area": "충남 당진 · 당진시농업기술센터",
+      "place": "충남 당진시농업기술센터 온실",
+      "badge": "매월 셋째·넷째 토",
+      "badge_kind": "monthly",
+      "next_start": "2026-12-19",
+      "hours": "10:00~14:00",
+      "features": ["지역 소농이 직접 나와요", "표고·딸기·유러피언 채소·생들기름", "12월은 온실에서 개최"],
+      "link": "https://www.welfarehello.com/community/hometownNews/12%EC%9B%94%EC%97%94-%EC%84%B8-%EB%B2%88%EC%A7%B8-%ED%86%A0%EC%9A%94%EC%9D%BC-%EC%9A%B0%EB%A6%AC-%EB%8F%99%EB%84%A4-%EB%86%8D%EB%B6%80-%EB%A7%8C%EB%82%98%EB%8A%94-%EB%82%A0-%EB%8B%B9%EC%A7%84-%EB%86%8D%EB%B6%80%EC%8B%9C%EC%9E%A5-%EB%8B%B9%EC%9E%A5--421b0fdd-e41e-4107-8553-5abb19e50b8a",
+      "link_label": "당진시 소식"
+    },
+    {
+      "name": "제주 자연그대로 농민장터",
+      "region": "제주",
+      "area": "제주",
+      "place": "제주 (회차별 공지)",
+      "badge": "매주 토",
+      "badge_kind": "weekly",
+      "weekdays": [6],
+      "features": ["무제초제·무화학비료·무화학농약 3무 원칙", "생태농가만 서는 장", "제주 독립 농부시장"],
+      "link": "https://www.marcheat.net/stories/?bmode=view&idx=167932942",
+      "link_label": "소개 보기"
+    },
+    {
+      "name": "농부시장 마르쉐@",
+      "region": "수도권",
+      "area": "서울 · 목동 / 서울숲 / 국립극장 / 서교 / DDP",
+      "place": "서울 중구 퇴계로4길 25 4층 (사)농부시장 마르쉐",
+      "badge": "3~11월 월 1~2회",
+      "badge_kind": "season",
+      "seal": ["3-11", "시즌"],
+      "features": ["재생유기농업·자연농·토종작물 농부가 직접", "요리사·수공예가와 이야기하는 장", "소량 다품종 — 품목이 매번 달라요"],
+      "window_text": "정규장은 3~11월 · 회차 일정은 공식 일정표에서",
+      "note": "목동 오목공원 둘째 일 · 서울숲 첫째 토 · 국립극장 셋째 토 · 서교 채소시장 첫째 월",
+      "link": "https://www.marcheat.net/schedule",
+      "link_label": "마르쉐@ 공식 일정"
+    },
+    {
+      "name": "제주 올바른농부장",
+      "region": "제주",
+      "area": "제주 · 제주시 새활용센터 등",
+      "place": "제주시 새활용센터 등 (회차마다 달라요)",
+      "badge": "월 2~3회",
+      "badge_kind": "monthly",
+      "seal": ["월2~3", "회"],
+      "features": ["다품종 소량 친환경 농부 공동체", "셰프 팜투테이블 협업", "제주 농부시장포럼을 이끄는 곳"],
+      "window_text": "매월 둘째 일요일 중심 · 회차마다 장소가 달라요",
+      "link": "https://webzine.dsa.or.kr/?p=14617",
+      "link_label": "소개·인터뷰"
+    },
+    {
+      "name": "서울 서로장터 & 농부의 시장",
+      "region": "수도권",
+      "area": "서울 · 상일동 어울마당 / 뚝섬한강공원 / 양천 파리공원",
+      "place": "상일동 어울마당 · 뚝섬한강공원 · 양천 파리공원",
+      "badge": "3~7월 · 8~11월 주말",
+      "badge_kind": "season",
+      "seal": ["3-11", "시즌"],
+      "hours": "10:00~18:00",
+      "features": ["봄~가을 주말에 열리는 시즌 장터", "공원에서 농부를 만나는 자리", "서울시·자치구가 함께해요"],
+      "window_text": "3~11월 시즌형 · 지금은 시즌 밖이에요",
+      "link": "https://mediahub.seoul.go.kr/archives/2013795",
+      "link_label": "서울시 소개"
+    },
+    {
+      "name": "춘천시 농부의 장터",
+      "region": "충청·강원",
+      "area": "강원 춘천",
+      "place": "춘천 (회차별 공지)",
+      "badge": "3~11월 시즌",
+      "badge_kind": "season",
+      "seal": ["3-11", "시즌"],
+      "features": ["연 65회 · 52개 농가·가공업체", "춘천시가 여는 농부 직거래 장터"],
+      "window_text": "3~11월 시즌형 · 지금은 시즌 밖이에요",
+      "link": "http://www.seoulilbo.com/news/articleView.html?idxno=865790",
+      "link_label": "기사로 보기"
+    }
+  ]
+}
+</script>
+
 <script>(function(){
   var WEEK=['일','월','화','수','목','금','토'];
   var CYC={0:'5·10',1:'1·6',2:'2·7',3:'3·8',4:'4·9'};
   var today=new Date();
   var state={region:'전체',y:today.getFullYear(),m:today.getMonth()+1,sel:null,
-             sort:'stores',q:'',dayAll:false,featAll:false,noteSrc:'n',view:'home'};
+             sort:'stores',q:'',dayAll:false,featAll:false,noteSrc:'n',view:'home',fmRegion:'전체'};
 
   function pad(n){return n<10?'0'+n:''+n;}
   function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
@@ -1228,6 +1472,7 @@ if (config.runsInWidget) {
   function setView(v){
     state.view=v;
     document.getElementById('view-home').hidden=(v!=='home');
+    document.getElementById('view-fm').hidden=(v!=='fm');
     document.getElementById('view-find').hidden=(v!=='find');
     document.getElementById('view-notes').hidden=(v!=='notes');
     [].slice.call(document.querySelectorAll('.tab')).forEach(function(t){
@@ -1235,6 +1480,7 @@ if (config.runsInWidget) {
     });
     window.scrollTo(0,0);
     if(v==='notes') refreshRecords();
+    applyHeader(v);
   }
 
   function syncChips(){
@@ -1791,6 +2037,7 @@ if (config.runsInWidget) {
 
     var chip=t.closest('.chip');
     if(chip){
+      if(chip.hasAttribute('data-fmregion')){state.fmRegion=chip.getAttribute('data-fmregion');renderFM();return;}
       if(chip.hasAttribute('data-region')){state.region=chip.getAttribute('data-region');}
       if(chip.hasAttribute('data-sort')){state.sort=chip.getAttribute('data-sort');applySort();}
       syncChips();renderFeatured();renderCal();renderDay();renderFind();
@@ -1798,6 +2045,13 @@ if (config.runsInWidget) {
     }
     var open=t.closest('[data-open]');
     if(open){openMarket(open.getAttribute('data-open'));return;}
+
+    var fdet=t.closest('[data-fmdet]');
+    if(fdet){
+      var fdi=parseInt(fdet.getAttribute('data-fmdet'),10);
+      if(!isNaN(fdi)) fmModalOpen(fdi);
+      return;
+    }
 
     var noteBtn=t.closest('[data-note]');
     if(noteBtn){
@@ -2044,9 +2298,296 @@ if (config.runsInWidget) {
   });
   wta.addEventListener('focus',function(){ setTimeout(widgetSelectAll,30); });
   document.addEventListener('keydown',function(ev){
-    if((ev.key==='Escape'||ev.key==='Esc') && !wModal.hidden) widgetModalClose();
+    if(ev.key==='Escape'||ev.key==='Esc'){
+      if(!wModal.hidden) widgetModalClose();
+      if(fmModal&&!fmModal.hidden) fmModalClose();
+    }
   });
 
+
+  /* ---------- 파머스마켓 (위 FM_DATA JSON 블록만 갱신하면 화면이 바뀌어요) ---------- */
+  var FM=(function(){
+    var el=document.getElementById('fm-data');
+    if(!el) return {updated:'',markets:[]};
+    try{
+      var o=JSON.parse(el.textContent||'{}');
+      if(o&&Array.isArray(o.markets)) return o;
+    }catch(e){}
+    return {updated:'',markets:[]};
+  })();
+
+  function fmParse(s){
+    var p=String(s||'').split('-');
+    if(p.length!==3) return null;
+    var d=new Date(+p[0],+p[1]-1,+p[2]);
+    return isNaN(d.getTime())?null:d;
+  }
+  function fmDays(d){
+    var a=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    var b=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+    return Math.round((b-a)/86400000);
+  }
+  function fmWindow(m){
+    var w=null,i,d,e,k,n,wd;
+    if(m&&m.next_start){
+      d=fmParse(m.next_start);
+      if(d) w={start:d,end:fmParse(m.next_end)||d};
+    }else if(m&&Array.isArray(m.weekdays)&&m.weekdays.length){
+      wd=m.weekdays;
+      for(i=0;i<15&&!w;i++){
+        d=new Date(today.getFullYear(),today.getMonth(),today.getDate()+i);
+        if(wd.indexOf(d.getDay())<0) continue;
+        e=new Date(d);k=1;
+        while(k<wd.length){
+          n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+k);
+          if(wd.indexOf(n.getDay())<0) break;
+          e=n;k++;
+        }
+        w={start:d,end:e};
+      }
+    }
+    if(w&&fmDays(w.end)<0) return null;   // 지난 일정은 다음 조사에서 갱신
+    return w;
+  }
+  function fmRange(w){
+    var s=(w.start.getMonth()+1)+'/'+w.start.getDate();
+    if(w.start.getTime()===w.end.getTime()) return s;
+    if(w.start.getMonth()===w.end.getMonth()) return s+'~'+w.end.getDate();
+    return s+'~'+(w.end.getMonth()+1)+'/'+w.end.getDate();
+  }
+  function fmWhen(w){
+    var s=(w.start.getMonth()+1)+'/'+w.start.getDate()+'('+WEEK[w.start.getDay()]+')';
+    if(w.start.getTime()===w.end.getTime()) return s;
+    if(w.start.getMonth()===w.end.getMonth()) return s+'~'+w.end.getDate()+'('+WEEK[w.end.getDay()]+')';
+    return s+'~'+(w.end.getMonth()+1)+'/'+w.end.getDate()+'('+WEEK[w.end.getDay()]+')';
+  }
+  function fmSeal(m,w){
+    if(w) return [(w.start.getMonth()+1)+'/'+w.start.getDate(),WEEK[w.start.getDay()]];
+    var s=Array.isArray(m.seal)?m.seal:[];
+    return [s[0]||'–',s[1]||'장터'];
+  }
+  function fmWeekend(w){
+    var a=w.start.getDay(),b=w.end.getDay();
+    return a===0||a===6||b===0||b===6;
+  }
+  function fmTag(m,w,days){
+    if(w&&days<=7&&fmWeekend(w)) return {txt:'이번 주말 '+fmRange(w),cls:' soon'};
+    if(w&&days===0) return {txt:'오늘 '+fmRange(w),cls:' soon'};
+    return {txt:m.badge||'',cls:(m.badge_kind==='season')?' season':''};
+  }
+  function fmCard(x){
+    var m=x.m,w=x.w,tag=fmTag(m,w,x.days),seal=fmSeal(m,w),when;
+    var feat=(m.features||[]).slice(0,3).map(function(f){return '<span>'+esc(f)+'</span>';}).join('');
+    if(w){
+      var d=fmDays(w.start),hot=d<=2?' class="hot"':'';
+      var dlab=d===0?'오늘':(d===1?'내일':'D-'+d);
+      when='<span class="fm-next">다음 장 <b'+hot+'>'+esc(fmWhen(w))+'</b> <b'+hot+'>'+esc(dlab)+'</b></span>';
+    }else{
+      when='<span class="fm-next dim">'+esc(m.window_text||'다음 회차는 공식 공지에서 확인해 주세요')+'</span>';
+    }
+    return '<article class="fmc">'+
+      '<div class="fmc-top"><div class="fm-seal"><span class="s1">'+esc(seal[0])+'</span><span class="s2">'+esc(seal[1])+'</span></div>'+
+      '<div class="fmc-t">'+(tag.txt?'<span class="fm-tag'+tag.cls+'">'+esc(tag.txt)+'</span>':'')+
+      '<h3>'+esc(m.name)+'</h3><p class="fmc-sub">'+esc(m.area||'')+'</p></div></div>'+
+      (feat?'<div class="fm-feat">'+feat+'</div>':'')+
+      (m.note?'<p class="fm-note">'+esc(m.note)+'</p>':'')+
+      '<div class="fm-when">'+when+(m.hours?'<span class="fm-hours">'+esc(m.hours)+'</span>':'')+'</div>'+
+      '<div class="fm-acts"><button class="fm-a det" type="button" data-fmdet="'+x.i+'">📍 마켓 상세 정보</button>'+
+      '<button class="fm-a rec" type="button" data-note="'+esc(m.name)+'">📝 이 마켓 기록하기</button></div>'+
+      '</article>';
+  }
+  function renderFM(){
+    var box=document.getElementById('fmlist');
+    if(!box) return;
+    var list=FM.markets.map(function(m,i){
+      var w=fmWindow(m);
+      return {m:m,w:w,i:i,days:w?fmDays(w.start):9999};
+    });
+    list.sort(function(a,b){return (a.days-b.days)||(a.i-b.i);});
+    var reg=state.fmRegion;
+    var shown=list.filter(function(x){return reg==='전체'||x.m.region===reg;});
+    var soon=shown.filter(function(x){return x.days>=0&&x.days<=7;}).length;
+    var cnt=document.getElementById('fmcount');
+    if(cnt) cnt.textContent=shown.length+'곳'+(soon?' · 7일 안 '+soon+'곳':'');
+    var emp=document.getElementById('fmempty'); if(emp) emp.hidden=shown.length>0;
+    box.innerHTML=shown.map(fmCard).join('');
+    var nt=document.getElementById('fmnote');
+    if(nt){
+      nt.innerHTML='<b>일정 확인일 '+esc(FM.updated||'–')+'</b> · 각 마켓이 공개한 공식 채널에서 확인한 값이에요. '+
+        '비·행사·농번기로 바뀔 수 있으니 방문 전에 카드의 <b>📍 마켓 상세 정보</b>에서 공식 링크를 한 번 더 확인하세요.'+
+        '<br>공식 홈페이지가 없는 곳은 공개된 소개·기사 링크를 달았어요. 매월 28일에 다시 조사해 이 화면을 갱신해요.';
+    }
+    syncFM();
+  }
+  function syncFM(){
+    [].slice.call(document.querySelectorAll('.chip[data-fmregion]')).forEach(function(c){
+      c.setAttribute('aria-pressed',c.getAttribute('data-fmregion')===state.fmRegion?'true':'false');
+    });
+  }
+  function fmFillDatalist(){
+    var dl=document.getElementById('mkdl');
+    if(!dl) return;
+    var have={};
+    [].slice.call(dl.options).forEach(function(o){have[o.value]=1;});
+    FM.markets.forEach(function(m){
+      if(!m.name||have[m.name]) return;
+      var o=document.createElement('option');
+      o.value=m.name; o.textContent=m.name+' · 파머스마켓';
+      dl.appendChild(o); have[m.name]=1;
+    });
+  }
+  var HDR_BASE=null;
+
+  /* ---------- 파머스마켓 상세 정보 모달 (미니앱 안에서 바로 열려요) ---------- */
+  var fmModal=document.getElementById('fmModal'),
+      fmSheet=fmModal?fmModal.querySelector('.fmsheet'):null,
+      fmTitleEl=document.getElementById('fmTitle'),
+      fmKicker=document.getElementById('fmKicker'),
+      fmSubEl=document.getElementById('fmSub'),
+      fmNoteBox=document.getElementById('fmNoteBox'),
+      fmNoteText=document.getElementById('fmNoteText'),
+      fmLinkEl=document.getElementById('fmLink'),
+      fmUrlEl=document.getElementById('fmUrl'),
+      fmCopyBtn=document.getElementById('fmCopy'),
+      fmCloseBtn=document.getElementById('fmClose'),
+      fmHintEl=document.getElementById('fmHint'),
+      fmFromBtn=null;
+  var FM_HINT='주소를 복사해 두면 나중에 붙여넣어 열 수 있어요.';
+  var fmCur={name:'',url:''};
+
+  function fmScheduleText(m){
+    var w=fmWindow(m);
+    if(!w) return m.window_text||'다음 회차는 공식 공지에서 확인해 주세요';
+    var d=fmDays(w.start);
+    var dlab=d===0?'오늘':(d===1?'내일':'D-'+d);
+    return '다음 장 '+fmWhen(w)+' · '+dlab;
+  }
+  function fmRow(kId,ddId,html){
+    var dt=document.getElementById(kId),dd=document.getElementById(ddId);
+    var has=!!(html&&String(html).replace(/<[^>]*>/g,'').trim());
+    if(dt) dt.hidden=!has;
+    if(dd){ dd.hidden=!has; dd.innerHTML=has?html:''; }
+  }
+  function fmModalOpen(idx){
+    if(!fmModal) return;
+    var m=FM.markets[idx];
+    if(!m) return;
+    var w=fmWindow(m);
+    var feats=(m.features||[]).filter(function(f){return f&&String(f).trim();});
+    fmCur.name=m.name||'';
+    fmCur.url=String(m.link||'').trim();
+    fmTitleEl.textContent=m.name||'마켓 상세 정보';
+    fmKicker.textContent=m.badge||(m.badge_kind==='season'?'시즌 장터':'일정은 공지 확인');
+    fmKicker.className='fm-tag'+(m.badge_kind==='season'?' season':((w&&fmDays(w.start)<=7)?' soon':''));
+    fmSubEl.textContent=m.area||m.place||'지역·장소는 공식 공지에서 확인';
+    fmRow('fmSchedK','fmSched',esc(fmScheduleText(m)));
+    fmRow('fmHoursK','fmHours',m.hours?esc(m.hours):'');
+    fmRow('fmAddrK','fmAddr',m.place?esc(m.place):'');
+    fmRow('fmFeatK','fmFeat',feats.length?'<ul>'+feats.map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ul>':'');
+    if(m.note){fmNoteBox.hidden=false;fmNoteText.textContent=m.note;}
+    else{fmNoteBox.hidden=true;fmNoteText.textContent='';}
+    if(fmCur.url){
+      fmLinkEl.setAttribute('href',fmCur.url);
+      fmLinkEl.removeAttribute('aria-disabled');
+      fmLinkEl.textContent=(m.link_label||'공식 링크')+' 열기 ↗';
+      fmUrlEl.value=fmCur.url;
+    }else{
+      fmLinkEl.removeAttribute('href');
+      fmLinkEl.setAttribute('aria-disabled','true');
+      fmLinkEl.textContent='공식 링크가 아직 없어요';
+      fmUrlEl.value='';
+    }
+    fmCopyBtn.textContent='📋 링크 복사';
+    fmCopyBtn.className='wcopy fmcopy';
+    fmHintEl.textContent=FM_HINT;
+    fmModal.hidden=false;
+    document.body.style.overflow='hidden';
+    try{ fmSheet.focus({preventScroll:true}); }catch(e){ try{ fmSheet.focus(); }catch(e2){} }
+  }
+  function fmModalClose(){
+    if(!fmModal) return;
+    fmModal.hidden=true;
+    document.body.style.overflow='';
+    if(fmFromBtn){ try{ fmFromBtn.focus({preventScroll:true}); }catch(e){} }
+  }
+  function fmSelectUrl(){
+    try{ fmUrlEl.focus({preventScroll:true}); }catch(e){ try{ fmUrlEl.focus(); }catch(e2){} }
+    try{ fmUrlEl.select(); fmUrlEl.setSelectionRange(0,99999); }catch(e){}
+  }
+  function fmCopyDone(){
+    fmCopyBtn.textContent='✓ 링크 복사 완료!';
+    fmCopyBtn.className='wcopy fmcopy done';
+    fmHintEl.textContent=(fmCur.name?fmCur.name+' 공식 링크':'공식 링크')+'를 복사했어요. 붙여넣으면 바로 열려요.';
+  }
+  function fmCopyFail(){
+    fmCopyBtn.textContent='주소 상자를 눌러 복사';
+    fmCopyBtn.className='wcopy fmcopy fail';
+    fmHintEl.textContent='자동 복사가 막혔어요. 아래 주소 상자를 길게 눌러 복사해 주세요.';
+    fmSelectUrl();
+  }
+  function fmExecCopy(){
+    var ok=false;
+    try{
+      fmUrlEl.readOnly=false;
+      fmSelectUrl();
+      try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+      fmUrlEl.readOnly=true;
+    }catch(e){ ok=false; }
+    return ok;
+  }
+  function fmCopy(){
+    if(!fmCur.url){ fmCopyFail(); return; }
+    /* 탭 안에서 바로 도는 execCommand를 먼저 — iOS는 clipboard API를 거절해요 */
+    if(fmExecCopy()){ fmCopyDone(); return; }
+    if(navigator.clipboard && typeof navigator.clipboard.writeText==='function'){
+      try{
+        navigator.clipboard.writeText(fmCur.url).then(fmCopyDone,fmCopyFail);
+        return;
+      }catch(e){}
+    }
+    fmCopyFail();
+  }
+  function fmOpenLink(ev){
+    /* 링크는 파일에 적힌 <a href>가 열어요. 주소가 없을 때만 막고 알려 줘요. */
+    if(!fmCur.url){
+      if(ev&&ev.preventDefault) ev.preventDefault();
+      fmHintEl.textContent='공식 링크가 아직 없어요. 아래 주소를 복사해 두세요.';
+      fmSelectUrl();
+    }
+  }
+  if(fmModal){
+    document.addEventListener('click',function(ev){
+      var b=ev.target&&ev.target.closest?ev.target.closest('[data-fmdet]'):null;
+      if(b) fmFromBtn=b;
+    },true);
+    fmCloseBtn.addEventListener('click',fmModalClose);
+    fmCopyBtn.addEventListener('click',fmCopy);
+    fmLinkEl.addEventListener('click',fmOpenLink);
+    fmModal.addEventListener('click',function(ev){ if(ev.target===fmModal) fmModalClose(); });
+    fmUrlEl.addEventListener('click',function(){
+      fmSelectUrl(); setTimeout(fmSelectUrl,30);
+      if(fmCopyBtn.className.indexOf('done')<0) fmHintEl.textContent='주소가 전체 선택됐어요. 길게 눌러 「복사」를 눌러도 돼요.';
+    });
+    fmUrlEl.addEventListener('focus',function(){ setTimeout(fmSelectUrl,30); });
+  }
+
+  function applyHeader(v){
+    var eb=document.getElementById('hEyebrow'),h1=document.getElementById('hTitle'),
+        ld=document.getElementById('hLede'),wb=document.getElementById('wOpen');
+    if(!eb||!h1||!ld) return;
+    if(!HDR_BASE) HDR_BASE={eyebrow:eb.innerHTML,title:h1.innerHTML,lede:ld.innerHTML};
+    if(v==='fm'){
+      eb.textContent='농부시장 · 직거래 장터 공식 일정';
+      h1.textContent='국내 파머스마켓';
+      ld.innerHTML='농부와 요리사가 직접 서는 <b class="num">'+FM.markets.length+'</b>곳. 다가오는 순서로. 확인일 <b class="num">'+esc(FM.updated||'–')+'</b>';
+      if(wb) wb.hidden=true;
+    }else{
+      eb.innerHTML=HDR_BASE.eyebrow;
+      h1.innerHTML=HDR_BASE.title;
+      ld.innerHTML=HDR_BASE.lede;
+      if(wb) wb.hidden=false;
+    }
+  }
 
   /* ---------- 시작 ---------- */
   loadRecords();
@@ -2056,6 +2597,7 @@ if (config.runsInWidget) {
   if(gUrlInput && gasUrl) gUrlInput.value=gasUrl;
   var nd=document.getElementById('n-date'); if(nd && !nd.value) nd.value=iso(today);
   loadMK();applySort();syncChips();renderFeatured();renderCal();renderDay();renderFind();
+  renderFM();fmFillDatalist();
   renderNotes();
   loadAllPhotoCache().then(renderNotes);
   window.addEventListener('storage',function(ev){
