@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-20T20:09:00+09:00",
+  "updatedAt": "2026-12-20T20:30:00+09:00",
   "items": [
-    { "id": "profile_name", "title": "스레드·인스타 이름 바꾸기", "hint": "프로필 편집", "done": false },
-    { "id": "naver_advisor", "title": "네이버 서치어드바이저", "hint": "보안 확인", "done": false },
-    { "id": "cafe24_2fa", "title": "카페24 2차인증 준비", "hint": "1/4 필수", "done": false },
-    { "id": "cat_brush", "title": "사랑빗 주문·확인", "hint": "결제·정품", "done": false },
-    { "id": "parking_acct", "title": "파킹통장 선택", "hint": "확인 중", "done": false },
-    { "id": "vat_mid", "title": "부가세 중간결산", "hint": "12/31 마감", "done": false }
+    { "id": "profile_name", "title": "스레드·인스타 이름 바꾸기", "hint": "프로필 편집", "cat": "work", "done": false },
+    { "id": "naver_advisor", "title": "네이버 서치어드바이저", "hint": "보안 확인", "cat": "work", "done": false },
+    { "id": "cafe24_2fa", "title": "카페24 2차인증 준비", "hint": "1/4 필수", "cat": "work", "done": false },
+    { "id": "vat_mid", "title": "부가세 중간결산", "hint": "12/31 마감", "cat": "work", "done": false },
+    { "id": "cat_brush", "title": "사랑빗 주문·확인", "hint": "결제·정품", "cat": "life", "done": false },
+    { "id": "parking_acct", "title": "파킹통장 선택", "hint": "확인 중", "cat": "life", "done": false }
   ]
 }
