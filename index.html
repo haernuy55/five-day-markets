@@ -2579,7 +2579,7 @@ if (config.runsInWidget) {
     if(v==='fm'){
       eb.textContent='농부시장 · 직거래 장터 공식 일정';
       h1.textContent='국내 파머스마켓';
-      ld.innerHTML='농부와 요리사가 직접 서는 <b class="num">'+FM.markets.length+'</b>곳. 다가오는 순서로. 확인일 <b class="num">'+esc(FM.updated||'–')+'</b>';
+      ld.innerHTML='농부와 요리사가 직접 서는 <b class="num">'+FM.markets.length+'</b>곳. 다가오는 순서로. 확인일 <b class="num" style="white-space:nowrap">'+esc(FM.updated||'–')+'</b>';
       if(wb) wb.hidden=true;
     }else{
       eb.innerHTML=HDR_BASE.eyebrow;
