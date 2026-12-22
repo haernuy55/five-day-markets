@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>제철 과채 도매시세 | root.table_</title>
-<meta name="description" content="가락·구리 공영도매시장 공식 경락가로 보는 국산 제철 과일·채소 도매시세와 농수산물 제철 도감. 기준일 2026.12.21.">
+<meta name="description" content="가락·구리 공영도매시장 공식 경락가와 KAMIS 수산물·축산물 전국 평균 시세, 농수산물 제철 도감. 기준일 2026.12.21.">
 <meta name="theme-color" content="#F6F4EF">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
@@ -711,6 +711,59 @@
   .vfaq .q { font-size: 13.5px; font-weight: 700; color: var(--ink); }
   .vfaq b { font-weight: 750; color: var(--ink); }
 
+  /* ── 🐟 수산·축산 전국 평균 시세 (KAMIS) ── */
+  .kintro-text {
+    margin: 2px 2px 12px;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.68;
+    word-break: keep-all;
+  }
+  .kintro-text b { color: var(--ink); font-weight: 700; }
+  .kintro-text + .kintro-text { margin-top: -6px; }
+  .kintro-text .dot { color: var(--faint); padding: 0 2px; }
+  .kgrid { display: flex; flex-direction: column; gap: 12px; }
+  .kcard {
+    --kc: #335F6B;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--kc);
+    border-radius: 14px;
+    padding: 15px 16px 4px;
+  }
+  .kcard.live { --kc: #7B4A34; }
+  .kchead {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--line-soft);
+  }
+  .kchead h2 {
+    margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; color: var(--ink);
+  }
+  .kchead .kcnt {
+    flex: none; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px; font-weight: 600; color: var(--faint); letter-spacing: -0.02em;
+  }
+  .kquotes { list-style: none; margin: 0; padding: 0; }
+  .kquote { padding: 12px 0 10px; border-bottom: 1px solid var(--line-soft); }
+  .kquote:last-child { border-bottom: none; }
+  .kq-meta { min-width: 0; padding-bottom: 2px; }
+  .kq-name { font-size: 14px; font-weight: 650; color: var(--ink); line-height: 1.45; word-break: keep-all; }
+  .kq-unit {
+    margin-top: 1px; color: var(--muted); font-size: 12.5px; font-weight: 550;
+    line-height: 1.45; letter-spacing: -0.01em;
+  }
+  .kq-bot {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px;
+    margin-top: 6px; color: var(--muted); font-size: 12.5px; line-height: 1.5; letter-spacing: -0.01em;
+  }
+  .kq-bot .kq-range b { color: var(--ink); font-weight: 650; }
+  .kq-bot .kq-mkt { color: var(--faint); }
+  .kfoot-note {
+    margin: 16px 2px 0; color: var(--faint); font-size: 12.5px; line-height: 1.72;
+    word-break: keep-all; letter-spacing: -0.01em;
+  }
+  .kfoot-note b { color: var(--muted); }
+
   /* ── Footer ── */
   .foot {
     margin-top: 30px;
@@ -816,12 +869,13 @@
       <p class="basis"><span class="basis-pill">기준일 <strong id="basisDate">2026.12.21 (월)</strong></span></p>
     </header>
 
-    <p class="disclaimer">공영도매시장 경락가 기준 · 소매·납품 가격은 별도</p>
+    <p class="disclaimer">가락·구리 공영도매시장 경락가 · 수산·축산물은 KAMIS 전국 평균(소매·중도매) 기준</p>
 
     <nav class="filters" aria-label="품목 분류">
       <button type="button" class="pill is-active" data-filter="all" aria-pressed="true">전체</button>
       <button type="button" class="pill" data-filter="국산 과일" aria-pressed="false">국산 과일</button>
       <button type="button" class="pill" data-filter="국산 채소" aria-pressed="false">국산 채소</button>
+      <button type="button" class="pill" data-filter="kamis" aria-pressed="false">수산·축산</button>
       <button type="button" class="pill" data-filter="study" aria-pressed="false">품종 공부</button>
     </nav>
 
@@ -830,7 +884,7 @@
     </section>
 
     <footer class="foot">
-      <p class="foot-disc">공영도매시장 경락가 기준 · 소매·납품 가격은 별도</p>
+      <p class="foot-disc">가락·구리 공영도매시장 경락가 · 수산·축산물은 KAMIS 전국 평균(소매·중도매) 기준</p>
 
       <p class="src-title">공식 출처</p>
       <ul class="sources">
@@ -840,9 +894,11 @@
         <li><a href="https://www.gamaco.co.kr/" target="_blank" rel="noopener noreferrer">구리농수산물공사</a></li>
         <li><a href="https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=22&docSeq=64389&menuSeq=1011&searchCategory=16" target="_blank" rel="noopener noreferrer">해양수산부 · 수산자원의 금어기·금지체장 기준</a></li>
         <li><a href="https://www.law.go.kr/LS/lsInfoR.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20260701&amp;lsiSeq=287151" target="_blank" rel="noopener noreferrer">국가법령정보센터 · 수산자원관리법 시행령</a></li>
+        <li><a href="https://www.data.go.kr/data/15156057/openapi.do" target="_blank" rel="noopener noreferrer">공공데이터포털 · 한국농수산식품유통공사 일별 도·소매 가격정보</a></li>
+        <li><a href="https://www.kamis.or.kr/" target="_blank" rel="noopener noreferrer">한국농수산식품유통공사 KAMIS</a></li>
       </ul>
 
-      <p class="method">가락시장 등급(특·상·보통·하)은 그날 경락가를 높은 순으로 물량 비중 5%·35%·40%·20%로 나눈 구간 평균이며, 표에는 통상 기준가로 쓰는 ‘상’ 등급을 싣습니다. 구리시장은 같은 품목·규격의 전체 낙찰을 수량으로 가중 평균한 값입니다. 두 시장은 규격과 등급 집계 방식이 달라 같은 품목이라도 금액이 다를 수 있습니다.<br>품종 공부의 품종·산지·출하 시기·고르는 법·손질·보관법은 유통 일반 정보이며 해마다 2~4주씩 달라집니다. 수산물 금어기·금지체장은 수산자원관리법 시행령 별표1·별표2(2026.7.1 시행)와 해양수산부 고시 기준이고, ‘이하’는 그 크기와 같아도 잡을 수 없다는 뜻입니다. 시·도 고시와 마을어장(어촌계) 규칙은 따로 확인하세요.</p>
+      <p class="method">가락시장 등급(특·상·보통·하)은 그날 경락가를 높은 순으로 물량 비중 5%·35%·40%·20%로 나눈 구간 평균이며, 표에는 통상 기준가로 쓰는 ‘상’ 등급을 싣습니다. 구리시장은 같은 품목·규격의 전체 낙찰을 수량으로 가중 평균한 값입니다. 두 시장은 규격과 등급 집계 방식이 달라 같은 품목이라도 금액이 다를 수 있습니다.<br>수산물·축산물은 한국농수산식품유통공사 KAMIS 일별 도·소매 가격정보(공공데이터포털 15156057, 2026.12.21 조사)의 전국 시군구·시장 조사값을 품목·품종·등급·단위별로 단순 평균한 값입니다. 도매는 KAMIS 구분상 중도매(도매시장 중도매인 조사가) 기준으로 서울·부산·광주·대구·대전 5개 도시 도매시장만 조사되며, 가락·구리 경락가와는 기준이 다릅니다.<br>품종 공부의 품종·산지·출하 시기·고르는 법·손질·보관법은 유통 일반 정보이며 해마다 2~4주씩 달라집니다. 수산물 금어기·금지체장은 수산자원관리법 시행령 별표1·별표2(2026.7.1 시행)와 해양수산부 고시 기준이고, ‘이하’는 그 크기와 같아도 잡을 수 없다는 뜻입니다. 시·도 고시와 마을어장(어촌계) 규칙은 따로 확인하세요.</p>
 
       <p class="copy">© root.table_</p>
     </footer>
@@ -863,7 +919,12 @@
   var STUDY_GROUPS = ['국산 과일', '국산 채소', '수산물', '수입 과일', '수입 채소'];
   var STUDY_EMOJI = { '국산 과일': '🍎', '국산 채소': '🥬', '수산물': '🐟', '수입 과일': '🌍', '수입 채소': '🌍' };
   var NOW_MONTH = new Date().getMonth() + 1;
-  var state = { items: [], varieties: [], filter: 'all', studyGroup: '전체', studyMonth: NOW_MONTH };
+  var KAMIS_MODES = [
+    { key: 'seafood_retail', label: '🐟 수산물 소매', short: '수산물 소매', scope: '전국 시장·유통 조사', live: false },
+    { key: 'seafood_wholesale', label: '📦 수산물 도매(중도매)', short: '수산물 도매(중도매)', scope: '서울·부산·광주·대구·대전 도매시장', live: false },
+    { key: 'livestock_retail', label: '🥩 축산물 소매', short: '축산물 소매', scope: '전국 18개 시·도', live: true }
+  ];
+  var state = { items: [], varieties: [], kamis: null, filter: 'all', studyGroup: '전체', studyMonth: NOW_MONTH, kamisMode: 'seafood_retail' };
 
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
@@ -1138,10 +1199,90 @@
     }
   }
 
+  function renderKamis() {
+    var k = state.kamis;
+    if (!k) {
+      board.innerHTML = '<p class="state">수산·축산 시세 자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>';
+      return;
+    }
+    var cur = KAMIS_MODES[0];
+    for (var i = 0; i < KAMIS_MODES.length; i++) {
+      if (KAMIS_MODES[i].key === state.kamisMode) cur = KAMIS_MODES[i];
+    }
+    var rows = k[cur.key] || [];
+    if (!rows.length) {
+      board.innerHTML = '<p class="state">표시할 수산·축산 시세가 없어요.</p>';
+      return;
+    }
+    var subHtml = '<div class="study-subnav" role="group" aria-label="수산·축산 구분">' +
+      KAMIS_MODES.map(function (m) {
+        var n = (k[m.key] || []).length;
+        var on = m.key === cur.key;
+        return '<button type="button" class="subpill' + (on ? ' is-active' : '') + '" data-km="' + m.key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          m.label + ' <span class="sgn">' + n + '</span></button>';
+      }).join('') + '</div>';
+
+    var names = [];
+    var byName = {};
+    rows.forEach(function (r) {
+      if (!byName[r.name]) { byName[r.name] = []; names.push(r.name); }
+      byName[r.name].push(r);
+    });
+    var cells = names.map(function (name) {
+      var arr = byName[name];
+      return '<article class="kcard' + (cur.live ? ' live' : '') + '">' +
+        '<header class="kchead"><h2>' + esc(name) + '</h2><span class="kcnt">' + arr.length + '개</span></header>' +
+        '<ul class="kquotes">' + arr.map(kamisRowHTML).join('') + '</ul>' +
+      '</article>';
+    }).join('');
+
+    var dot = function (s) { return String(s || '').replace(/-/g, '.'); };
+    board.innerHTML =
+      '<p class="kintro-text"><b>' + esc(k.source) + '</b> <span class="dot">·</span> 일별 도·소매 가격정보(15156057) <span class="dot">·</span> 기준일 <b>' + esc(dot(k.survey_date)) + '</b> <span class="dot">·</span> 전일 <b>' + esc(dot(k.prev_survey_date)) + '</b></p>' +
+      '<p class="kintro-text">전국 시군구·시장 조사값을 품목·품종·등급·단위별로 단순 평균한 값이라, 서울 가락시장 경락가와는 기준이 다릅니다. ' + esc(k.prev_note || '') + '</p>' +
+      subHtml +
+      '<p class="ssummary" aria-live="polite"><b>' + esc(cur.short) + ' ' + names.length + '개 품목 · ' + rows.length + '개 조사표</b> <span>(' + esc(cur.scope) + ')</span></p>' +
+      '<div class="kgrid">' + cells + '</div>' +
+      '<p class="kfoot-note"><b>표 읽기</b> — 가격은 표시된 단위 기준 전국 평균이고, 범위는 조사된 시장 중 최저~최고입니다. 개 시장은 조사에 포함된 시장·유통 수입니다. 단위가 g·복수 kg인 품목만 kg 환산가를 덧붙였습니다(1손·1마리 등은 kg 환산이 제공되지 않음). KAMIS 코드표에 없는 품목(꼬막·바지락 등)은 이 자료에 포함되지 않습니다.</p>';
+  }
+
+  function kamisRowHTML(r) {
+    var unit = r.unit_sz + r.unit;
+    var extra = r.kg_price != null ? ' · kg당 ' + won(Math.round(r.kg_price)) + '원' : '';
+    var g = String(r.grade || '').trim();
+    var label = r.variety + (g && g !== '-' && g !== r.variety ? ' · ' + g : '');
+    var chg = '';
+    if (r.prev_avg_price != null) {
+      var d = r.avg_price - r.prev_avg_price;
+      var p = r.prev_avg_price ? d / r.prev_avg_price * 100 : 0;
+      var cls = Math.abs(p) < 0.05 ? 'flat' : (d > 0 ? 'up' : 'down');
+      var txt = cls === 'flat' ? '— 보합' : (cls === 'up' ? '▲ ' : '▼ ') + Math.abs(p).toFixed(1) + '%';
+      var diff = cls === 'flat' ? '' : '<span class="q-diff">' + (d > 0 ? '+' : '-') + won(Math.abs(Math.round(d))) + '원</span>';
+      chg = '<span class="chg ' + cls + '">' + txt + '</span>' + diff;
+    }
+    return '<li class="kquote">' +
+      '<div class="q-row">' +
+        '<div class="kq-meta">' +
+          '<div class="kq-name">' + esc(label) + '</div>' +
+          '<div class="kq-unit">' + esc(unit) + esc(extra) + '</div>' +
+        '</div>' +
+        '<div class="q-price">' + won(Math.round(r.avg_price)) + '<span class="won">원</span></div>' +
+      '</div>' +
+      '<div class="kq-bot">' + chg +
+        '<span class="kq-range">범위 <b>' + won(r.min_price) + '~' + won(r.max_price) + '원</b></span>' +
+        '<span class="kq-mkt">' + r.market_count + '개 시장</span>' +
+      '</div>' +
+    '</li>';
+  }
+
   function render() {
     board.classList.toggle('is-study', state.filter === 'study');
     if (state.filter === 'study') {
       renderStudy();
+      return;
+    }
+    if (state.filter === 'kamis') {
+      renderKamis();
       return;
     }
     var items = state.items.filter(function (item) {
@@ -1179,6 +1320,12 @@
 
   board.addEventListener('click', function (ev) {
     if (!ev.target || !ev.target.closest) return;
+    var kmEl = ev.target.closest('[data-km]');
+    if (kmEl) {
+      state.kamisMode = kmEl.getAttribute('data-km') || 'seafood_retail';
+      renderKamis();
+      return;
+    }
     var gEl = ev.target.closest('[data-sg]');
     if (gEl) {
       state.studyGroup = gEl.getAttribute('data-sg') || '전체';
@@ -1208,6 +1355,7 @@
     .then(function (data) {
       state.items = Array.isArray(data.items) ? data.items : [];
       state.varieties = Array.isArray(data.varieties) ? data.varieties : [];
+      state.kamis = data.kamis || null;
       if (data.price_date && basisEl) {
         var label = basisLabel(data.price_date);
         if (label) basisEl.textContent = label;
