@@ -934,6 +934,90 @@
   .kbars .divbars { margin-top: 8px; }
   .kbars .kbfoot { margin: 8px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.65; word-break: keep-all; }
   .kbars .kbfoot b { color: var(--ink); }
+
+  /* ── 🐟 제철 수산물 예고 · 🥩 축산 시세 동향 요약 ── */
+  .nextup {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 15px 16px 12px;
+  }
+  .nu-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 2px; }
+  .nu-head h2 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; color: var(--ink); }
+  .nu-head p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .nu-rail {
+    display: flex; gap: 10px; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain;
+    padding: 12px 1px 4px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .nu-rail::-webkit-scrollbar { display: none; }
+  .nu-ticket {
+    --pc: #335F6B;
+    flex: 0 0 178px; min-width: 0; scroll-snap-align: start; text-align: left; cursor: pointer;
+    font: inherit; color: inherit; background: var(--sand-wash); border: 1px solid var(--line);
+    border-left: 4px solid var(--pc); border-radius: 12px; padding: 12px 13px 13px;
+    display: flex; flex-direction: column; gap: 7px; -webkit-tap-highlight-color: transparent;
+  }
+  .nu-ticket:active { transform: translateY(1px); }
+  .nu-ticket:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .nu-ticket .tag { font-size: 12.5px; font-weight: 800; letter-spacing: 0.05em; color: #2B5C63; }
+  .nu-ticket .nm { display: flex; align-items: center; gap: 6px; font-size: 16.5px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+  .nu-ticket .when {
+    align-self: flex-start; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; font-weight: 600;
+    letter-spacing: -0.02em; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px;
+  }
+  .nu-ticket .line { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .nu-foot { margin: 12px 0 0; font-size: 13px; color: var(--muted); line-height: 1.6; word-break: keep-all; }
+  .livetrend {
+    background: var(--card); border: 1px solid var(--line); border-left: 3px solid #7B4A34;
+    border-radius: 14px; padding: 15px 16px 6px;
+  }
+  .lv-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 2px; }
+  .lv-head h2 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; color: var(--ink); }
+  .lv-head p { margin: 0; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; font-weight: 600; letter-spacing: -0.03em; color: var(--muted); line-height: 1.5; }
+  .lv-sub { margin: 5px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+  .lv-sub b { color: var(--ink); font-weight: 700; }
+  .lv-list { display: flex; flex-direction: column; margin-top: 10px; border-top: 1px solid var(--line-soft); }
+  .lv-item {
+    display: flex; flex-direction: column; gap: 5px; width: 100%; min-height: 56px; padding: 10px 2px;
+    text-align: left; cursor: pointer; font: inherit; color: inherit;
+    background: transparent; border: none; border-bottom: 1px solid var(--line-soft);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lv-item:last-child { border-bottom: none; }
+  .lv-item:active { background: var(--sand-wash); }
+  .lv-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+  .lv-r1 { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+  .lv-name { flex: none; font-size: 15.5px; font-weight: 750; letter-spacing: -0.01em; color: var(--ink); line-height: 1.3; }
+  .lv-rep { min-width: 0; flex: 1 1 auto; font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lv-price { flex: none; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 18px; font-weight: 750; letter-spacing: -0.04em; color: var(--ink); line-height: 1.15; white-space: nowrap; }
+  .lv-price small { margin-left: 1px; font-family: inherit; font-size: 11.5px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+  .lv-r2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11.5px; font-weight: 600; letter-spacing: -0.03em; color: var(--muted); line-height: 1.45; }
+  .lv-count { flex: none; white-space: nowrap; }
+  .lv-count b { font-weight: 700; }
+  .lv-count .up { color: var(--up); }
+  .lv-count .down { color: var(--down); }
+  .lv-count .flat { color: var(--flat); }
+  .lv-mover { min-width: 0; display: flex; align-items: center; gap: 4px; overflow: hidden; white-space: nowrap; }
+  .lv-mover .chg { flex: none; padding: 1px 5px; font-size: 11px; border-radius: 5px; }
+  .lv-mover .lbl { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .lv-foot { margin: 10px 0 0; padding: 0 0 7px; font-size: 12.5px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+  .lv-foot p { margin: 0; }
+  .lv-foot p + p { margin-top: 5px; }
+  .lv-foot b { color: var(--ink); font-weight: 700; }
+  .kcard { scroll-margin-top: calc(var(--filterh, 58px) + 12px); }
+  .kcard.lv-hit { border-color: #7B4A34; box-shadow: 0 0 0 2px #7B4A34; }
+
+  /* 제철 수산물 상세 모달 */
+  .seabadge { display: inline-block; margin-left: 7px; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.01em; vertical-align: middle; color: #F4FAFB; background: #2B5C63; }
+  .sea-stamp { display: inline-block; margin: 0 0 12px; padding: 5px 11px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--up); border: 1.5px solid var(--up); border-radius: 6px; transform: rotate(-3deg); }
+  .sea-kv { margin: 0; display: grid; gap: 13px; }
+  .sea-kv div { display: block; font-size: 14.5px; line-height: 1.68; }
+  .sea-kv dt { margin-bottom: 3px; color: var(--muted); font-size: 12.5px; font-weight: 700; }
+  .sea-kv dd { margin: 0; }
+  .sea-h { margin: 16px 0 6px; font-size: 15px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+  .sea-h::after { content: ""; flex: 1; height: 1px; background: var(--line-soft); }
+  .sea-pick { margin: 6px 0 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--ink); }
+  .sea-caut { margin: 11px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px dashed var(--line); font-size: 13px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+  .sea-src { margin: 14px 0 0; padding-top: 11px; border-top: 1px dashed var(--line); font-size: 12px; line-height: 1.7; color: var(--faint); word-break: keep-all; }
+  .sea-src b { color: var(--muted); }
   .board.is-again { gap: 12px; }
 </style>
 </head>
@@ -1015,6 +1099,53 @@
     { key: 'livestock_retail', label: '🥩 축산물 소매', short: '축산물 소매', scope: '전국 18개 시·도', live: true }
   ];
   var state = { items: [], varieties: [], kamis: null, filter: 'all', studyGroup: '전체', studyMonth: NOW_MONTH, kamisMode: 'seafood_retail', priceDate: '', prevDate: '' };
+
+  var SEAFOOD_NEXT = [
+    { id: 'bangeo-next', emoji: '🐟', name: '방어(대방어)', tag: '겨울 횟감', when: '12~2월 절정',
+      line: '12~1월 지방·맛 절정', region: '제주·부산·진해·거제·남해·여수·목포',
+      taste: '불포화지방산(DHA)·비타민D 풍부. 큰 대방어는 기름 적은 몸통과 기름진 부위를 번갈아 먹으면 맛좋음',
+      tip: '살에 탄력이 있고 선홍빛이 선명한 것, 대방어(8kg 이상)일수록 부위별 풍미가 뚜렷함',
+      note: '해양수산부 12월 수산물·수산물안전정보서비스 기준.' },
+    { id: 'gul-next', emoji: '🦪', name: '굴', tag: '겨울 패류', when: '11~3월',
+      line: '남해 수하식 · 서해 갯벌', region: '남해안(통영 등)·서해안',
+      taste: '생굴·굴국·굴전·굴튀김 등. 기온이 내려가는 11월~이듬해 3월 활발히 유통',
+      tip: "알이 통통하고 유백색 윤기가 있는 것. '생식용'·'가열조리용' 표시 반드시 확인",
+      caution: "겨울(12~2월) 노로바이러스 주의: '가열조리용' 표시 굴은 중심 온도 85℃에서 1분 이상 익혀 드세요.",
+      note: '수산물안전정보서비스·해양수산부 자료 기준.' },
+    { id: 'saejogae-next', emoji: '🐚', name: '새조개', tag: '겨울 별미', when: '1~2월',
+      line: '살이 차오르는 겨울 패류', region: '서해·남해 연안',
+      taste: '1~2월에 살이 차오르는 겨울 별미(샤브샤브 등)',
+      tip: '새부리 모양 발이 도톰하고 탄력 있는 것',
+      note: '해양수산부 2월 수산물 기준. 실제 출하 시기는 산지·수온에 따라 변동.' },
+    { id: 'kkomaek-next', emoji: '🐚', name: '꼬막', tag: '겨울 패류', when: '11~3월',
+      line: '삶기·무침·비빔밥용', region: '남해·서해 갯벌',
+      taste: '겨울철 대표 패류로 2월 말~3월이 막바지',
+      tip: '껍데기가 깨지지 않고 입을 꼭 다문 것, 골이 깊고 선명한 것',
+      note: '수산 제철 자료 기준(KAMIS 코드표 미수록 품목).' },
+    { id: 'honghap-next', emoji: '🐚', name: '홍합', tag: '겨울 패류', when: '10~2월',
+      line: '탕·찜 국물용 겨울 패류', region: '남해·동해 연안',
+      taste: '겨울철 국물 요리에 시원한 감칠맛을 내는 패류',
+      tip: '껍질에 광택이 있고 냄새가 비리지 않은 것',
+      note: '수산 제철 자료 기준.' },
+    { id: 'daegae-next', emoji: '🦀', name: '대게', tag: '겨울 갑각류', when: '12~3월',
+      line: '찬바람 불면 찾는 갑각류', region: '동해안',
+      taste: '12~2월 겨울 대표 갑각류, 3월까지 제철',
+      tip: '들었을 때 묵직하고 배 쪽이 단단하며 다리 움직임이 활발한 것',
+      note: '수산 제철 자료 기준. 시세·수입 의존도는 시기별 변동.' },
+    { id: 'dodari-next', emoji: '🐟', name: '문치가자미(봄도다리)', tag: '초봄 예고', when: '3월~ 개막',
+      line: '금어기 해제 뒤 봄 출하', region: '남해·서해 연안',
+      taste: '자연산 봄도다리 시즌이 3월부터 본격 개막. 회·도다리쑥국',
+      tip: '눈이 맑고 표면에 윤기가 도는 자연산 확인',
+      caution: '금어기: 12/1~1/31 (수산자원관리법 시행령 별표1 기준).',
+      note: '금어기 중 유통 물량은 양식·수입·냉동 등일 수 있음.' },
+    { id: 'juggumi-next', emoji: '🐙', name: '주꾸미', tag: '초봄 예고', when: '3~4월 제철',
+      line: '알이 꽉 차는 봄 연체류', region: '서해·남해 연안',
+      taste: '봄철(3~4월)이 제철로 알이 차오르며 볶음·샤브샤브·숙회로 인기',
+      tip: '다리에 탄력이 있고 빨판이 선명한 것',
+      caution: '금어기: 5/11~8/31 (수산자원관리법·해양수산부 기준).',
+      note: '수산 제철·금어기 자료 기준.' }
+  ];
+  var LV_ORDER = ['소', '돼지', '닭', '수입 소고기', '수입 돼지고기', '계란', '우유'];
 
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
@@ -1192,6 +1323,28 @@
   var modalSub = document.getElementById('chartModalSub');
   var modalSrcs = document.getElementById('chartModalSrcs');
   var modalBody = document.getElementById('chartModalBody');
+  function openSeaNext(id) {
+    var s = null;
+    for (var i = 0; i < SEAFOOD_NEXT.length; i++) if (SEAFOOD_NEXT[i].id === id) s = SEAFOOD_NEXT[i];
+    if (!s) return;
+    chartState.itemId = null; chartState.srcId = null; chartState.sel = 0;
+    modalTitle.innerHTML = esc(s.name) + '<span class="seabadge">수산</span>';
+    modalSub.textContent = s.tag + ' · 제철 수산물 예고 · ' + s.when;
+    modalSrcs.hidden = true; modalSrcs.innerHTML = '';
+    modalBody.innerHTML =
+      '<p class="sea-stamp">제철 수산 · ' + esc(s.when) + '</p>' +
+      '<dl class="sea-kv">' +
+        '<div><dt>출하·제철 시기</dt><dd>' + esc(s.when) + '</dd></div>' +
+        '<div><dt>주산지</dt><dd>' + esc(s.region) + '</dd></div>' +
+        '<div><dt>특징·먹는 법</dt><dd>' + esc(s.taste) + '</dd></div>' +
+      '</dl>' +
+      '<h3 class="sea-h">고르는 법</h3>' +
+      '<ul class="sea-pick"><li>' + esc(s.tip) + '</li></ul>' +
+      (s.caution ? '<p class="sea-caut">⚠️ ' + esc(s.caution) + '</p>' : '') +
+      '<p class="sea-src">' + esc(s.note) + ' 제철 시기는 해마다 2~4주씩 달라지며, 산지·수온에 따라 출하 시기가 달라집니다. 가격·시세는 이 페이지의 <b>수산·축산</b> 시세표(KAMIS)에서 확인하세요.</p>';
+    modalEl.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
   function findItem(id) {
     for (var i = 0; i < state.items.length; i++) if (state.items[i].id === id) return state.items[i];
     return null;
@@ -1584,6 +1737,85 @@
     '</section>';
   }
 
+  function seafoodNextHTML() {
+    return '<section class="nextup" aria-labelledby="seafoodNextTitle">' +
+      '<div class="nu-head"><h2 id="seafoodNextTitle">🔜 제철 수산물 예고</h2><p>겨울~초봄 제철 수산물</p></div>' +
+      '<div class="nu-rail">' + SEAFOOD_NEXT.map(function (s) {
+        return '<button type="button" class="nu-ticket" data-sea="' + esc(s.id) + '" aria-label="' + esc(s.name) + ' 제철 수산물 자세히 보기">' +
+          '<span class="tag">' + esc(s.tag) + '</span>' +
+          '<span class="nm"><span aria-hidden="true">' + s.emoji + '</span>' + esc(s.name) + '</span>' +
+          '<span class="when">' + esc(s.when) + '</span>' +
+          '<span class="line">' + esc(s.line) + '</span>' +
+        '</button>';
+      }).join('') + '</div>' +
+      '<p class="nu-foot">전표를 누르면 출하·제철 시기, 주산지, 고르는 법이 열립니다. 제철 시기는 해마다 2~4주씩 달라집니다.</p>' +
+    '</section>';
+  }
+  function lvPct(r) {
+    if (r.prev_avg_price == null || !r.prev_avg_price) return null;
+    return (r.avg_price - r.prev_avg_price) / r.prev_avg_price * 100;
+  }
+  function lvGradeLabel(r) {
+    var g = String(r.grade || '').trim();
+    return String(r.variety || '') + (g && g !== '-' && g !== r.variety ? ' · ' + g : '');
+  }
+  function lvStats(name, arr) {
+    var up = 0, dn = 0, fl = 0, mover = null;
+    arr.forEach(function (r) {
+      var p = lvPct(r);
+      if (p == null) return;
+      if (Math.abs(p) < 0.05) { fl++; return; }
+      if (p > 0) up++; else dn++;
+      if (!mover || Math.abs(p) > Math.abs(mover.p)) mover = { p: p, r: r };
+    });
+    /* 대표 시세: 닭은 육계(kg) 고정. 그 외에는 조사 시장 수가 가장 많은 행 중 품목 중간값에 가까운 행. */
+    var rep = null;
+    if (name === '닭') {
+      for (var i = 0; i < arr.length; i++) if (arr[i].variety === '육계(kg)' || arr[i].grade === '육계(kg)') { rep = arr[i]; break; }
+    }
+    if (!rep) {
+      var maxMk = 0;
+      arr.forEach(function (r) { if ((r.market_count || 0) > maxMk) maxMk = r.market_count || 0; });
+      var avgs = arr.map(function (r) { return Number(r.avg_price); }).sort(function (a, b) { return a - b; });
+      var mid = avgs.length % 2 ? avgs[(avgs.length - 1) / 2] : (avgs[avgs.length / 2 - 1] + avgs[avgs.length / 2]) / 2;
+      var pool = arr.filter(function (r) { return (r.market_count || 0) === maxMk; });
+      pool.sort(function (a, b) { return Math.abs(a.avg_price - mid) - Math.abs(b.avg_price - mid) || b.avg_price - a.avg_price; });
+      rep = pool[0] || arr[0];
+    }
+    return { up: up, dn: dn, fl: fl, mover: mover, rep: rep, n: arr.length };
+  }
+  function livestockTrendHTML() {
+    var k = state.kamis;
+    if (!k || !k.livestock_retail || !k.livestock_retail.length) return '';
+    var rows = k.livestock_retail;
+    var names = [];
+    LV_ORDER.forEach(function (n) {
+      for (var i = 0; i < rows.length; i++) if (rows[i].name === n) { names.push(n); break; }
+    });
+    rows.forEach(function (r) { if (names.indexOf(r.name) < 0) names.push(r.name); });
+    var items = names.map(function (name) {
+      var arr = rows.filter(function (r) { return r.name === name; });
+      var st = lvStats(name, arr);
+      var mover = st.mover;
+      var cls = mover ? (mover.p > 0 ? 'up' : 'down') : 'flat';
+      var txt = mover ? (mover.p > 0 ? '▲ ' : '▼ ') + Math.abs(mover.p).toFixed(1) + '%' : '보합';
+      return '<button type="button" class="lv-item" data-lv="' + esc(name) + '" aria-label="' + esc(name) + ' 축산물 소매 시세 카드로 이동">' +
+        '<span class="lv-r1"><span class="lv-name">' + esc(name) + '</span>' +
+          '<span class="lv-rep">' + esc(lvGradeLabel(st.rep)) + '</span>' +
+          '<span class="lv-price">' + won(Math.round(st.rep.avg_price)) + '<small>원/' + esc(st.rep.unit_sz + st.rep.unit) + '</small></span></span>' +
+        '<span class="lv-r2"><span class="lv-count">' + st.n + '개 · <b class="up">▲' + st.up + '</b> <b class="down">▼' + st.dn + '</b> <b class="flat">–' + st.fl + '</b></span>' +
+          '<span class="lv-mover">' + (mover ? '<span class="chg ' + cls + '">' + txt + '</span><span class="lbl">' + esc(lvGradeLabel(mover.r)) + '</span>' : '<span class="lbl">전일 대비 보합</span>') + '</span></span>' +
+      '</button>';
+    }).join('');
+    return '<section class="livetrend" aria-labelledby="lvTitle">' +
+      '<div class="lv-head"><h2 id="lvTitle">🥩 축산 시세 동향 요약</h2><p>KAMIS ' + dotDate(k.survey_date) + ' vs 전일 ' + dotDate(k.prev_survey_date) + ' · ' + names.length + '품목</p></div>' +
+      '<p class="lv-sub">품목을 누르면 아래 <b>축산물 소매</b> 상세 카드로 이동합니다. ▲·▼·–는 조사표(품종·등급·단위)별 전일 대비 오름·내림·보합 수예요.</p>' +
+      '<div class="lv-list">' + items + '</div>' +
+      '<div class="lv-foot"><p><b>닭</b> 육계 10~12호·토종닭17호는 KAMIS 원천 단위(kg) 표기가 일반 소매가와 달라 아래 상세에서 원천값을 확인해 주세요.</p>' +
+      '<p><b>오리·양 등 기타 축종</b>은 KAMIS 일별 도·소매(15156057) 미제공이라 여기 빠집니다.</p></div>' +
+    '</section>';
+  }
+
   function renderKamis() {
     var k = state.kamis;
     if (!k) {
@@ -1615,7 +1847,7 @@
     });
     var cells = names.map(function (name) {
       var arr = byName[name];
-      return '<article class="kcard' + (cur.live ? ' live' : '') + '">' +
+      return '<article class="kcard' + (cur.live ? ' live' : '') + '" data-kname="' + esc(name) + '">' +
         '<header class="kchead"><h2>' + esc(name) + '</h2><span class="kcnt">' + arr.length + '개</span></header>' +
         '<ul class="kquotes">' + arr.map(kamisRowHTML).join('') + '</ul>' +
       '</article>';
@@ -1623,6 +1855,8 @@
 
     var dot = function (s) { return String(s || '').replace(/-/g, '.'); };
     board.innerHTML =
+      seafoodNextHTML() +
+      livestockTrendHTML() +
       '<p class="kintro-text"><b>' + esc(k.source) + '</b> <span class="dot">·</span> 일별 도·소매 가격정보(15156057) <span class="dot">·</span> 기준일 <b>' + esc(dot(k.survey_date)) + '</b> <span class="dot">·</span> 전일 <b>' + esc(dot(k.prev_survey_date)) + '</b></p>' +
       '<p class="kintro-text">전국 시군구·시장 조사값을 품목·품종·등급·단위별로 단순 평균한 값이라, 서울 가락시장 경락가와는 기준이 다릅니다. ' + esc(k.prev_note || '') + '</p>' +
       subHtml +
@@ -1709,6 +1943,26 @@
     var chEl = ev.target.closest('[data-chart]');
     if (chEl) {
       openChart(chEl.getAttribute('data-chart'));
+      return;
+    }
+    var seaEl = ev.target.closest('[data-sea]');
+    if (seaEl) {
+      openSeaNext(seaEl.getAttribute('data-sea'));
+      return;
+    }
+    var lvEl = ev.target.closest('[data-lv]');
+    if (lvEl) {
+      var lvName = lvEl.getAttribute('data-lv');
+      state.kamisMode = 'livestock_retail';
+      renderKamis();
+      var kcards = board.querySelectorAll('.kcard');
+      var ktarget = null;
+      for (var ki = 0; ki < kcards.length; ki++) if (kcards[ki].getAttribute('data-kname') === lvName) ktarget = kcards[ki];
+      if (ktarget) {
+        ktarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        ktarget.classList.add('lv-hit');
+        setTimeout(function () { ktarget.classList.remove('lv-hit'); }, 1800);
+      }
       return;
     }
     var kmEl = ev.target.closest('[data-km]');
