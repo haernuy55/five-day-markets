@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>제철 과채 도매시세 | root.table_</title>
+<title>장터와 식탁 · 제철 과채·수산·축산 시세</title>
 <meta name="description" content="가락·구리 공영도매시장 공식 경락가와 KAMIS 수산물·축산물 전국 평균 시세, 농수산물 제철 도감. 기준일 2026.12.25.">
 <meta name="theme-color" content="#F6F4EF">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="root.table_">
-<meta property="og:title" content="제철 과채 도매시세 | root.table_">
+<meta property="og:site_name" content="장터와 식탁">
+<meta property="og:title" content="장터와 식탁 · 제철 과채·수산·축산 시세">
 <meta property="og:description" content="가락·구리 공영시장 공식 경락가 기록">
 <meta property="og:url" content="https://haernuy55.github.io/five-day-markets/market/">
 <meta name="twitter:card" content="summary">
@@ -147,7 +147,7 @@
   /* ── Filter pills (sticky) ── */
   .filters {
     position: sticky;
-    top: 0;
+    top: var(--sitenav-h, 0px);
     z-index: 5;
     display: flex;
     flex-wrap: wrap;
@@ -663,7 +663,7 @@
   .vcard .vfact dt { width: 72px; }
 
   .smonths {
-    position: sticky; top: var(--filterh, 58px); z-index: 4;
+    position: sticky; top: calc(var(--sitenav-h, 0px) + var(--filterh, 58px)); z-index: 4;
     display: flex; gap: 6px; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain;
     padding: 6px 0 8px; margin: 0; background: var(--bg);
     -webkit-overflow-scrolling: touch; scrollbar-width: none;
@@ -1002,7 +1002,7 @@
   .lv-foot p { margin: 0; }
   .lv-foot p + p { margin-top: 5px; }
   .lv-foot b { color: var(--ink); font-weight: 700; }
-  .kcard { scroll-margin-top: calc(var(--filterh, 58px) + 12px); }
+  .kcard { scroll-margin-top: calc(var(--sitenav-h, 0px) + var(--filterh, 58px) + 12px); }
   .kcard.lv-hit { border-color: #7B4A34; box-shadow: 0 0 0 2px #7B4A34; }
 
   /* 제철 수산물 상세 모달 */
@@ -1019,18 +1019,80 @@
   .sea-src { margin: 14px 0 0; padding-top: 11px; border-top: 1px dashed var(--line); font-size: 12px; line-height: 1.7; color: var(--faint); word-break: keep-all; }
   .sea-src b { color: var(--muted); }
   .board.is-again { gap: 12px; }
+
+  /* ── 장터와 식탁 공통 헤더 · 이동바 · 안내 스트립 ── */
+  :root { --page-pad: 20px; --site-max: 520px; --sitenav-h: 52px; --site-bg: var(--bg); --site-paper2: #FBF8F1; --site-ink: var(--ink); --site-muted: var(--muted); --site-line: var(--line); --site-active: var(--accent); --site-active-ink: #FFFFFF; --site-wash: var(--accent-wash); }
+  .site-head { margin: 0 0 10px; }
+  .site-brand { display: inline-flex; align-items: center; gap: 9px; color: var(--site-ink); text-decoration: none; border-radius: 10px; }
+  .site-brand:focus-visible { outline: 2px solid var(--site-active); outline-offset: 3px; }
+  .site-mascot { display: block; width: 46px; height: 46px; flex: none; object-fit: contain; transform-origin: 50% 90%; animation: site-breathe 4.6s ease-in-out infinite; }
+  .site-brand-text { display: flex; flex-direction: column; line-height: 1.22; min-width: 0; }
+  .site-brand-name { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: var(--site-ink); }
+  .site-brand-sub { margin-top: 1px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.01em; color: var(--site-muted); }
+  .site-nav-wrap { position: sticky; top: 0; z-index: 30; margin: 0 calc(var(--page-pad) * -1); background: var(--site-bg); border-bottom: 1px solid var(--site-line); }
+  .site-nav-wrap + .hero { padding-top: 10px; }
+  .site-nav-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; max-width: var(--site-max); margin: 0 auto; padding: 6px var(--page-pad) 8px; }
+  .site-tab { display: flex; align-items: center; justify-content: center; height: 38px; border: 1px solid transparent; border-radius: 999px; color: var(--site-muted); font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1; text-decoration: none; white-space: nowrap; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+  .site-tab[aria-current="page"] { background: var(--site-active); border-color: var(--site-active); color: var(--site-active-ink); }
+  .site-tab:focus-visible { outline: 2px solid var(--site-active); outline-offset: 2px; }
+  .site-tip { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 6px 11px 6px 7px; background: var(--site-paper2); border: 1px solid var(--site-line); border-radius: 999px; }
+  .site-tip-avatar { display: block; width: 30px; height: 30px; flex: none; object-fit: contain; border-radius: 50%; background: var(--site-wash); }
+  .site-tip-text { margin: 0; min-width: 0; font-size: 12.5px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; color: var(--site-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @keyframes site-breathe { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-2px) scale(1.025); } }
+  @keyframes site-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .site-swap { animation: site-fade 0.22s ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .site-tab:not([aria-current="page"]):hover { color: var(--site-ink); background: #FBFAF6; }
+  }
+  @media (max-width: 360px) {
+    :root { --page-pad: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-mascot { animation: none; }
+    .site-tab { transition: none; }
+    .site-swap { animation: none; }
+  }
 </style>
 </head>
 <body>
 <main class="page">
   <div class="wrap">
-    <a class="back" href="../link/">← root.table_</a>
+    <header class="site-head">
+      <a class="site-brand" href="/five-day-markets/" aria-label="장터와 식탁 홈">
+        <picture>
+          <source srcset="/five-day-markets/assets/mascot-moonjar.webp" type="image/webp">
+          <img class="site-mascot" src="/five-day-markets/assets/mascot-moonjar.png" width="46" height="46" alt="" decoding="async">
+        </picture>
+        <span class="site-brand-text">
+          <span class="site-brand-name">장터와 식탁</span>
+          <span class="site-brand-sub">전국 오일장 · 제철 시세</span>
+        </span>
+      </a>
+    </header>
+
+    <div class="site-nav-wrap">
+      <nav class="site-nav" aria-label="장터와 식탁 바로가기">
+        <div class="site-nav-in">
+          <a class="site-tab" href="/five-day-markets/">오일장</a>
+          <a class="site-tab" href="/five-day-markets/market/" aria-current="page">제철시세</a>
+          <a class="site-tab" href="/five-day-markets/link/">모아보기</a>
+        </div>
+      </nav>
+    </div>
 
     <header class="hero">
       <h1>제철 과채 도매시세</h1>
       <p class="subtitle">가락·구리 공영시장 공식 경락가 기록</p>
       <p class="basis"><span class="basis-pill">기준일 <strong id="basisDate">2026.12.25 (금)</strong></span></p>
     </header>
+
+    <aside class="site-tip" aria-label="안내">
+      <picture>
+        <source srcset="/five-day-markets/assets/mascot-bidan.webp" type="image/webp">
+        <img class="site-tip-avatar" src="/five-day-markets/assets/mascot-bidan.png" width="30" height="30" alt="" loading="lazy" decoding="async">
+      </picture>
+      <p class="site-tip-text">공식 출처·거래일·단위를 확인하세요</p>
+    </aside>
 
     <p class="disclaimer">가락·구리 공영도매시장 경락가 · 수산·축산물은 KAMIS 전국 평균(소매·중도매) 기준</p>
 
@@ -1941,6 +2003,7 @@
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
       render();
+      if (board) { board.classList.remove('site-swap'); void board.offsetWidth; board.classList.add('site-swap'); }
     });
   });
 
