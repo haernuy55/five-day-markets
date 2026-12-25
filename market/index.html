@@ -164,6 +164,7 @@
     overscroll-behavior-x: contain;
   }
   .filters::-webkit-scrollbar { display: none; }
+  .filters[hidden] { display: none; }
 
   .pill {
     appearance: none;
@@ -979,6 +980,13 @@
   }
   .nu-ticket .line { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
   .nu-foot { margin: 12px 0 0; font-size: 13px; color: var(--muted); line-height: 1.6; word-break: keep-all; }
+  /* 과일(로즈 테라코타)·채소(딥세이지) 탭 출하 예고 — 수산 예고와 같은 .nu-* 구조, 좌측 포인트 색만 다름 */
+  .nu-ticket.fruit { --pc: #D48976; }
+  .nu-ticket.fruit .tag { color: #9A5244; }
+  .nu-ticket.veg { --pc: #5B7366; }
+  .nu-ticket.veg .tag { color: #4A6053; }
+  .seabadge.fruit { background: #9A5244; }
+  .seabadge.veg { background: #4A6053; }
   .livetrend {
     background: var(--card); border: 1px solid var(--line); border-left: 3px solid #7B4A34;
     border-radius: 14px; padding: 15px 16px 6px;
@@ -1166,6 +1174,7 @@
   var board = document.getElementById('board');
   var basisEl = document.getElementById('basisDate');
   var buttons = Array.prototype.slice.call(document.querySelectorAll('.pill'));
+  var filtersEl = document.querySelector('.filters');
   var STUDY_GROUPS = ['국산 과일', '국산 채소', '수산물', '수입 과일', '수입 채소'];
   var STUDY_EMOJI = { '국산 과일': '🍎', '국산 채소': '🥬', '수산물': '🐟', '수입 과일': '🌍', '수입 채소': '🌍' };
   var NOW_MONTH = new Date().getMonth() + 1;
@@ -1243,6 +1252,65 @@
       caution: '금어기: 5/11~8/31 (수산자원관리법·해양수산부 기준).',
       note: '수산 제철·금어기 자료 기준.' }
   ];
+  /* ── 🔜 과일·채소 출하 예고 (국산 과일·국산 채소 탭) — 내부 미니앱 seasonal-produce NEXT 11종 그대로 ── */
+  var PRODUCE_NEXT = [
+    { id: 'winterprince', tag: '만감류', emoji: '🍊', name: '윈터프린스', when: '12월 상순~',
+      line: '당도 12.5~13.5 · 껍질 잘 벗겨짐', region: '제주(농촌진흥청 육성)',
+      taste: '당도 12.5~13.5브릭스, 산 1.0~1.2%. 과즙이 많고 껍질이 잘 벗겨져 일반 감귤처럼 먹기 편함',
+      tip: '껍질이 매끈하고 무거운 것. 저장 30일이 지나면 풍미가 떨어지니 일찍 먹는 편이 좋음',
+      note: '농촌진흥청 감귤연구소가 육성한 국내 품종으로, 만감류 중 드물게 12월 상순부터 나옵니다.' },
+    { id: 'hwanggold', tag: '만감류', emoji: '🍊', name: '황금향', when: '12월 중순~',
+      line: '당도 11~12 · 산미 적고 부드러움', region: '제주 서귀포·제주시',
+      taste: '당도 11~12브릭스, 산미 1.0% 이하. 속껍질이 얇고 부드러운 단맛',
+      tip: '껍질이 붉고 매끈한 것, 꼭지가 마르지 않은 것',
+      note: '만감류 가운데 가장 이른 축이라 12월 중순께 완숙 물량이 나옵니다.' },
+    { id: 'minihyang', tag: '만감류', emoji: '🍊', name: '미니향', when: '12월~1월',
+      line: '골프공 크기 · 당도 15', region: '제주',
+      taste: '30~40g의 작은 알에 당도 15브릭스·산 0.7%. 진한 단맛',
+      tip: '알이 단단하고 껍질에 윤기가 있는 것',
+      note: '농촌진흥청 육성 품종. 작은 알을 찾는 수요를 겨냥했습니다.' },
+    { id: 'redhyang', tag: '만감류', emoji: '🍊', name: '레드향', when: '12월 말~2월',
+      line: '당도 13~14 · 진한 단맛', region: '제주',
+      taste: '당도 13~14브릭스. 과육이 부드럽고 단맛이 진하며 껍질이 붉게 익음',
+      tip: '껍질 색이 붉고 고른 것, 들었을 때 무거운 것',
+      note: '한라봉×서지향 교배종. 설 선물 수요가 몰려 1월 중순이 정점입니다.' },
+    { id: 'sebal', tag: '겨울 나물', emoji: '🌿', name: '세발나물', when: '12~3월',
+      line: '짠맛·향, 마그네슘 풍부', region: '전남 해남·신안',
+      taste: '갯벌에서 자란 염생식물. 짠맛과 향이 독특하고 마그네슘이 많음',
+      tip: '줄기가 가늘고 마르지 않은 것, 누런 잎이 적은 것',
+      note: '해남이 최대 주산지(시설 20ha). 12~3월에 값이 가장 좋습니다.' },
+    { id: 'bomdong-next', tag: '겨울 나물', emoji: '🥬', name: '봄동', when: '1~2월 최고',
+      line: '서리 맞아 단맛', region: '해남·진도·제주',
+      taste: '서리를 맞아 단맛이 오르고 잎이 부드러움',
+      tip: '속잎이 노랗고 흰 줄기가 도톰한 것',
+      note: '1~2월이 가장 단맛. 겉절이·된장국에 맞습니다.' },
+    { id: 'hallabong', tag: '만감류', emoji: '🍊', name: '한라봉', when: '1~4월 (2월 정점)',
+      line: '당도 13~14 · 향·과즙 풍부', region: '제주 서귀포',
+      taste: '당도 13~14브릭스. 향이 강하고 과즙이 풍부하며 껍질은 두껍지만 잘 벗겨짐',
+      tip: '꼭지가 붙어 있고 무거운 것, 껍질에 탄력이 있는 것',
+      note: '1~4월 출하, 2월 상중순이 정점. 설 선물 물량이 집중됩니다.' },
+    { id: 'naengi', tag: '겨울 나물', emoji: '🌱', name: '냉이', when: '1~4월',
+      line: '쌉싸름한 봄 향', region: '충남 서산·홍성',
+      taste: '쌉싸름한 향과 뿌리의 단맛. 황토·해풍에서 자란 것이 향이 강함',
+      tip: '뿌리가 길고 잎이 시들지 않은 것',
+      note: '10월 파종해 1~3월 시설, 2~4월 노지 출하.' },
+    { id: 'dallae', tag: '겨울 나물', emoji: '🌱', name: '달래', when: '1~4월',
+      line: '알싸한 향, 뿌리 단단', region: '충남 서산(전국 50~70%)',
+      taste: '알싸한 향이 강하고 뿌리가 단단. 겨울에 향이 더 진해짐',
+      tip: '뿌리 알이 통통하고 잎이 마르지 않은 것',
+      note: '서산이 전국 생산의 50~70%(지리적표시 2013). 1~3월 시설, 10~5월 노지.' },
+    { id: 'cheonhye', tag: '만감류', emoji: '🍊', name: '천혜향', when: '2~3월',
+      line: '당도 13 · 산미 적고 향 강함', region: '제주',
+      taste: '당도 13브릭스, 산미가 적고 향이 매우 강함. 과즙 많고 과육 부드러움',
+      tip: '향이 진하고 껍질에 탄력이 있는 것',
+      note: '2~3월 출하, 2월 하순이 정점입니다.' },
+    { id: 'karahyang', tag: '만감류', emoji: '🍊', name: '카라향', when: '4~5월',
+      line: '당도 14 · 먹기 편한 소과', region: '제주',
+      taste: '당도 14브릭스 기준, 산미 적고 향이 좋음. 알이 작아 먹기 편함',
+      tip: '알이 단단하고 매끈한 것',
+      note: '4~5월, 만감류 시즌의 마무리 품목입니다.' }
+  ];
+  function produceKind(n) { return n.tag === '겨울 나물' ? 'veg' : 'fruit'; }
   var LV_ORDER = ['소', '돼지', '닭', '수입 소고기', '수입 돼지고기', '계란', '우유'];
 
   function esc(value) {
@@ -1421,10 +1489,17 @@
   var modalSub = document.getElementById('chartModalSub');
   var modalSrcs = document.getElementById('chartModalSrcs');
   var modalBody = document.getElementById('chartModalBody');
-  function openSeaNext(id) {
+  var modalOpener = null;
+  function rememberOpener(el) {
+    if (el && typeof el.focus === 'function') { modalOpener = el; return; }
+    var ae = document.activeElement;
+    modalOpener = (ae && ae !== document.body && !modalEl.contains(ae)) ? ae : null;
+  }
+  function openSeaNext(id, opener) {
     var s = null;
     for (var i = 0; i < SEAFOOD_NEXT.length; i++) if (SEAFOOD_NEXT[i].id === id) s = SEAFOOD_NEXT[i];
     if (!s) return;
+    rememberOpener(opener);
     chartState.itemId = null; chartState.srcId = null; chartState.sel = 0;
     modalTitle.innerHTML = esc(s.name) + '<span class="seabadge">수산</span>';
     modalSub.textContent = s.tag + ' · 제철 수산물 예고 · ' + s.when;
@@ -1440,6 +1515,29 @@
       '<ul class="sea-pick"><li>' + esc(s.tip) + '</li></ul>' +
       (s.caution ? '<p class="sea-caut">⚠️ ' + esc(s.caution) + '</p>' : '') +
       '<p class="sea-src">' + esc(s.note) + ' 제철 시기는 해마다 2~4주씩 달라지며, 산지·수온에 따라 출하 시기가 달라집니다. 가격·시세는 이 페이지의 <b>수산·축산</b> 시세표(KAMIS)에서 확인하세요.</p>';
+    modalEl.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function openProduceNext(id, opener) {
+    var n = null;
+    for (var i = 0; i < PRODUCE_NEXT.length; i++) if (PRODUCE_NEXT[i].id === id) n = PRODUCE_NEXT[i];
+    if (!n) return;
+    var kind = produceKind(n);
+    rememberOpener(opener);
+    chartState.itemId = null; chartState.srcId = null; chartState.sel = 0;
+    modalTitle.innerHTML = esc(n.name) + '<span class="seabadge ' + kind + '">' + (kind === 'veg' ? '채소' : '과일') + '</span>';
+    modalSub.textContent = n.tag + ' · 출하 예고 · ' + n.when;
+    modalSrcs.hidden = true; modalSrcs.innerHTML = '';
+    modalBody.innerHTML =
+      '<p class="sea-stamp">출하 예고 · ' + esc(n.when) + '</p>' +
+      '<dl class="sea-kv">' +
+        '<div><dt>출하·제철 시기</dt><dd>' + esc(n.when) + '</dd></div>' +
+        '<div><dt>주산지</dt><dd>' + esc(n.region) + '</dd></div>' +
+        '<div><dt>맛·식감</dt><dd>' + esc(n.taste) + '</dd></div>' +
+      '</dl>' +
+      '<h3 class="sea-h">고르는 법</h3>' +
+      '<ul class="sea-pick"><li>' + esc(n.tip) + '</li></ul>' +
+      '<p class="sea-src">' + esc(n.note) + ' 출하·제철 시기는 산지·기상 여건에 따라 해마다 조금씩 달라질 수 있습니다.</p>';
     modalEl.hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -1540,9 +1638,10 @@
       if (act) chips.scrollLeft = Math.max(0, act.offsetLeft - (chips.clientWidth - act.offsetWidth) / 2);
     }
   }
-  function openChart(itemId) {
+  function openChart(itemId, opener) {
     var item = findItem(itemId);
     if (!item || !item.series || item.series.length < 2) return;
+    rememberOpener(opener);
     chartState.itemId = item.id;
     chartState.srcId = item.id;
     chartState.sel = item.series.length - 1;
@@ -1568,6 +1667,11 @@
   function closeChart() {
     modalEl.hidden = true;
     document.body.style.overflow = '';
+    var op = modalOpener;
+    modalOpener = null;
+    if (op && document.documentElement.contains(op) && typeof op.focus === 'function') {
+      try { op.focus({ preventScroll: true }); } catch (e) { try { op.focus(); } catch (e2) {} }
+    }
   }
 
   function quoteHTML(item) {
@@ -1857,6 +1961,23 @@
       '<p class="nu-foot">전표를 누르면 출하·제철 시기, 주산지, 고르는 법이 열립니다. 제철 시기는 해마다 2~4주씩 달라집니다.</p>' +
     '</section>';
   }
+  function produceNextHTML(filter) {
+    var kind = filter === '국산 채소' ? 'veg' : 'fruit';
+    var list = PRODUCE_NEXT.filter(function (n) { return produceKind(n) === kind; });
+    var sub = kind === 'veg' ? '겨울~초봄 제철 나물 예고' : '만감류 · 12월~봄 출하';
+    return '<section class="nextup produce-next" aria-labelledby="produceNextTitle">' +
+      '<div class="nu-head"><h2 id="produceNextTitle">🔜 출하 예고</h2><p>' + esc(sub) + '</p></div>' +
+      '<div class="nu-rail">' + list.map(function (n) {
+        return '<button type="button" class="nu-ticket ' + kind + '" data-next="' + esc(n.id) + '" aria-label="' + esc(n.name) + ' 출하 예고 자세히 보기">' +
+          '<span class="tag">' + esc(n.tag) + '</span>' +
+          '<span class="nm"><span aria-hidden="true">' + n.emoji + '</span>' + esc(n.name) + '</span>' +
+          '<span class="when">' + esc(n.when) + '</span>' +
+          '<span class="line">' + esc(n.line) + '</span>' +
+        '</button>';
+      }).join('') + '</div>' +
+      '<p class="nu-foot">전표를 누르면 출하·제철 시기, 주산지, 고르는 법이 열립니다. 출하 시기는 산지·기상 여건에 따라 해마다 조금씩 달라집니다.</p>' +
+    '</section>';
+  }
   function lvPct(r) {
     if (r.prev_avg_price == null || !r.prev_avg_price) return null;
     return (r.avg_price - r.prev_avg_price) / r.prev_avg_price * 100;
@@ -2034,12 +2155,16 @@
       }
       map[key].quotes.push(item);
     });
-    board.innerHTML = summaryHTML(state.filter) + groups.map(cardHTML).join('');
+    var nextHtml = (state.filter === '국산 과일' || state.filter === '국산 채소') ? produceNextHTML(state.filter) : '';
+    board.innerHTML = nextHtml + summaryHTML(state.filter) + groups.map(cardHTML).join('');
   }
 
   function setFilter(filter, opts) {
     state.filter = filter || 'all';
     if (state.filter === 'study') state.studyGroup = '전체';
+    /* 품종공부(catalog) 활성 시 중복 시세용 4칩 숨김, 제철시세 복귀 시 다시 노출 */
+    if (filtersEl) filtersEl.hidden = state.filter === 'study';
+    syncFilterH();
     buttons.forEach(function (b) {
       var on = b.getAttribute('data-filter') === state.filter;
       b.classList.toggle('is-active', on);
@@ -2073,12 +2198,17 @@
     }
     var chEl = ev.target.closest('[data-chart]');
     if (chEl) {
-      openChart(chEl.getAttribute('data-chart'));
+      openChart(chEl.getAttribute('data-chart'), chEl);
+      return;
+    }
+    var pnEl = ev.target.closest('[data-next]');
+    if (pnEl) {
+      openProduceNext(pnEl.getAttribute('data-next'), pnEl);
       return;
     }
     var seaEl = ev.target.closest('[data-sea]');
     if (seaEl) {
-      openSeaNext(seaEl.getAttribute('data-sea'));
+      openSeaNext(seaEl.getAttribute('data-sea'), seaEl);
       return;
     }
     var lvEl = ev.target.closest('[data-lv]');
@@ -2143,7 +2273,6 @@
     if (ev.key === 'Escape' && !modalEl.hidden) closeChart();
   });
 
-  var filtersEl = document.querySelector('.filters');
   function syncFilterH() {
     if (filtersEl) document.documentElement.style.setProperty('--filterh', filtersEl.offsetHeight + 'px');
   }
