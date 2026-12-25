@@ -1079,6 +1079,24 @@
     .site-tab { transition: none; }
     .site-swap { animation: none; }
   }
+
+  /* ── 구매판단 1단계: 사실형 가격 신호 · 제철 출하 참고 (서로 합치지 않고 따로 표기) ── */
+  .sig-guide { margin: 8px 2px 2px; color: #55514A; font-size: 12.5px; font-weight: 550; line-height: 1.6; letter-spacing: -0.01em; word-break: keep-all; }
+  .sig-guide[hidden] { display: none; }
+  .sig-box { display: flex; flex-direction: column; gap: 5px; margin-top: 9px; padding: 9px 11px; background: #FBF9F4; border: 1px solid #EDE8DE; border-radius: 10px; }
+  .sig-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; }
+  .sig-badge, .season-badge { display: inline-flex; align-items: center; padding: 3px 9px; border: 1px solid transparent; border-radius: 7px; font-size: 12.5px; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; white-space: nowrap; }
+  .sig-badge.low { background: #E6ECE8; color: #335042; border-color: #B8C9BF; }
+  .sig-badge.high { background: #F5E5DF; color: #8B3E2E; border-color: #DDB8AC; }
+  .sig-badge.similar { background: #F1ECE2; color: #5A5248; border-color: #DDD5C6; }
+  .sig-badge.insufficient { background: #F1EFEA; color: #5A5248; border-color: #DDD5C6; }
+  .season-badge.in { background: #F4EFE4; color: #6B5433; border-color: #E0D3BB; }
+  .season-badge.off { background: #F3F1EC; color: #6A655D; border-color: #DDD8CE; }
+  .sig-evi { margin: 0; color: #55514A; font-size: 12.5px; line-height: 1.55; letter-spacing: -0.01em; word-break: keep-all; }
+  .sig-foot { display: flex; justify-content: flex-end; margin-top: 1px; }
+  .sig-more { appearance: none; -webkit-appearance: none; border: 0; background: none; margin: -3px -2px; padding: 4px 2px; color: var(--accent-deep); font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+  .sig-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 5px; }
+  .kintro-text.kintro-sig { margin-top: 2px; color: var(--muted); font-size: 12.5px; }
 </style>
 </head>
 <body>
@@ -1118,6 +1136,7 @@
     </aside>
 
     <p class="disclaimer">가락·구리 공영도매시장 경락가 · 수산·축산물은 KAMIS 전국 평균(소매·중도매) 기준</p>
+    <p class="sig-guide" id="sigGuide">※ 제철 출하 참고와 최근 7~10거래일 중앙값(±10%) 기준을 따로 보여 드립니다. 도매 경락가 기준이며 실제 소매 구매가·당도·신선도와 다를 수 있습니다.</p>
 
     <nav class="filters" aria-label="품목 분류">
       <button type="button" class="pill is-active" data-filter="all" aria-pressed="true">전체</button>
@@ -1184,6 +1203,8 @@
     { key: 'livestock_retail', label: '🥩 축산물 소매', short: '축산물 소매', scope: '전국 18개 시·도', live: true }
   ];
   var state = { items: [], varieties: [], kamis: null, filter: 'all', studyGroup: '전체', studyMonth: NOW_MONTH, kamisMode: 'seafood_retail', priceDate: '', prevDate: '' };
+  var VAR_BY_NAME = {};
+  var sigGuideEl = document.getElementById('sigGuide');
   /* 상단 3탭(오일장·제철시세·품종공부)과 필터 상태를 맞춘다. 품종공부는 시세 칩이 아니라 상단 탭에서 연다. */
   var siteTabs = Array.prototype.slice.call(document.querySelectorAll('.site-tab[data-stab]'));
   var heroTitleEl = document.getElementById('heroTitle');
@@ -1392,6 +1413,84 @@
   function seriesColor(item) { return item.market === '구리시장' ? '#7B6340' : '#4C5947'; }
   function unitWord(item) { return item.market === '구리시장' ? '집계일' : '거래일'; }
   function prevWord(item) { return item.market === '구리시장' ? '직전 집계일' : '전일'; }
+
+  /* ── 구매판단 1단계: 사실형 가격 신호(직전 7~10 유효 거래일 중앙값 ±10%) · 제철 출하 참고 분리 ── */
+  function buildVarietyMap(varieties) {
+    var map = {};
+    (varieties || []).forEach(function (v) { if (v && v.name && !map[v.name]) map[v.name] = v; });
+    return map;
+  }
+  function medianOf(nums) {
+    var a = nums.slice().sort(function (x, y) { return x - y; });
+    var k = a.length;
+    if (!k) return null;
+    return k % 2 ? a[(k - 1) / 2] : (a[k / 2 - 1] + a[k / 2]) / 2;
+  }
+  function signedPct(v) {
+    var r = Math.round(Number(v) * 10) / 10;
+    if (r === 0) return '0.0%';
+    return (r > 0 ? '+' : '-') + Math.abs(r).toFixed(1) + '%';
+  }
+  /* item.series에서 당일(price_date)을 빼고 price>0인 유효 거래일만 날짜 오름차순으로 골라 최근 10개 사용.
+     제철 참고는 price_date의 월과 품종 도감 varieties.months로 판정하며, 가격 신호와 섞지 않는다. */
+  function computePriceSignal(item, varietyMap) {
+    item = item || {};
+    var cur = String(item.price_date || state.priceDate || '');
+    var P = Number(item.price);
+    var prev = [];
+    var series = item.series || [];
+    for (var i = 0; i < series.length; i++) {
+      var p = series[i];
+      if (!p || p.length < 2) continue;
+      if (String(p[0]) === cur) continue;
+      var v = Number(p[1]);
+      if (!(v > 0)) continue;
+      prev.push([String(p[0]), v]);
+    }
+    prev.sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
+    prev = prev.slice(-10);
+    var n = prev.length;
+
+    var map = varietyMap || VAR_BY_NAME;
+    var vari = (map && Object.prototype.hasOwnProperty.call(map, item.name)) ? map[item.name] : null;
+    var m = /^(\d{4})-(\d{2})/.exec(cur);
+    var month = m ? parseInt(m[2], 10) : (new Date().getMonth() + 1);
+    var season = null;
+    if (vari && Object.prototype.toString.call(vari.months) === '[object Array]') {
+      season = vari.months.indexOf(month) >= 0 ? 'in' : 'off';
+    }
+    var sig = { status: 'insufficient', label: '비교 자료 부족', n: n, median: null, diffPct: null,
+      season: season, variety: vari, month: month };
+    if (!(P > 0) || n < 7) return sig;
+    var med = medianOf(prev.map(function (q) { return q[1]; }));
+    var diff = (P / med - 1) * 100;
+    sig.median = med;
+    sig.diffPct = diff;
+    if (diff <= -10) { sig.status = 'low'; sig.label = '최근 같은 조건보다 낮아요'; }
+    else if (diff > 10) { sig.status = 'high'; sig.label = '최근 같은 조건보다 높아요'; }
+    else { sig.status = 'similar'; sig.label = '최근 같은 조건과 비슷해요'; }
+    return sig;
+  }
+  function sigEvidenceText(sig, item) {
+    if (sig.status === 'insufficient') return '유효 거래일 ' + sig.n + '건 · 최소 7거래일 필요';
+    var gradeLabel = /등급$/.test(item.grade) ? item.grade : item.grade + ' 등급';
+    return '직전 ' + sig.n + '거래일 중앙값 ' + won(Math.round(sig.median)) + '원 대비 ' + signedPct(sig.diffPct) +
+      ' · ' + item.market + ' ' + gradeLabel + ' 경락가';
+  }
+  function sigBoxHTML(item) {
+    var sig = computePriceSignal(item, VAR_BY_NAME);
+    var html = '<div class="sig-box" data-sig="' + sig.status + '" data-sig-name="' + esc(item.name) + '" data-sig-market="' + esc(item.market) + '" data-sig-grade="' + esc(item.grade) + '" data-sig-n="' + sig.n + '" data-sig-diff="' + (sig.diffPct == null ? '' : Math.round(sig.diffPct * 10) / 10) + '">';
+    html += '<div class="sig-badges">' +
+      '<span class="sig-badge ' + sig.status + '">' + esc(sig.label) + '</span>' +
+      (sig.season === 'in' ? '<span class="season-badge in">제철 출하 시기</span>' : sig.season === 'off' ? '<span class="season-badge off">비제철</span>' : '') +
+      '</div>';
+    html += '<p class="sig-evi">' + esc(sigEvidenceText(sig, item)) + '</p>';
+    if (sig.variety) {
+      html += '<div class="sig-foot"><button type="button" class="sig-more" data-go-variety="' + esc(item.name) + '" aria-label="' + esc(item.name) + ' 고르는 법 보기">고르는 법 보기 →</button></div>';
+    }
+    html += '</div>';
+    return html;
+  }
 
   /* 가로 diverging 막대: 0% 기준 오른쪽 = 상승, 왼쪽 = 하락, 큰 순서로 위에서 아래로 */
   function divBarSVG(rows, opts) {
@@ -1690,7 +1789,28 @@
         (diff ? '<span class="q-diff">' + diff + '</span>' : '') +
         '<span class="q-date">' + dotDate(item.price_date) + '</span>' +
       '</div>' +
+      sigBoxHTML(item) +
     '</li>';
+  }
+
+  /* 고르는 법 보기 → 같은 페이지 품종 도감으로 이동해 해당 카드를 펼치고 강조 */
+  function goVariety(name) {
+    state.studyMonth = 0;
+    state.studyGroup = '전체';
+    setFilter('study');
+    var cards = board.querySelectorAll('.vcard');
+    var hit = null;
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].getAttribute('data-vname') === name) { hit = cards[i]; break; }
+    }
+    if (!hit) return;
+    var det = hit.querySelector('details.more');
+    if (det) det.open = true;
+    hit.classList.add('us-hit');
+    setTimeout(function () {
+      try { hit.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { hit.scrollIntoView(); } catch (e2) {} }
+    }, 120);
+    setTimeout(function () { hit.classList.remove('us-hit'); }, 2800);
   }
 
   function detailHTML(item) {
@@ -1836,7 +1956,7 @@
 
     var isNow = hasMonth(v, NOW_MONTH);
     var mlabel = monthsLabel(v.months);
-    return '<article class="card vcard" data-group="' + esc(v.group) + '" data-kind="' + esc(v.kind) + '">' +
+    return '<article class="card vcard" data-group="' + esc(v.group) + '" data-kind="' + esc(v.kind) + '" data-vname="' + esc(v.name) + '">' +
       '<header class="card-head">' +
         '<h2 class="card-name"><span class="vemoji" aria-hidden="true">' + esc(v.emoji) + '</span>' + esc(v.name) + '</h2>' +
         '<span class="vgroup">' + esc(v.group) + '</span>' +
@@ -2092,6 +2212,7 @@
       livestockTrendHTML() +
       '<p class="kintro-text"><b>' + esc(k.source) + '</b> <span class="dot">·</span> 일별 도·소매 가격정보(15156057) <span class="dot">·</span> 기준일 <b>' + esc(dot(k.survey_date)) + '</b> <span class="dot">·</span> 전일 <b>' + esc(dot(k.prev_survey_date)) + '</b></p>' +
       '<p class="kintro-text">전국 시군구·시장 조사값을 품목·품종·등급·단위별로 단순 평균한 값이라, 서울 가락시장 경락가와는 기준이 다릅니다. ' + esc(k.prev_note || '') + '</p>' +
+      '<p class="kintro-text kintro-sig">최근 7거래일 이상 시계열 누적 전이라 가격 비교 신호는 도매 과채에만 표시됩니다.</p>' +
       subHtml +
       kamisBarsHTML(rows, cur, k) +
       '<p class="ssummary" aria-live="polite"><b>' + esc(cur.short) + ' ' + names.length + '개 품목 · ' + rows.length + '개 조사표</b> <span>(' + esc(cur.scope) + ')</span></p>' +
@@ -2128,7 +2249,11 @@
     '</li>';
   }
 
+  function syncSigGuide() {
+    if (sigGuideEl) sigGuideEl.hidden = (state.filter === 'study' || state.filter === 'kamis');
+  }
   function render() {
+    syncSigGuide();
     board.classList.toggle('is-study', state.filter === 'study');
     if (state.filter === 'study') {
       renderStudy();
@@ -2187,13 +2312,20 @@
       window.scrollTo(0, 0);
     });
   });
-  window.__rsMarket = { setFilter: setFilter, getFilter: function () { return state.filter; } };
+  window.__rsMarket = { setFilter: setFilter, getFilter: function () { return state.filter; },
+    computePriceSignal: function (item) { return computePriceSignal(item, VAR_BY_NAME); },
+    goVariety: goVariety };
 
   board.addEventListener('click', function (ev) {
     if (!ev.target || !ev.target.closest) return;
     if (ev.target.closest('#boardRetry')) {
       board.innerHTML = stateHTML('loading', '시세를 불러오는 중…');
       loadData();
+      return;
+    }
+    var gvEl = ev.target.closest('[data-go-variety]');
+    if (gvEl) {
+      goVariety(gvEl.getAttribute('data-go-variety'));
       return;
     }
     var chEl = ev.target.closest('[data-chart]');
@@ -2289,6 +2421,7 @@
       .then(function (data) {
         state.items = Array.isArray(data.items) ? data.items : [];
         state.varieties = Array.isArray(data.varieties) ? data.varieties : [];
+        VAR_BY_NAME = buildVarietyMap(state.varieties);
         state.kamis = data.kamis || null;
         state.priceDate = data.price_date || '';
         state.prevDate = data.prev_date || '';
