@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "title": "제철 과채 도매시세",
- "updated_at": "2026-12-25T07:05:32+09:00",
+ "updated_at": "2026-12-25T11:45:10+09:00",
  "price_date": "2026-12-25",
  "prev_date": "2026-12-24",
  "disclaimer": "공영도매시장 경락가 기준 · 소매·납품 가격은 별도",
  "source_notes": {
-  "garak": "서울시농수산식품공사 가락시장 종합시황정보 · 품목별 가격(경매제). 12/25 06:53 조회 기준으로 국산 채소·수입 채소는 2026-12-25 확정(전일 12-24 대비), 국산 과일·수입 과일은 2026-12-24 확정(전일 12-23 대비, 11시 이후 확정)을 싣습니다. 등급(특·상·보통·하)은 경락가를 높은 순으로 물량 비중 5%·35%·40%·20%로 나눈 구간 평균이며, 표에는 통상 기준가로 쓰는 '상' 등급을 싣습니다.",
-  "guri": "구리농수산물공사 실시간 가격정보(2026-12-25 06:52 조회 · 123행, 오전 부분 집계). 같은 품목·규격의 낙찰 건을 수량으로 가중 평균한 전체 등급 값이며, 등급 표기는 출하자 표기 기준입니다. 2026-12-25 06:52 조회 시점에는 배추·무·시금치·대파·애호박·오이의 구리 집계가 아직 올라오기 전이라 가락 시세만 싣습니다.",
+  "garak": "서울시농수산식품공사 가락시장 종합시황정보 · 품목별 가격(경매제). 12/25 11:34 재조회 기준으로 국산 채소·수입 채소·국산 과일·수입 과일 모두 2026-12-25 확정(전일 12-24 대비)을 싣습니다. 등급(특·상·보통·하)은 경락가를 높은 순으로 물량 비중 5%·35%·40%·20%로 나눈 구간 평균이며, 표에는 통상 기준가로 쓰는 '상' 등급을 싣습니다.",
+  "guri": "구리농수산물공사 실시간 가격정보(2026-12-25 11:36 재조회 · 123행, 오전 부분 집계). 같은 품목·규격의 낙찰 건을 수량으로 가중 평균한 전체 등급 값이며, 등급 표기는 출하자 표기 기준입니다. 2026-12-25 11:36 재조회 시점에도 배추·무·시금치·대파·애호박·오이의 구리 집계가 아직 올라오기 전이라 가락 시세만 싣습니다.",
   "unit_note": "가격은 표시된 규격 1단위(상자·망·단) 기준입니다. 가락과 구리는 규격·등급 집계 방식이 달라 같은 품목이라도 금액이 다를 수 있습니다."
  },
  "sources": [
@@ -52,51 +52,51 @@
    "market": "가락시장",
    "grade": "상",
    "unit": "5kg 상자",
-   "price": 14020,
-   "price_date": "2026-12-24",
-   "prev_date": "2026-12-23",
-   "prev_price": 15005,
-   "change_amount": -985,
-   "change_pct": -6.6,
-   "low": 11500,
-   "high": 19000,
-   "variety_note": "온주(노지) · 5kg 상자 기준. 3kg 상자 상 19,215원(+13.2%) · 10kg 상자 상 9,989원(-0.1%)",
+   "price": 14382,
+   "price_date": "2026-12-25",
+   "prev_date": "2026-12-24",
+   "prev_price": 14020,
+   "change_amount": 362,
+   "change_pct": 2.6,
+   "low": 12000,
+   "high": 20000,
+   "variety_note": "온주(노지) · 5kg 상자 기준. 3kg 상자 상 18,740원(-2.5%) · 10kg 상자 상 9,289원(-7.0%)",
    "grades": [
     {
      "grade": "특",
-     "price": 24596,
-     "prev_price": 24625,
-     "change_amount": -29,
-     "change_pct": -0.1,
-     "low": 19000,
-     "high": 42000
+     "price": 24796,
+     "prev_price": 24596,
+     "change_amount": 200,
+     "change_pct": 0.8,
+     "low": 20000,
+     "high": 51000
     },
     {
      "grade": "상",
-     "price": 14020,
-     "prev_price": 15005,
-     "change_amount": -985,
-     "change_pct": -6.6,
-     "low": 11500,
-     "high": 19000
+     "price": 14382,
+     "prev_price": 14020,
+     "change_amount": 362,
+     "change_pct": 2.6,
+     "low": 12000,
+     "high": 20000
     },
     {
      "grade": "보통",
-     "price": 9224,
-     "prev_price": 10145,
-     "change_amount": -921,
-     "change_pct": -9.1,
-     "low": 7000,
-     "high": 11500
+     "price": 9579,
+     "prev_price": 9224,
+     "change_amount": 355,
+     "change_pct": 3.8,
+     "low": 7500,
+     "high": 12000
     },
     {
      "grade": "하",
-     "price": 5825,
-     "prev_price": 6883,
-     "change_amount": -1058,
-     "change_pct": -15.4,
-     "low": 3000,
-     "high": 7000
+     "price": 6060,
+     "prev_price": 5825,
+     "change_amount": 235,
+     "change_pct": 4.0,
+     "low": 2000,
+     "high": 7500
     }
    ],
    "series": [
@@ -139,6 +139,10 @@
     [
      "2026-12-24",
      14020
+    ],
+    [
+     "2026-12-25",
+     14382
     ]
    ]
   },
@@ -218,51 +222,51 @@
    "market": "가락시장",
    "grade": "상",
    "unit": "2kg 상자",
-   "price": 47013,
-   "price_date": "2026-12-24",
-   "prev_date": "2026-12-23",
-   "prev_price": 48149,
-   "change_amount": -1136,
-   "change_pct": -2.4,
-   "low": 45000,
-   "high": 51000,
-   "variety_note": "설향 중심. 금실 2kg 상 75,982원(+11.9%) · 킹스베리 45,971원(+2.2%) · 죽향 120,278원(-5.2%)",
+   "price": 45996,
+   "price_date": "2026-12-25",
+   "prev_date": "2026-12-24",
+   "prev_price": 47013,
+   "change_amount": -1017,
+   "change_pct": -2.2,
+   "low": 44000,
+   "high": 50000,
+   "variety_note": "설향 중심. 금실 2kg 상 67,746원(-10.8%) · 킹스베리 49,439원(+7.5%) · 죽향 120,278원(보합)",
    "grades": [
     {
      "grade": "특",
-     "price": 56337,
-     "prev_price": 54121,
-     "change_amount": 2216,
-     "change_pct": 4.1,
-     "low": 51000,
-     "high": 73000
+     "price": 56151,
+     "prev_price": 56337,
+     "change_amount": -186,
+     "change_pct": -0.3,
+     "low": 50000,
+     "high": 79000
     },
     {
      "grade": "상",
-     "price": 47013,
-     "prev_price": 48149,
-     "change_amount": -1136,
-     "change_pct": -2.4,
-     "low": 45000,
-     "high": 51000
+     "price": 45996,
+     "prev_price": 47013,
+     "change_amount": -1017,
+     "change_pct": -2.2,
+     "low": 44000,
+     "high": 50000
     },
     {
      "grade": "보통",
-     "price": 41845,
-     "prev_price": 43650,
-     "change_amount": -1805,
-     "change_pct": -4.1,
-     "low": 39000,
-     "high": 45000
+     "price": 40527,
+     "prev_price": 41845,
+     "change_amount": -1318,
+     "change_pct": -3.1,
+     "low": 36000,
+     "high": 44000
     },
     {
      "grade": "하",
-     "price": 34459,
-     "prev_price": 36853,
-     "change_amount": -2394,
-     "change_pct": -6.5,
-     "low": 5000,
-     "high": 39000
+     "price": 29547,
+     "prev_price": 34459,
+     "change_amount": -4912,
+     "change_pct": -14.3,
+     "low": 6000,
+     "high": 36000
     }
    ],
    "series": [
@@ -305,6 +309,10 @@
     [
      "2026-12-24",
      47013
+    ],
+    [
+     "2026-12-25",
+     45996
     ]
    ]
   },
@@ -384,51 +392,51 @@
    "market": "가락시장",
    "grade": "상",
    "unit": "10kg 상자",
-   "price": 52262,
-   "price_date": "2026-12-24",
-   "prev_date": "2026-12-23",
-   "prev_price": 53924,
-   "change_amount": -1662,
-   "change_pct": -3.1,
-   "low": 42000,
-   "high": 75000,
-   "variety_note": "부사 중심(전 품종 합산). 부사 10kg 상 59,631원(-10.8%) · 미시마 상 53,804원(-3.8%) · 감홍 52,250원(보합) · 시나노골드 상 43,452원(보합)",
+   "price": 45554,
+   "price_date": "2026-12-25",
+   "prev_date": "2026-12-24",
+   "prev_price": 52262,
+   "change_amount": -6708,
+   "change_pct": -12.8,
+   "low": 38000,
+   "high": 61000,
+   "variety_note": "부사 중심(전 품종 합산). 부사 10kg 상 56,270원(-5.6%) · 미시마 상 43,261원(-19.6%) · 감홍 52,250원(보합) · 시나노골드 상 43,452원(보합)",
    "grades": [
     {
      "grade": "특",
-     "price": 94198,
-     "prev_price": 94489,
-     "change_amount": -291,
-     "change_pct": -0.3,
-     "low": 75000,
+     "price": 89570,
+     "prev_price": 94198,
+     "change_amount": -4628,
+     "change_pct": -4.9,
+     "low": 61000,
      "high": 138000
     },
     {
      "grade": "상",
-     "price": 52262,
-     "prev_price": 53924,
-     "change_amount": -1662,
-     "change_pct": -3.1,
-     "low": 42000,
-     "high": 75000
+     "price": 45554,
+     "prev_price": 52262,
+     "change_amount": -6708,
+     "change_pct": -12.8,
+     "low": 38000,
+     "high": 61000
     },
     {
      "grade": "보통",
-     "price": 34137,
-     "prev_price": 36067,
-     "change_amount": -1930,
-     "change_pct": -5.4,
-     "low": 25000,
-     "high": 42000
+     "price": 28018,
+     "prev_price": 34137,
+     "change_amount": -6119,
+     "change_pct": -17.9,
+     "low": 21000,
+     "high": 38000
     },
     {
      "grade": "하",
-     "price": 19757,
-     "prev_price": 21080,
-     "change_amount": -1323,
-     "change_pct": -6.3,
-     "low": 6000,
-     "high": 25000
+     "price": 17908,
+     "prev_price": 19757,
+     "change_amount": -1849,
+     "change_pct": -9.4,
+     "low": 8000,
+     "high": 21000
     }
    ],
    "series": [
@@ -471,6 +479,10 @@
     [
      "2026-12-24",
      52262
+    ],
+    [
+     "2026-12-25",
+     45554
     ]
    ]
   },
@@ -550,51 +562,51 @@
    "market": "가락시장",
    "grade": "상",
    "unit": "15kg 상자",
-   "price": 51293,
-   "price_date": "2026-12-24",
-   "prev_date": "2026-12-23",
-   "prev_price": 62387,
-   "change_amount": -11094,
-   "change_pct": -17.8,
-   "low": 43000,
-   "high": 66000,
+   "price": 49456,
+   "price_date": "2026-12-25",
+   "prev_date": "2026-12-24",
+   "prev_price": 51293,
+   "change_amount": -1837,
+   "change_pct": -3.6,
+   "low": 46000,
+   "high": 60000,
    "variety_note": "신고 15kg. 7.5kg 상자 상 45,854원(보합) · 원황 15kg 상 31,757원(보합) · 화산 15kg 상 31,411원(보합)",
    "grades": [
     {
      "grade": "특",
-     "price": 78959,
-     "prev_price": 105261,
-     "change_amount": -26302,
-     "change_pct": -25.0,
-     "low": 66000,
-     "high": 98000
+     "price": 78897,
+     "prev_price": 78959,
+     "change_amount": -62,
+     "change_pct": -0.1,
+     "low": 60000,
+     "high": 90000
     },
     {
      "grade": "상",
-     "price": 51293,
-     "prev_price": 62387,
-     "change_amount": -11094,
-     "change_pct": -17.8,
-     "low": 43000,
-     "high": 66000
+     "price": 49456,
+     "prev_price": 51293,
+     "change_amount": -1837,
+     "change_pct": -3.6,
+     "low": 46000,
+     "high": 60000
     },
     {
      "grade": "보통",
-     "price": 35676,
-     "prev_price": 35425,
-     "change_amount": 251,
-     "change_pct": 0.7,
-     "low": 30000,
-     "high": 43000
+     "price": 36262,
+     "prev_price": 35676,
+     "change_amount": 586,
+     "change_pct": 1.6,
+     "low": 33000,
+     "high": 46000
     },
     {
      "grade": "하",
-     "price": 22593,
-     "prev_price": 14313,
-     "change_amount": 8280,
-     "change_pct": 57.8,
+     "price": 24491,
+     "prev_price": 22593,
+     "change_amount": 1898,
+     "change_pct": 8.4,
      "low": 10000,
-     "high": 30000
+     "high": 33000
     }
    ],
    "series": [
@@ -637,6 +649,10 @@
     [
      "2026-12-24",
      51293
+    ],
+    [
+     "2026-12-25",
+     49456
     ]
    ]
   },
@@ -709,51 +725,51 @@
    "market": "가락시장",
    "grade": "상",
    "unit": "10kg 상자",
-   "price": 30537,
-   "price_date": "2026-12-24",
-   "prev_date": "2026-12-23",
-   "prev_price": 30675,
-   "change_amount": -138,
-   "change_pct": -0.4,
-   "low": 24000,
+   "price": 30857,
+   "price_date": "2026-12-25",
+   "prev_date": "2026-12-24",
+   "prev_price": 30537,
+   "change_amount": 320,
+   "change_pct": 1.0,
+   "low": 25000,
    "high": 40000,
    "variety_note": "부유 10kg. 상서 상 34,129원(보합) · 태추 28,889원(보합) · 송본 21,840원(보합)",
    "grades": [
     {
      "grade": "특",
-     "price": 44695,
-     "prev_price": 44786,
-     "change_amount": -91,
-     "change_pct": -0.2,
+     "price": 44453,
+     "prev_price": 44695,
+     "change_amount": -242,
+     "change_pct": -0.5,
      "low": 40000,
      "high": 60000
     },
     {
      "grade": "상",
-     "price": 30537,
-     "prev_price": 30675,
-     "change_amount": -138,
-     "change_pct": -0.4,
-     "low": 24000,
+     "price": 30857,
+     "prev_price": 30537,
+     "change_amount": 320,
+     "change_pct": 1.0,
+     "low": 25000,
      "high": 40000
     },
     {
      "grade": "보통",
-     "price": 18159,
-     "prev_price": 18752,
-     "change_amount": -593,
-     "change_pct": -3.2,
-     "low": 12500,
-     "high": 24000
+     "price": 19186,
+     "prev_price": 18159,
+     "change_amount": 1027,
+     "change_pct": 5.7,
+     "low": 14000,
+     "high": 25000
     },
     {
      "grade": "하",
-     "price": 9635,
-     "prev_price": 11170,
-     "change_amount": -1535,
-     "change_pct": -13.7,
-     "low": 4000,
-     "high": 12500
+     "price": 10617,
+     "prev_price": 9635,
+     "change_amount": 982,
+     "change_pct": 10.2,
+     "low": 4500,
+     "high": 14000
     }
    ],
    "series": [
@@ -796,6 +812,10 @@
     [
      "2026-12-24",
      30537
+    ],
+    [
+     "2026-12-25",
+     30857
     ]
    ]
   },
@@ -868,51 +888,51 @@
    "market": "가락시장",
    "grade": "상",
    "unit": "2kg 상자",
-   "price": 9149,
-   "price_date": "2026-12-24",
-   "prev_date": "2026-12-23",
-   "prev_price": 9040,
-   "change_amount": 109,
-   "change_pct": 1.2,
+   "price": 9285,
+   "price_date": "2026-12-25",
+   "prev_date": "2026-12-24",
+   "prev_price": 9149,
+   "change_amount": 136,
+   "change_pct": 1.5,
    "low": 8500,
-   "high": 11000,
-   "variety_note": "2kg 상자. 4kg 상자 상 20,160원(-2.1%) · 거봉 2kg 상 11,712원(보합) · 캠벨얼리 7,202원(보합) · 12월 물량은 저장분",
+   "high": 10000,
+   "variety_note": "2kg 상자. 4kg 상자 상 20,236원(+0.4%) · 거봉 2kg 상 11,712원(보합) · 캠벨얼리 7,202원(보합) · 12월 물량은 저장분",
    "grades": [
     {
      "grade": "특",
-     "price": 11878,
-     "prev_price": 11853,
-     "change_amount": 25,
-     "change_pct": 0.2,
-     "low": 11000,
-     "high": 14000
+     "price": 11307,
+     "prev_price": 11878,
+     "change_amount": -571,
+     "change_pct": -4.8,
+     "low": 10000,
+     "high": 13000
     },
     {
      "grade": "상",
-     "price": 9149,
-     "prev_price": 9040,
-     "change_amount": 109,
-     "change_pct": 1.2,
+     "price": 9285,
+     "prev_price": 9149,
+     "change_amount": 136,
+     "change_pct": 1.5,
      "low": 8500,
-     "high": 11000
+     "high": 10000
     },
     {
      "grade": "보통",
-     "price": 7297,
-     "prev_price": 6851,
-     "change_amount": 446,
-     "change_pct": 6.5,
-     "low": 5500,
+     "price": 7310,
+     "prev_price": 7297,
+     "change_amount": 13,
+     "change_pct": 0.2,
+     "low": 6000,
      "high": 8500
     },
     {
      "grade": "하",
-     "price": 4679,
-     "prev_price": 4337,
-     "change_amount": 342,
-     "change_pct": 7.9,
-     "low": 2000,
-     "high": 5500
+     "price": 4859,
+     "prev_price": 4679,
+     "change_amount": 180,
+     "change_pct": 3.8,
+     "low": 2500,
+     "high": 6000
     }
    ],
    "series": [
@@ -955,6 +975,10 @@
     [
      "2026-12-24",
      9149
+    ],
+    [
+     "2026-12-25",
+     9285
     ]
    ]
   },
