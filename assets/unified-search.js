@@ -63,7 +63,7 @@
   /* ── CSS ── */
   var CSS = [
     '.site-nav-in{grid-template-columns:repeat(2,minmax(0,1fr)) auto}',
-    '.site-tab.us-trigger{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:38px;padding:0 12px;border:1px solid var(--site-line,#E7E1D5);border-radius:999px;background:var(--site-paper2,#FBFAF6);color:var(--site-ink,#2F2A24);font-family:inherit;font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;line-height:1}',
+    '.site-tab.us-trigger{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:44px;padding:0 12px;border:1px solid var(--site-line,#E7E1D5);border-radius:999px;background:var(--site-paper2,#FBFAF6);color:var(--site-ink,#2F2A24);font-family:inherit;font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;line-height:1}',
     '.site-tab.us-trigger:active{opacity:.68}',
     '.site-tab.us-trigger:focus-visible{outline:2px solid var(--site-active,#8C4A32);outline-offset:2px}',
     '@media (max-width:350px){.site-tab.us-trigger{padding:0 9px;gap:2px}}',
@@ -116,8 +116,9 @@
   if (navIn && !navIn.querySelector('.us-trigger')) {
     trigger = doc.createElement('button');
     trigger.type = 'button';
+    trigger.id = 'siteSearchBtn';
     trigger.className = 'site-tab us-trigger';
-    trigger.setAttribute('aria-label', '통합 검색');
+    trigger.setAttribute('aria-label', '전체 통합 검색');
     trigger.innerHTML = '<span aria-hidden="true">🔍</span><span>검색</span>';
     navIn.appendChild(trigger);
   }
