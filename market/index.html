@@ -1025,20 +1025,17 @@
   .site-head { margin: 0 0 10px; }
   .site-brand { display: inline-flex; align-items: center; gap: 9px; color: var(--site-ink); text-decoration: none; border-radius: 10px; }
   .site-brand:focus-visible { outline: 2px solid var(--site-active); outline-offset: 3px; }
-  .site-mascot { display: block; width: 46px; height: 46px; flex: none; object-fit: contain; transform-origin: 50% 90%; animation: site-breathe 4.6s ease-in-out infinite; }
   .site-brand-text { display: flex; flex-direction: column; line-height: 1.22; min-width: 0; }
   .site-brand-name { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: var(--site-ink); }
   .site-brand-sub { margin-top: 1px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.01em; color: var(--site-muted); }
   .site-nav-wrap { position: sticky; top: 0; z-index: 30; margin: 0 calc(var(--page-pad) * -1); background: var(--site-bg); border-bottom: 1px solid var(--site-line); }
   .site-nav-wrap + .hero { padding-top: 10px; }
-  .site-nav-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; max-width: var(--site-max); margin: 0 auto; padding: 6px var(--page-pad) 8px; }
+  .site-nav-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; max-width: var(--site-max); margin: 0 auto; padding: 6px var(--page-pad) 8px; }
   .site-tab { display: flex; align-items: center; justify-content: center; height: 38px; border: 1px solid transparent; border-radius: 999px; color: var(--site-muted); font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1; text-decoration: none; white-space: nowrap; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
   .site-tab[aria-current="page"] { background: var(--site-active); border-color: var(--site-active); color: var(--site-active-ink); }
   .site-tab:focus-visible { outline: 2px solid var(--site-active); outline-offset: 2px; }
-  .site-tip { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 6px 11px 6px 7px; background: var(--site-paper2); border: 1px solid var(--site-line); border-radius: 999px; }
-  .site-tip-avatar { display: block; width: 30px; height: 30px; flex: none; object-fit: contain; border-radius: 50%; background: var(--site-wash); }
+  .site-tip { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 8px 14px; background: var(--site-paper2); border: 1px solid var(--site-line); border-radius: 999px; }
   .site-tip-text { margin: 0; min-width: 0; font-size: 12.5px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; color: var(--site-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  @keyframes site-breathe { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-2px) scale(1.025); } }
   @keyframes site-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
   .site-swap { animation: site-fade 0.22s ease; }
   @media (hover: hover) and (pointer: fine) {
@@ -1048,7 +1045,6 @@
     :root { --page-pad: 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .site-mascot { animation: none; }
     .site-tab { transition: none; }
     .site-swap { animation: none; }
   }
@@ -1059,10 +1055,6 @@
   <div class="wrap">
     <header class="site-head">
       <a class="site-brand" href="/five-day-markets/" aria-label="장터와 식탁 홈">
-        <picture>
-          <source srcset="/five-day-markets/assets/mascot-moonjar.webp" type="image/webp">
-          <img class="site-mascot" src="/five-day-markets/assets/mascot-moonjar.png" width="46" height="46" alt="" decoding="async">
-        </picture>
         <span class="site-brand-text">
           <span class="site-brand-name">장터와 식탁</span>
           <span class="site-brand-sub">전국 오일장 · 제철 시세</span>
@@ -1075,7 +1067,6 @@
         <div class="site-nav-in">
           <a class="site-tab" href="/five-day-markets/">오일장</a>
           <a class="site-tab" href="/five-day-markets/market/" aria-current="page">제철시세</a>
-          <a class="site-tab" href="/five-day-markets/link/">모아보기</a>
         </div>
       </nav>
     </div>
@@ -1087,10 +1078,6 @@
     </header>
 
     <aside class="site-tip" aria-label="안내">
-      <picture>
-        <source srcset="/five-day-markets/assets/mascot-bidan.webp" type="image/webp">
-        <img class="site-tip-avatar" src="/five-day-markets/assets/mascot-bidan.png" width="30" height="30" alt="" loading="lazy" decoding="async">
-      </picture>
       <p class="site-tip-text">공식 출처·거래일·단위를 확인하세요</p>
     </aside>
 

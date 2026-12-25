@@ -62,7 +62,7 @@
 
   /* ── CSS ── */
   var CSS = [
-    '.site-nav-in{grid-template-columns:repeat(3,minmax(0,1fr)) auto}',
+    '.site-nav-in{grid-template-columns:repeat(2,minmax(0,1fr)) auto}',
     '.site-tab.us-trigger{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:38px;padding:0 12px;border:1px solid var(--site-line,#E7E1D5);border-radius:999px;background:var(--site-paper2,#FBFAF6);color:var(--site-ink,#2F2A24);font-family:inherit;font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;line-height:1}',
     '.site-tab.us-trigger:active{opacity:.68}',
     '.site-tab.us-trigger:focus-visible{outline:2px solid var(--site-active,#8C4A32);outline-offset:2px}',
@@ -131,7 +131,7 @@
     '<div class="us-sheet" role="dialog" aria-modal="true" aria-label="통합 검색">' +
       '<div class="us-head">' +
         '<span class="us-ico" aria-hidden="true">🔍</span>' +
-        '<input id="usInput" class="us-input" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="장터 · 지역 · 과일 · 채소 · 수산 · 축산 검색" aria-label="통합 검색어">' +
+        '<input id="usInput" class="us-input" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="장터·시세·도감·수산 검색" aria-label="통합 검색어">' +
         '<button type="button" class="us-clear" id="usClear" aria-label="검색어 지우기" hidden>×</button>' +
         '<button type="button" class="us-close" id="usClose" aria-label="검색 닫기">닫기</button>' +
       '</div>' +
