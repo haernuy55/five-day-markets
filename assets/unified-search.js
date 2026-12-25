@@ -1,4 +1,4 @@
-/* 장터의 식탁 · 통합 검색 (정적 클라이언트 전용)
+/* 뿌리소반 · 통합 검색 (정적 클라이언트 전용)
    - 오일장 · 파머스마켓: assets/search-markets.json
    - 도매 시세 · 제철 도감 · 수산·축산: market/data.json (매번 새로 불러와 아침 갱신을 그대로 반영)
    - 추가 백엔드 없음. 실패한 자료는 건너뛰고 나머지만 보여 준다. */
@@ -63,11 +63,6 @@
 
   /* ── CSS ── */
   var CSS = [
-    '.site-nav-in{grid-template-columns:repeat(2,minmax(0,1fr)) auto}',
-    '.site-tab.us-trigger{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:44px;padding:0 12px;border:1px solid var(--site-line,#E7E1D5);border-radius:999px;background:var(--site-paper2,#FBFAF6);color:var(--site-ink,#2F2A24);font-family:inherit;font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;line-height:1}',
-    '.site-tab.us-trigger:active{opacity:.68}',
-    '.site-tab.us-trigger:focus-visible{outline:2px solid var(--site-active,#8C4A32);outline-offset:2px}',
-    '@media (max-width:350px){.site-tab.us-trigger{padding:0 9px;gap:2px}}',
     'html.us-open,html.us-open body{overflow:hidden}',
     '.us-ov{position:fixed;inset:0;z-index:120;background:rgba(24,21,16,.42);display:flex;justify-content:center;align-items:flex-start}',
     '.us-ov[hidden],.us-ov [hidden]{display:none!important}',
@@ -115,17 +110,20 @@
   styleEl.textContent = CSS;
   doc.head.appendChild(styleEl);
 
-  /* ── 검색 버튼: 공용 상단 이동바에 추가 ── */
-  var navIn = doc.querySelector('.site-nav-in');
-  var trigger = null;
-  if (navIn && !navIn.querySelector('.us-trigger')) {
-    trigger = doc.createElement('button');
-    trigger.type = 'button';
-    trigger.id = 'siteSearchBtn';
-    trigger.className = 'site-tab us-trigger';
-    trigger.setAttribute('aria-label', '전체 통합 검색');
-    trigger.innerHTML = '<span aria-hidden="true">🔍</span><span>검색</span>';
-    navIn.appendChild(trigger);
+  /* ── 검색 버튼: 헤더 우측 원형 아이콘(#siteSearchBtn)에 연결 (페이지에 딱 1개) ── */
+  var trigger = doc.getElementById('siteSearchBtn');
+  if (!trigger) {
+    var siteHead = doc.querySelector('.site-head');
+    if (siteHead) {
+      trigger = doc.createElement('button');
+      trigger.type = 'button';
+      trigger.id = 'siteSearchBtn';
+      trigger.className = 'site-search-btn';
+      trigger.setAttribute('aria-label', '전체 통합 검색');
+      trigger.innerHTML = '<span aria-hidden="true">🔍</span>';
+      var dalseeBtn = siteHead.querySelector('#dalseeBtn');
+      siteHead.insertBefore(trigger, dalseeBtn || null);
+    }
   }
 
   /* ── 오버레이 DOM ── */
@@ -493,8 +491,12 @@
     var p = qparams();
     if (p.open == null && p.q == null && p.tab == null) return;
     function tab(v) { var b = doc.querySelector('.tab[data-view="' + v + '"]'); if (b) b.click(); }
+    function findSec() {
+      var fs = doc.getElementById('findSec');
+      if (fs) { try { fs.scrollIntoView(); } catch (e) { try { fs.scrollIntoView(); } catch (e2) {} } }
+    }
     if (p.open != null && /^\d+$/.test(p.open)) {
-      tab('find');
+      tab('home');
       later(function () {
         var el = doc.getElementById('mk-' + p.open);
         if (!el) return;
@@ -524,15 +526,20 @@
       return;
     }
     if (p.q != null || p.tab === 'find') {
-      tab('find');
+      /* 전국 379곳 찾기는 오일장 화면(#findSec) 안으로 이동됨 */
+      tab('home');
       var fq = doc.getElementById('fq');
       if (fq && p.q != null) {
-        fq.value = p.q;
-        try { fq.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) { fq.dispatchEvent(new Event('input')); }
         later(function () {
-          var first = doc.querySelector('#mklist .mk:not([hidden])');
-          if (first) highlight(first);
-        }, 70);
+          fq.value = p.q;
+          try { fq.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) { fq.dispatchEvent(new Event('input')); }
+          later(function () {
+            var first = doc.querySelector('#mklist .mk:not([hidden])');
+            if (first) highlight(first); else findSec();
+          }, 70);
+        }, 40);
+      } else {
+        later(findSec, 40);
       }
     }
   }
@@ -566,13 +573,22 @@
       catalog: 'study', study: 'study', kamis: 'kamis', all: 'all'
     };
     var filter = map[p.tab || ''] || 'all';
-    var pill = doc.querySelector('.filters .pill[data-filter="' + filter + '"]');
-    if (!pill) pill = doc.querySelector('.filters .pill[data-filter="all"]');
-    if (pill) pill.click();
+    if (window.__rsMarket && typeof window.__rsMarket.setFilter === 'function') {
+      /* 품종공부(catalog)는 시세 필터 칩이 아니라 상단 탭으로 연다 */
+      window.__rsMarket.setFilter(filter, { keepUrl: true });
+    } else {
+      var pill = doc.querySelector('.filters .pill[data-filter="' + filter + '"]');
+      if (!pill && filter === 'study') { var ct = doc.querySelector('.site-tab[data-stab="catalog"]'); if (ct) ct.click(); }
+      else { if (!pill) pill = doc.querySelector('.filters .pill[data-filter="all"]'); if (pill) pill.click(); }
+    }
     var rawQ = p.q || '';
     if (!rawQ) return;
 
-    waitFor(function () { return doc.querySelector('#board .card, #board .kcard, #board .state:not(:empty)'); }, function () {
+    waitFor(function () {
+      if (filter === 'study') return doc.querySelector('#board .vcard');
+      if (filter === 'kamis') return doc.querySelector('#board .kcard');
+      return doc.querySelector('#board .card, #board .kcard, #board .state:not(:empty)');
+    }, function () {
       later(function () { applyMarketTarget(filter, rawQ, p.mode || ''); }, 100);
     }, 8000);
   }

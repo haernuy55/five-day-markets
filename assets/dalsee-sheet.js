@@ -1,4 +1,4 @@
-/* 장터의 식탁 · 달씨 통합 바텀시트 (오늘의 한마디 · 랜덤 뽑기 · 사용법·앱 설치)
+/* 뿌리소반 · 달씨 통합 바텀시트 (오늘의 한마디 · 랜덤 뽑기 · 사용법·앱 설치)
    - / 와 /market/ 이 같은 시트·CSS·동작을 공유한다.
    - 외부 API·폰트·라이브러리 없이 같은 출처의 assets/search-markets.json · market/data.json 만 읽는다.
    - 오일장 장날 규칙은 index.html 과 동일: 날짜 % 5 가 장날(days)의 나머지와 같은지로 계산한다. */
@@ -162,7 +162,7 @@
         '</button>' +
         '<div class="ds-titles">' +
           '<h2 class="ds-title" id="dsTitle">달씨</h2>' +
-          '<p class="ds-sub" id="dsSub">장터의 식탁 안내</p>' +
+          '<p class="ds-sub" id="dsSub">뿌리소반 안내</p>' +
         '</div>' +
         '<button type="button" class="ds-close" id="dsClose">닫기</button>' +
       '</div>' +
@@ -192,7 +192,7 @@
           '<h3>홈 화면에 앱처럼 추가</h3>' +
           '<p class="ds-os"><b>아이폰 (Safari)</b> 하단 공유 버튼 → <b>홈 화면에 추가</b> → <b>추가</b></p>' +
           '<p class="ds-os"><b>안드로이드 (Chrome)</b> 우측 상단 <b>⋮</b> → <b>홈 화면에 추가</b> (또는 <b>앱 설치</b>)</p>' +
-          '<div class="ds-appicon"><img id="dsGuideIcon" src="' + IMG.icon + '" width="32" height="32" alt="장터의 식탁 앱 아이콘"><span>홈 화면에 추가하면 이 아이콘으로 열려요.</span></div>' +
+          '<div class="ds-appicon"><img id="dsGuideIcon" src="' + IMG.icon + '" width="32" height="32" alt="뿌리소반 앱 아이콘"><span>홈 화면에 추가하면 이 아이콘으로 열려요.</span></div>' +
         '</section>' +
         '<p class="ds-foot" id="dsFoot">데이터 기준일 · 불러오는 중…</p>' +
       '</div>' +

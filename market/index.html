@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>장터의 식탁 · 제철 과채·수산·축산 시세</title>
+<title>뿌리소반 · 제철 과채·수산·축산 시세</title>
 <meta name="description" content="가락·구리 공영도매시장 공식 경락가와 KAMIS 수산물·축산물 전국 평균 시세, 농수산물 제철 도감. 기준일 2026.12.25.">
 <meta name="theme-color" content="#F6F4EF">
 <meta name="color-scheme" content="light">
@@ -12,8 +12,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/dalsee/app-icon-180.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="장터의 식탁">
-<meta property="og:title" content="장터의 식탁 · 제철 과채·수산·축산 시세">
+<meta property="og:site_name" content="뿌리소반">
+<meta property="og:title" content="뿌리소반 · 제철 과채·수산·축산 시세">
 <meta property="og:description" content="가락·구리 공영시장 공식 경락가 기록">
 <meta property="og:url" content="https://haernuy55.github.io/five-day-markets/market/">
 <meta name="twitter:card" content="summary">
@@ -1034,7 +1034,7 @@
   .sea-src b { color: var(--muted); }
   .board.is-again { gap: 12px; }
 
-  /* ── 장터의 식탁 공통 헤더 · 이동바 · 안내 스트립 ── */
+  /* ── 뿌리소반 공통 헤더 · 이동바 · 안내 스트립 ── */
   :root { --page-pad: 16px; --site-max: 520px; --sitenav-h: 59px; --site-bg: var(--bg); --site-paper2: #FBF8F1; --site-ink: var(--ink); --site-muted: var(--muted); --site-line: var(--line); --site-active: var(--accent); --site-active-ink: #FFFFFF; --site-wash: var(--accent-wash); }
   .site-head { position: relative; margin: 0 0 10px; min-height: 48px; }
   .site-brand { display: inline-flex; align-items: center; gap: 9px; color: var(--site-ink); text-decoration: none; border-radius: 10px; }
@@ -1048,9 +1048,15 @@
   .dalsee-btn:active { transform: scale(0.95); }
   .dalsee-btn:focus-visible { outline: 2px solid var(--site-active); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .dalsee-btn:active { transform: none; } }
+  /* 헤더 우측 원형 통합 검색 버튼 — 44px 흰 동그라미(달씨 48px 왼쪽 8px 간격). / 와 /market/ 양쪽 같은 CSS */
+  .site-search-btn { position: absolute; top: -3px; right: 52px; width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border: 1px solid #E6E0D6; border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 8px rgba(43,41,38,.08); font-size: 18px; line-height: 1; cursor: pointer; }
+  .site-search-btn span { display: block; line-height: 1; }
+  .site-search-btn:active { transform: scale(0.95); }
+  .site-search-btn:focus-visible { outline: 2px solid var(--site-active); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .site-search-btn:active { transform: none; } }
   .site-nav-wrap { position: sticky; top: 0; z-index: 30; margin: 0 calc(var(--page-pad) * -1); background: var(--site-bg); border-bottom: 1px solid var(--site-line); }
   .site-nav-wrap + .hero { padding-top: 10px; }
-  .site-nav-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; max-width: var(--site-max); margin: 0 auto; padding: 6px var(--page-pad) 8px; }
+  .site-nav-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; max-width: var(--site-max); margin: 0 auto; padding: 6px var(--page-pad) 8px; }
   .site-tab { display: flex; align-items: center; justify-content: center; height: 44px; border: 1px solid transparent; border-radius: 999px; color: var(--site-muted); font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1; text-decoration: none; white-space: nowrap; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
   .site-tab[aria-current="page"] { background: var(--site-active); border-color: var(--site-active); color: var(--site-active-ink); }
   .site-tab:focus-visible { outline: 2px solid var(--site-active); outline-offset: 2px; }
@@ -1071,29 +1077,31 @@
 <main class="page">
   <div class="wrap">
     <header class="site-head">
-      <a class="site-brand" href="/five-day-markets/" aria-label="장터의 식탁 홈">
+      <a class="site-brand" href="/five-day-markets/" aria-label="뿌리소반 홈">
         <span class="site-brand-text">
-          <span class="site-brand-name">장터의 식탁</span>
+          <span class="site-brand-name">뿌리소반</span>
           <span class="site-brand-sub">전국 오일장 · 제철 시세</span>
         </span>
       </a>
+      <button type="button" class="site-search-btn" id="siteSearchBtn" aria-label="전체 통합 검색"><span aria-hidden="true">🔍</span></button>
       <button type="button" class="dalsee-btn" id="dalseeBtn" data-base="../assets/dalsee/" aria-label="달씨 열기 — 오늘의 한마디·랜덤 뽑기·사용법" aria-haspopup="dialog" aria-controls="dsSheet">
         <img id="dalseeImg" src="../assets/dalsee/app-states/01-idle.svg" width="40" height="40" alt="달씨" data-state="idle">
       </button>
     </header>
 
     <div class="site-nav-wrap">
-      <nav class="site-nav" aria-label="장터의 식탁 바로가기">
+      <nav class="site-nav" aria-label="뿌리소반 바로가기">
         <div class="site-nav-in">
           <a class="site-tab" href="/five-day-markets/">오일장</a>
-          <a class="site-tab" href="/five-day-markets/market/" aria-current="page">제철시세</a>
+          <a class="site-tab" href="/five-day-markets/market/" aria-current="page" data-stab="price">제철시세</a>
+          <a class="site-tab" href="/five-day-markets/market/?tab=catalog" data-stab="catalog">품종공부</a>
         </div>
       </nav>
     </div>
 
     <header class="hero">
-      <h1>제철 과채 도매시세</h1>
-      <p class="subtitle">가락·구리 공영시장 공식 경락가 기록</p>
+      <h1 id="heroTitle">제철 과채 도매시세</h1>
+      <p class="subtitle" id="heroSub">가락·구리 공영시장 공식 경락가 기록</p>
       <p class="basis"><span class="basis-pill">기준일 <strong id="basisDate">2026.12.25 (금)</strong></span></p>
     </header>
 
@@ -1108,7 +1116,6 @@
       <button type="button" class="pill" data-filter="국산 과일" aria-pressed="false">국산 과일</button>
       <button type="button" class="pill" data-filter="국산 채소" aria-pressed="false">국산 채소</button>
       <button type="button" class="pill" data-filter="kamis" aria-pressed="false">수산·축산</button>
-      <button type="button" class="pill" data-filter="study" aria-pressed="false">품종 공부</button>
     </nav>
 
     <section class="board" id="board" aria-live="polite">
@@ -1168,6 +1175,28 @@
     { key: 'livestock_retail', label: '🥩 축산물 소매', short: '축산물 소매', scope: '전국 18개 시·도', live: true }
   ];
   var state = { items: [], varieties: [], kamis: null, filter: 'all', studyGroup: '전체', studyMonth: NOW_MONTH, kamisMode: 'seafood_retail', priceDate: '', prevDate: '' };
+  /* 상단 3탭(오일장·제철시세·품종공부)과 필터 상태를 맞춘다. 품종공부는 시세 칩이 아니라 상단 탭에서 연다. */
+  var siteTabs = Array.prototype.slice.call(document.querySelectorAll('.site-tab[data-stab]'));
+  var heroTitleEl = document.getElementById('heroTitle');
+  var heroSubEl = document.getElementById('heroSub');
+  var HERO_BASE_T = heroTitleEl ? heroTitleEl.textContent : '';
+  var HERO_BASE_S = heroSubEl ? heroSubEl.textContent : '';
+
+  function syncSiteTabs() {
+    var study = state.filter === 'study';
+    siteTabs.forEach(function (t) {
+      var on = t.getAttribute('data-stab') === (study ? 'catalog' : 'price');
+      if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+    if (heroTitleEl) heroTitleEl.textContent = study ? '제철 농수산물 도감' : HERO_BASE_T;
+    if (heroSubEl) heroSubEl.textContent = study ? '국산 과일·채소 13종 · 수산물 10종 · 수입 과채 17종' : HERO_BASE_S;
+  }
+  function syncUrl() {
+    try {
+      if (!window.history || !history.replaceState) return;
+      history.replaceState(null, '', state.filter === 'study' ? location.pathname + '?tab=catalog' : location.pathname);
+    } catch (e) {}
+  }
 
   var SEAFOOD_NEXT = [
     { id: 'bangeo-next', emoji: '🐟', name: '방어(대방어)', tag: '겨울 횟감', when: '12~2월 절정',
@@ -2008,19 +2037,32 @@
     board.innerHTML = summaryHTML(state.filter) + groups.map(cardHTML).join('');
   }
 
+  function setFilter(filter, opts) {
+    state.filter = filter || 'all';
+    if (state.filter === 'study') state.studyGroup = '전체';
+    buttons.forEach(function (b) {
+      var on = b.getAttribute('data-filter') === state.filter;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    syncSiteTabs();
+    if (!(opts && opts.keepUrl)) syncUrl();
+    render();
+    if (board) { board.classList.remove('site-swap'); void board.offsetWidth; board.classList.add('site-swap'); }
+  }
   buttons.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      state.filter = btn.getAttribute('data-filter') || 'all';
-      if (state.filter === 'study') state.studyGroup = '전체';
-      buttons.forEach(function (b) {
-        var on = b === btn;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      render();
-      if (board) { board.classList.remove('site-swap'); void board.offsetWidth; board.classList.add('site-swap'); }
+      setFilter(btn.getAttribute('data-filter') || 'all');
     });
   });
+  siteTabs.forEach(function (tab) {
+    tab.addEventListener('click', function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      setFilter(tab.getAttribute('data-stab') === 'catalog' ? 'study' : 'all');
+      window.scrollTo(0, 0);
+    });
+  });
+  window.__rsMarket = { setFilter: setFilter, getFilter: function () { return state.filter; } };
 
   board.addEventListener('click', function (ev) {
     if (!ev.target || !ev.target.closest) return;
@@ -2108,6 +2150,7 @@
   syncFilterH();
   window.addEventListener('resize', syncFilterH);
 
+  syncSiteTabs();
   function loadData() {
     fetch('./data.json', { cache: 'no-store' })
       .then(function (res) {
