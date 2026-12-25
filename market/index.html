@@ -1759,9 +1759,15 @@
     var g = String(r.grade || '').trim();
     return String(r.variety || '') + (g && g !== '-' && g !== r.variety ? ' · ' + g : '');
   }
+  /* 닭의 육계 10~12호·토종닭17호는 KAMIS 원천 단위(kg) 표기가 일반 소매가와 달라 요약 등락·최대 변동에서 뺀다. */
+  function lvQuirk(r) {
+    var s = String(r.variety || '') + ' ' + String(r.grade || '');
+    return /육계\s*(10|11|12)호/.test(s) || /토종닭/.test(s);
+  }
   function lvStats(name, arr) {
+    var counted = name === '닭' ? arr.filter(function (r) { return !lvQuirk(r); }) : arr;
     var up = 0, dn = 0, fl = 0, mover = null;
-    arr.forEach(function (r) {
+    counted.forEach(function (r) {
       var p = lvPct(r);
       if (p == null) return;
       if (Math.abs(p) < 0.05) { fl++; return; }
@@ -1782,7 +1788,7 @@
       pool.sort(function (a, b) { return Math.abs(a.avg_price - mid) - Math.abs(b.avg_price - mid) || b.avg_price - a.avg_price; });
       rep = pool[0] || arr[0];
     }
-    return { up: up, dn: dn, fl: fl, mover: mover, rep: rep, n: arr.length };
+    return { up: up, dn: dn, fl: fl, mover: mover, rep: rep, n: arr.length, m: counted.length };
   }
   function livestockTrendHTML() {
     var k = state.kamis;
@@ -1803,7 +1809,7 @@
         '<span class="lv-r1"><span class="lv-name">' + esc(name) + '</span>' +
           '<span class="lv-rep">' + esc(lvGradeLabel(st.rep)) + '</span>' +
           '<span class="lv-price">' + won(Math.round(st.rep.avg_price)) + '<small>원/' + esc(st.rep.unit_sz + st.rep.unit) + '</small></span></span>' +
-        '<span class="lv-r2"><span class="lv-count">' + st.n + '개 · <b class="up">▲' + st.up + '</b> <b class="down">▼' + st.dn + '</b> <b class="flat">–' + st.fl + '</b></span>' +
+        '<span class="lv-r2"><span class="lv-count">' + (st.m !== st.n ? st.n + '개 중 ' + st.m + '개' : st.n + '개') + ' · <b class="up">▲' + st.up + '</b> <b class="down">▼' + st.dn + '</b> <b class="flat">–' + st.fl + '</b></span>' +
           '<span class="lv-mover">' + (mover ? '<span class="chg ' + cls + '">' + txt + '</span><span class="lbl">' + esc(lvGradeLabel(mover.r)) + '</span>' : '<span class="lbl">전일 대비 보합</span>') + '</span></span>' +
       '</button>';
     }).join('');
@@ -1811,7 +1817,7 @@
       '<div class="lv-head"><h2 id="lvTitle">🥩 축산 시세 동향 요약</h2><p>KAMIS ' + dotDate(k.survey_date) + ' vs 전일 ' + dotDate(k.prev_survey_date) + ' · ' + names.length + '품목</p></div>' +
       '<p class="lv-sub">품목을 누르면 아래 <b>축산물 소매</b> 상세 카드로 이동합니다. ▲·▼·–는 조사표(품종·등급·단위)별 전일 대비 오름·내림·보합 수예요.</p>' +
       '<div class="lv-list">' + items + '</div>' +
-      '<div class="lv-foot"><p><b>닭</b> 육계 10~12호·토종닭17호는 KAMIS 원천 단위(kg) 표기가 일반 소매가와 달라 아래 상세에서 원천값을 확인해 주세요.</p>' +
+      '<div class="lv-foot"><p><b>닭</b> ▲·▼·–와 최대 변동은 단위가 일반 소매가와 같은 <b>육계(kg)</b> 조사표만 셉니다. 육계 10~12호·토종닭17호는 KAMIS 원천 단위(kg) 표기가 일반 소매가와 달라 요약에서 뺐고, 원천값은 아래 상세에서 확인해 주세요.</p>' +
       '<p><b>오리·양 등 기타 축종</b>은 KAMIS 일별 도·소매(15156057) 미제공이라 여기 빠집니다.</p></div>' +
     '</section>';
   }
