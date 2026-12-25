@@ -7,6 +7,10 @@
 <meta name="description" content="가락·구리 공영도매시장 공식 경락가와 KAMIS 수산물·축산물 전국 평균 시세, 농수산물 제철 도감. 기준일 2026.12.25.">
 <meta name="theme-color" content="#F6F4EF">
 <meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/dalsee/favicon-64.png">
+<link rel="icon" type="image/svg+xml" href="../assets/dalsee/app-states/01-idle.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/dalsee/app-icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="장터의 식탁">
 <meta property="og:title" content="장터의 식탁 · 제철 과채·수산·축산 시세">
@@ -211,6 +215,12 @@
     font-size: 14.5px;
     text-align: center;
   }
+
+  .state .state-dalsee { display: block; width: 72px; height: 72px; margin: 0 auto 6px; }
+  .state .state-text { margin: 0; }
+  .state .state-retry { display: inline-block; margin-top: 12px; padding: 10px 16px; border: 1px solid var(--accent); border-radius: 10px; background: var(--card); color: var(--accent-deep); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .state .state-retry:active { background: var(--accent-wash); }
+  .state .state-retry:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   .card {
     background: var(--card);
@@ -1026,12 +1036,18 @@
 
   /* ── 장터의 식탁 공통 헤더 · 이동바 · 안내 스트립 ── */
   :root { --page-pad: 16px; --site-max: 520px; --sitenav-h: 59px; --site-bg: var(--bg); --site-paper2: #FBF8F1; --site-ink: var(--ink); --site-muted: var(--muted); --site-line: var(--line); --site-active: var(--accent); --site-active-ink: #FFFFFF; --site-wash: var(--accent-wash); }
-  .site-head { margin: 0 0 10px; }
+  .site-head { position: relative; margin: 0 0 10px; }
   .site-brand { display: inline-flex; align-items: center; gap: 9px; color: var(--site-ink); text-decoration: none; border-radius: 10px; }
   .site-brand:focus-visible { outline: 2px solid var(--site-active); outline-offset: 3px; }
   .site-brand-text { display: flex; flex-direction: column; line-height: 1.22; min-width: 0; }
   .site-brand-name { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: var(--site-ink); }
   .site-brand-sub { margin-top: 1px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.01em; color: var(--site-muted); }
+  /* 달씨(마스코트) 헤더 버튼 — 44px 탭 영역, 절대배치라 헤더 높이·아래 좌표에 영향 없음 */
+  .dalsee-btn { position: absolute; top: -3px; right: -3px; width: 44px; height: 44px; padding: 3px; border: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: none; cursor: pointer; }
+  .dalsee-btn img { display: block; width: 38px; height: 38px; }
+  .dalsee-btn:active { transform: scale(0.94); }
+  .dalsee-btn:focus-visible { outline: 2px solid var(--site-active); outline-offset: 1px; }
+  @media (prefers-reduced-motion: reduce) { .dalsee-btn:active { transform: none; } }
   .site-nav-wrap { position: sticky; top: 0; z-index: 30; margin: 0 calc(var(--page-pad) * -1); background: var(--site-bg); border-bottom: 1px solid var(--site-line); }
   .site-nav-wrap + .hero { padding-top: 10px; }
   .site-nav-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; max-width: var(--site-max); margin: 0 auto; padding: 6px var(--page-pad) 8px; }
@@ -1061,6 +1077,9 @@
           <span class="site-brand-sub">전국 오일장 · 제철 시세</span>
         </span>
       </a>
+      <button type="button" class="dalsee-btn" id="dalseeBtn" data-base="../assets/dalsee/" aria-label="달씨 눌러서 인사하기">
+        <img id="dalseeImg" src="../assets/dalsee/app-states/01-idle.svg" width="38" height="38" alt="달씨" data-state="idle">
+      </button>
     </header>
 
     <div class="site-nav-wrap">
@@ -1093,7 +1112,7 @@
     </nav>
 
     <section class="board" id="board" aria-live="polite">
-      <p class="state">시세를 불러오는 중…</p>
+      <div class="state state-loading" role="status"><img class="state-dalsee" src="../assets/dalsee/app-states/06-loading.svg" width="72" height="72" alt="" aria-hidden="true"><p class="state-text">시세를 불러오는 중…</p></div>
     </section>
 
     <footer class="foot">
@@ -1700,10 +1719,18 @@
     '</article>';
   }
 
+  var DALSEE = '../assets/dalsee/';
+  function stateHTML(kind, text, extra) {
+    var file = { loading: '06-loading', error: '09-error', market: '02-market', price: '03-price', guide: '04-guide' }[kind] || '08-empty';
+    return '<div class="state state-' + kind + '"' + (kind === 'loading' ? ' role="status"' : '') + '>' +
+      '<img class="state-dalsee" src="' + DALSEE + 'app-states/' + file + '.svg" width="72" height="72" alt="" aria-hidden="true">' +
+      '<p class="state-text">' + text + '</p>' + (extra || '') + '</div>';
+  }
+
   function renderStudy() {
     var all = state.varieties || [];
     if (!all.length) {
-      board.innerHTML = '<p class="state">제철 도감 자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>';
+      board.innerHTML = stateHTML('error', '제철 도감 자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.');
       return;
     }
     var groups = STUDY_GROUPS.filter(function (g) {
@@ -1741,7 +1768,7 @@
 
     var listHtml;
     if (!list.length) {
-      listHtml = '<p class="state">이 달·이 분류에 해당하는 품목이 없어요. 다른 달이나 분류를 골라 주세요.</p>';
+      listHtml = stateHTML('guide', '이 달·이 분류에 해당하는 품목이 없어요. 다른 달이나 분류를 골라 주세요.');
     } else if (state.studyGroup === '전체') {
       listHtml = groups.map(function (g) {
         var arr = list.filter(function (v) { return v.group === g; });
@@ -1875,7 +1902,7 @@
   function renderKamis() {
     var k = state.kamis;
     if (!k) {
-      board.innerHTML = '<p class="state">수산·축산 시세 자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>';
+      board.innerHTML = stateHTML('error', '수산·축산 시세 자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.');
       return;
     }
     var cur = KAMIS_MODES[0];
@@ -1884,7 +1911,7 @@
     }
     var rows = k[cur.key] || [];
     if (!rows.length) {
-      board.innerHTML = '<p class="state">표시할 수산·축산 시세가 없어요.</p>';
+      board.innerHTML = stateHTML('price', '표시할 수산·축산 시세가 없어요.');
       return;
     }
     var subHtml = '<div class="study-subnav" role="group" aria-label="수산·축산 구분">' +
@@ -1965,7 +1992,7 @@
       return state.filter === 'all' || item.category === state.filter;
     });
     if (!items.length) {
-      board.innerHTML = '<p class="state">표시할 품목이 없어요.</p>';
+      board.innerHTML = stateHTML('price', '표시할 품목이 없어요.');
       return;
     }
     var groups = [];
@@ -1997,6 +2024,11 @@
 
   board.addEventListener('click', function (ev) {
     if (!ev.target || !ev.target.closest) return;
+    if (ev.target.closest('#boardRetry')) {
+      board.innerHTML = stateHTML('loading', '시세를 불러오는 중…');
+      loadData();
+      return;
+    }
     var chEl = ev.target.closest('[data-chart]');
     if (chEl) {
       openChart(chEl.getAttribute('data-chart'));
@@ -2076,26 +2108,60 @@
   syncFilterH();
   window.addEventListener('resize', syncFilterH);
 
-  fetch('./data.json', { cache: 'no-store' })
-    .then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    })
-    .then(function (data) {
-      state.items = Array.isArray(data.items) ? data.items : [];
-      state.varieties = Array.isArray(data.varieties) ? data.varieties : [];
-      state.kamis = data.kamis || null;
-      state.priceDate = data.price_date || '';
-      state.prevDate = data.prev_date || '';
-      if (data.price_date && basisEl) {
-        var label = basisLabel(data.price_date);
-        if (label) basisEl.textContent = label;
-      }
-      render();
-    })
-    .catch(function () {
-      board.innerHTML = '<p class="state">시세 자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>';
-    });
+  function loadData() {
+    fetch('./data.json', { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        state.items = Array.isArray(data.items) ? data.items : [];
+        state.varieties = Array.isArray(data.varieties) ? data.varieties : [];
+        state.kamis = data.kamis || null;
+        state.priceDate = data.price_date || '';
+        state.prevDate = data.prev_date || '';
+        if (data.price_date && basisEl) {
+          var label = basisLabel(data.price_date);
+          if (label) basisEl.textContent = label;
+        }
+        render();
+      })
+      .catch(function () {
+        board.innerHTML = stateHTML('error', '시세 자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.', '<button type="button" class="state-retry" id="boardRetry">다시 불러오기</button>');
+      });
+  }
+  loadData();
+})();
+</script>
+<script>
+/* 달씨 헤더 캐릭터: 탭하면 한 번만 반응(윙크 → 웃는 눈 → 장난)하고 2초 뒤 기본형으로 복귀 */
+(function () {
+  var btn = document.getElementById('dalseeBtn');
+  var img = document.getElementById('dalseeImg');
+  if (!btn || !img) return;
+  var base = btn.getAttribute('data-base') || '../assets/dalsee/';
+  var IDLE = base + 'app-states/01-idle.svg';
+  var REACT = [
+    { url: base + 'eyes/05-wink.svg', state: 'wink' },
+    { url: base + 'eyes/06-smile.svg', state: 'smile' },
+    { url: base + 'moods/08-spin.svg', state: 'spin' }
+  ];
+  var idx = 0, timer = null;
+  btn.addEventListener('click', function () {
+    if (timer) clearTimeout(timer);
+    var r = REACT[idx % REACT.length];
+    idx = (idx + 1) % REACT.length;
+    img.src = r.url;
+    img.setAttribute('data-state', r.state);
+    timer = setTimeout(function () {
+      timer = null;
+      img.src = IDLE;
+      img.setAttribute('data-state', 'idle');
+    }, 2000);
+  });
+  setTimeout(function () {
+    for (var i = 0; i < REACT.length; i++) { var pre = new Image(); pre.src = REACT[i].url; }
+  }, 300);
 })();
 </script>
 <script src="/five-day-markets/assets/unified-search.js"></script>

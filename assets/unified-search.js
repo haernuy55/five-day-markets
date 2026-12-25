@@ -24,6 +24,7 @@
   var URL_MARKET = BASE_PATH + 'market/';
   var SRC_MARKETS = BASE_PATH + 'assets/search-markets.json';
   var SRC_DATA = BASE_PATH + 'market/data.json';
+  var DALSEE = BASE_PATH + 'assets/dalsee/';
 
   var PAGE = (doc.getElementById('mklist') && doc.querySelector('.tabbar')) ? 'home'
     : doc.getElementById('board') ? 'market'
@@ -102,6 +103,10 @@
     '.us-empty span{display:block;font-size:14px;color:var(--site-muted,#8A8172);margin-bottom:16px}',
     '.us-empty .us-chips{justify-content:center}',
     '.us-hit{box-shadow:0 0 0 2px var(--site-active,#8C4A32)!important;scroll-margin-top:calc(var(--sitenav-h,0px) + var(--filterh,0px) + 14px)}',
+    '.us-intro-head{display:flex;align-items:center;gap:8px;margin:2px 0 10px}',
+    '.us-intro-head .us-intro-t{margin:0}',
+    '.us-dalsee{flex:none;display:block;width:52px;height:52px}',
+    '.us-empty .us-dalsee{width:72px;height:72px;margin:0 auto 10px}',
     '@media (prefers-reduced-motion: reduce){.us-item,.us-chip,.us-input{transition:none}}'
   ].join('\n');
 
@@ -277,7 +282,7 @@
   }
   function introHTML() {
     return noticesHTML() +
-      '<p class="us-intro-t">무엇을 찾으세요?</p>' + chipsHTML() + countsHTML() +
+      '<div class="us-intro-head"><img class="us-dalsee" src="' + DALSEE + 'app-states/05-search.svg" width="52" height="52" alt="" aria-hidden="true"><p class="us-intro-t">무엇을 찾으세요?</p></div>' + chipsHTML() + countsHTML() +
       '<p class="us-counts">장터 이름·지역·장날로 찾거나, 과일·채소·수산·축산 시세와 제철 도감을 함께 찾아요.</p>';
   }
   function groupHTML(icon, title, total, listHTML, more) {
@@ -354,7 +359,7 @@
     }).join(''), kamis.length > kamisShown.length ? ('전체 ' + kamis.length + '표 중 ' + kamisShown.length + '표만 보여요. 검색어를 좁혀 보세요.') : '');
 
     if (!oil.length && !farm.length && !items.length && !vars.length && !kamis.length) {
-      return out + '<div class="us-empty"><b>‘' + esc(qRaw.trim()) + '’에 맞는 결과가 없어요</b><span>검색어를 바꾸거나 아래 추천어를 눌러 보세요</span>' + chipsHTML() + '</div>';
+      return out + '<div class="us-empty"><img class="us-dalsee" src="' + DALSEE + 'app-states/08-empty.svg" width="72" height="72" alt="" aria-hidden="true"><b>‘' + esc(qRaw.trim()) + '’에 맞는 결과가 없어요</b><span>검색어를 바꾸거나 아래 추천어를 눌러 보세요</span>' + chipsHTML() + '</div>';
     }
     if (S.dataLoading && !S.data) {
       out += '<p class="us-counts">도매 시세·제철 도감·수산·축산 자료를 불러오는 중…</p>';

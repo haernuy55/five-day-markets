@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title"><title id="title">달씨 · 로딩</title><defs>
+    <linearGradient id="clay" x1="16%" y1="5%" x2="85%" y2="94%">
+      <stop offset="0" stop-color="#E9A392"/>
+      <stop offset="0.69" stop-color="#D48976"/>
+      <stop offset="1" stop-color="#CD806F"/>
+    </linearGradient>
+    <linearGradient id="leafColor" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0" stop-color="#D6E0DF"/>
+      <stop offset="1" stop-color="#A7BCBB"/>
+    </linearGradient>
+  </defs><style>
+.seed {transform-origin:64px 108px; animation:breathe 4s ease-in-out infinite;}
+.seed.scan {animation:scan 3s ease-in-out infinite;}
+.seed.hop {animation:hop 1.6s cubic-bezier(.42,0,.58,1) infinite;}
+.seed.happy {animation:celebrate 3.2s ease-in-out infinite;}
+.seed.tilt {animation:tilt 4s ease-in-out infinite;}
+.seed.alert {animation:gentle 4s ease-in-out infinite;}
+.leaf {transform-origin:67px 42px; animation:sway 4s ease-in-out infinite;}
+.eyes {transform-origin:67px 74px; animation:blink 4s ease-in-out infinite;}
+.eyes.happy {animation:none;}
+.prop {transform-origin:103px 101px; animation:prop 4s ease-in-out infinite;}
+.lens {transform-origin:105px 81px; animation:lens 3s ease-in-out infinite;}
+.spark {transform-origin:103px 38px; animation:spark 3.2s ease-in-out infinite;}
+.soft {animation:soft 4s ease-in-out infinite;}
+.chart g rect {transform-box:fill-box;transform-origin:center bottom;animation:bar-rise 4s ease-in-out infinite;}
+.chart g rect:nth-child(2){animation-delay:.12s} .chart g rect:nth-child(3){animation-delay:.24s}
+.alert-icon {animation:notice 4s ease-in-out infinite;}
+@keyframes breathe {0%,100%{transform:scale(1)} 25%{transform:translateY(-2px) rotate(-2deg) scale(.985,1.035)} 55%{transform:translateY(1px) scale(1.025,.98)} 75%{transform:rotate(2deg) scale(.99,1.015)}}
+@keyframes sway {0%,100%{transform:rotate(0)} 25%{transform:rotate(7deg)} 55%{transform:rotate(-6deg)} 75%{transform:rotate(4deg)}}
+@keyframes blink {0%,46%,54%,100%{transform:scaleY(1)} 49%,51%{transform:scaleY(.14)}}
+@keyframes scan {0%,100%{transform:rotate(0)} 35%{transform:translateX(-2px) rotate(-4deg)} 70%{transform:translateX(2px) rotate(4deg)}}
+@keyframes hop {0%,100%{transform:translateY(0) scale(1)} 14%{transform:translateY(1px) scale(1.08,.91)} 43%{transform:translateY(-12px) scale(.97,1.03)} 68%{transform:translateY(0) scale(1.05,.95)} 83%{transform:scale(.99,1.01)}}
+@keyframes celebrate {0%,100%{transform:scale(1)} 12%{transform:scale(1.05,.94)} 26%{transform:translateY(-8px) rotate(-4deg) scale(.98,1.04)} 43%{transform:rotate(2deg) scale(1.025,.98)} 60%{transform:scale(1)}}
+@keyframes tilt {0%,100%{transform:rotate(0)} 38%,56%{transform:rotate(-7deg) scale(.99,1)} 72%{transform:rotate(2deg)}}
+@keyframes gentle {0%,100%{transform:scale(1)} 40%{transform:rotate(3deg)} 70%{transform:rotate(-2deg)}}
+@keyframes prop {0%,100%{transform:translateY(0) rotate(0)} 25%{transform:translateY(-3px) rotate(-4deg)} 60%{transform:translateY(1px) rotate(2deg)}}
+@keyframes lens {0%,100%{transform:translateX(-1px) rotate(-7deg)} 50%{transform:translate(3px,-4px) rotate(7deg)}}
+@keyframes spark {0%,100%{transform:scale(.8);opacity:.65} 25%{transform:scale(1.15);opacity:1} 60%{transform:scale(.85);opacity:.75}}
+@keyframes soft {0%,100%{opacity:.6} 50%{opacity:1}}
+@keyframes bar-rise {0%,100%{transform:scaleY(.72)} 27%,70%{transform:scaleY(1)}}
+@keyframes notice {0%,100%{opacity:.72;transform:scale(.96)} 35%,70%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.seed,.leaf,.eyes,.prop,.lens,.spark,.soft,.chart g rect,.alert-icon{animation:none!important}}
+</style><g transform="translate(0 0)"><g class="seed hop"><path class="leaf" fill="url(#leafColor)" d="M66 42 C59 25 68 15 88 17 C89 33 82 42 66 42Z"/><path fill="url(#clay)" d="M64 35 C82 35 97 49 103 69 C111 94 95 110 69 111 C43 112 23 100 24 80 C25 61 39 43 54 37 C58 35 61 35 64 35Z"/><g class="eyes" fill="#795249"><circle cx="59" cy="74" r="3.45"/><circle cx="75" cy="74" r="3.45"/></g></g></g></svg>
