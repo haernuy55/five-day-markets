@@ -294,13 +294,13 @@ main{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 
 /* ── 장터의 식탁 공통 헤더 · 이동바 · 안내 스트립 ── */
 :root{--page-pad:16px;--site-max:760px;--sitenav-h:59px;--site-bg:var(--linen);--site-paper2:#FBF8F1;--site-ink:var(--ink);--site-muted:var(--muted);--site-line:var(--line);--site-active:var(--clay);--site-active-ink:var(--paper);--site-wash:var(--clay-soft)}
-.site-head{position:relative;margin:0 0 10px}
+.site-head{position:relative;margin:0 0 10px;min-height:48px}
 .site-brand{display:inline-flex;align-items:center;gap:9px;color:var(--site-ink);text-decoration:none;border-radius:10px}
-/* 달씨(마스코트) 헤더 버튼 — 44px 탭 영역, 절대배치라 헤더 높이·아래 좌표에 영향 없음 */
-.dalsee-btn{position:absolute;top:-3px;right:-3px;width:44px;height:44px;padding:3px;border:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:none;cursor:pointer}
-.dalsee-btn img{display:block;width:38px;height:38px}
-.dalsee-btn:active{transform:scale(.94)}
-.dalsee-btn:focus-visible{outline:2px solid var(--site-active);outline-offset:1px}
+/* 달씨(마스코트) 헤더 버튼 — 48px 흰 동그라미(안쪽 달씨 40px). / 와 /market/ 양쪽 같은 CSS */
+.dalsee-btn{position:absolute;top:-5px;right:-4px;width:48px;height:48px;padding:3px;border:1px solid #E6E0D6;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 8px rgba(43,41,38,.08);cursor:pointer}
+.dalsee-btn img{display:block;width:40px;height:40px}
+.dalsee-btn:active{transform:scale(.95)}
+.dalsee-btn:focus-visible{outline:2px solid var(--site-active);outline-offset:2px}
 @media (prefers-reduced-motion: reduce){.dalsee-btn:active{transform:none}}
 .site-brand:focus-visible{outline:2px solid var(--site-active);outline-offset:3px}
 .site-brand-text{display:flex;flex-direction:column;line-height:1.22;min-width:0}
@@ -331,8 +331,8 @@ main{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
         <span class="site-brand-sub">전국 오일장 · 제철 시세</span>
       </span>
     </a>
-    <button type="button" class="dalsee-btn" id="dalseeBtn" data-base="assets/dalsee/" aria-label="달씨 눌러서 인사하기">
-      <img id="dalseeImg" src="assets/dalsee/app-states/01-idle.svg" width="38" height="38" alt="달씨" data-state="idle">
+    <button type="button" class="dalsee-btn" id="dalseeBtn" data-base="assets/dalsee/" aria-label="달씨 열기 — 오늘의 한마디·랜덤 뽑기·사용법" aria-haspopup="dialog" aria-controls="dsSheet">
+      <img id="dalseeImg" src="assets/dalsee/app-states/01-idle.svg" width="40" height="40" alt="달씨" data-state="idle">
     </button>
   </header>
 
@@ -1693,37 +1693,7 @@ if (config.runsInWidget) {
   renderFM();
 })();
 </script>
-<script>
-/* 달씨 헤더 캐릭터: 탭하면 한 번만 반응(윙크 → 웃는 눈 → 장난)하고 2초 뒤 기본형으로 복귀 */
-(function () {
-  var btn = document.getElementById('dalseeBtn');
-  var img = document.getElementById('dalseeImg');
-  if (!btn || !img) return;
-  var base = btn.getAttribute('data-base') || 'assets/dalsee/';
-  var IDLE = base + 'app-states/01-idle.svg';
-  var REACT = [
-    { url: base + 'eyes/05-wink.svg', state: 'wink' },
-    { url: base + 'eyes/06-smile.svg', state: 'smile' },
-    { url: base + 'moods/08-spin.svg', state: 'spin' }
-  ];
-  var idx = 0, timer = null;
-  btn.addEventListener('click', function () {
-    if (timer) clearTimeout(timer);
-    var r = REACT[idx % REACT.length];
-    idx = (idx + 1) % REACT.length;
-    img.src = r.url;
-    img.setAttribute('data-state', r.state);
-    timer = setTimeout(function () {
-      timer = null;
-      img.src = IDLE;
-      img.setAttribute('data-state', 'idle');
-    }, 2000);
-  });
-  setTimeout(function () {
-    for (var i = 0; i < REACT.length; i++) { var pre = new Image(); pre.src = REACT[i].url; }
-  }, 300);
-})();
-</script>
 <script src="/five-day-markets/assets/unified-search.js"></script>
+<script src="assets/dalsee-sheet.js" defer></script>
 </body>
 </html>
