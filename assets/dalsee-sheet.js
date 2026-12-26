@@ -175,6 +175,19 @@
             '<a class="ds-link" id="dsGoMarket" href="' + URL_MARKET + '">오늘 시세 보기 →</a>' +
           '</div>' +
         '</section>' +
+        '<section class="ds-card ds-qa" id="dsQa" aria-label="달씨에게 물어보기">' +
+          '<div class="ds-qa-head">' +
+            '<h3 class="ds-qa-title">💬 달씨에게 물어보기</h3>' +
+            '<span class="ds-qa-meta">장부 기반 · 무료</span>' +
+          '</div>' +
+          '<div class="ds-qa-chips" id="dsQaChips" role="group" aria-label="자주 묻는 질문"></div>' +
+          '<form class="ds-qa-form" id="dsQaForm" autocomplete="off" novalidate>' +
+            '<input type="text" class="ds-qa-input" id="dsQaInput" maxlength="80" placeholder="예: 토요일 경상 장터, 딸기 시세, 배추 보관" aria-label="달씨에게 질문하기" enterkeyhint="send">' +
+            '<button type="submit" class="ds-qa-send" id="dsQaSend">묻기</button>' +
+          '</form>' +
+          '<div class="ds-qa-log" id="dsQaLog" aria-live="polite"></div>' +
+          '<p class="ds-qa-note">뿌리소반에 저장된 공개 데이터 안에서만 답해요. 없는 정보는 지어내지 않아요.</p>' +
+        '</section>' +
         '<div class="ds-actions">' +
           '<button type="button" class="ds-btn" id="dsRandom">🎲 랜덤 뽑기</button>' +
           '<button type="button" class="ds-btn" id="dsGuideBtn" aria-expanded="false" aria-controls="dsGuidePanel">📖 사용법 · 앱 설치</button>' +
@@ -571,6 +584,28 @@
       .forEach(function (u) { var pre = new Image(); pre.src = u; });
   }, 400);
 
-  /* 외부에서 상태 확인용 */
-  window.__tsDalsee = { open: openSheet, close: closeSheet, isOpen: function () { return S.open; } };
+  /* 외부에서 상태 확인용 (dalsee-qa.js 가 같은 자료를 읽도록 최소 API 노출) */
+  window.__tsDalsee = {
+    open: openSheet, close: closeSheet, isOpen: function () { return S.open; },
+    base: { home: URL_HOME, market: URL_MARKET },
+    getState: function () {
+      return { mk: S.mk, data: S.data, mkErr: S.mkErr, dataErr: S.dataErr, pending: S.pending, mkLoading: S.mkLoading, dataLoading: S.dataLoading };
+    },
+    ensure: function () {
+      if (!S.mk && !S.mkLoading) fetchMk();
+      if (!S.data && !S.dataLoading) fetchData();
+    },
+    whenReady: whenReady,
+    kstNow: kstNow
+  };
+
+  /* '달씨에게 물어보기' 모듈(assets/dalsee-qa.js)을 HTML 변경 없이 자동 로드 + 캐시 버스팅 */
+  (function loadQaScript() {
+    if (doc.getElementById('dsQaScript')) return;
+    var sc = doc.createElement('script');
+    sc.id = 'dsQaScript';
+    sc.src = BASE_PATH + 'assets/dalsee-qa.js?v=20261226';
+    sc.async = true;
+    (doc.head || doc.documentElement).appendChild(sc);
+  })();
 })();
