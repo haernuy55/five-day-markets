@@ -1682,7 +1682,7 @@
       '<button type="button" class="msum-pref" id="msumPref" aria-label="관심 분류 바꾸기">관심: ' + esc(interest) + ' ▾</button></div>';
     if (interest === '수산·축산') {
       return '<section class="msum" id="todaySummary" aria-label="오늘 시세 요약">' + head +
-        '<p class="msum-empty lead"><b>가격 비교 신호 준비 중 (시계열 7거래일 누적 전)</b></p>' +
+        '<p class="msum-empty lead"><b>가격 비교는 데이터가 더 쌓이면 보여드릴게요</b> (최근 7거래일 이상 시계열 누적 전).</p>' +
         '<p class="msum-sub">수산·축산은 KAMIS 전국 평균(소매·중도매) 시세표에서 확인하세요.</p>' +
         '<button type="button" class="msum-it" data-ms-kamis="1" aria-label="수산·축산 시세 보기">' +
           '<span class="msum-n">수산·축산 시세 보기</span><span class="msum-u">KAMIS 전국 평균 소매·중도매</span>' +
@@ -1698,14 +1698,14 @@
     var nTxt = ns.length ? (ns.length === 1 ? ns[0] + '거래일' : ns[0] + '~' + ns[ns.length - 1] + '거래일') : '7~10거래일';
     var lowTop = sg.low.slice(0, 3), highTop = sg.high.slice(0, 2);
     return '<section class="msum" id="todaySummary" aria-label="오늘 시세 요약">' + head +
-      '<p class="msum-sub">가락시장 상 등급 · ' + esc(scopeLabel) + ' 제철 · 기준 ' + esc(dotDate(state.priceDate)) + '</p>' +
-      '<div class="msum-row"><p class="msum-lab">제철 · <span class="sig-badge low">최근보다 낮아요</span> TOP 3</p>' +
+      '<p class="msum-sub">가락시장 상 등급 · ' + esc(scopeLabel) + ' 제철 · 기준 ' + esc(dotDate(state.priceDate)) + ' · 최근 중앙값 대비 등락률 순위(가격순 아님)</p>' +
+      '<div class="msum-row"><p class="msum-lab">제철 · <span class="sig-badge low">최근보다 낮아요</span> 하락률 TOP 3</p>' +
         (lowTop.length ? lowTop.map(msumItemHTML).join('') : '<p class="msum-empty">지금 ' + esc(scopeLabel) + ' 제철 품목 중 최근 7~10거래일 중앙값보다 10% 이상 낮은 품목이 없어요.</p>') +
       '</div>' +
-      '<div class="msum-row"><p class="msum-lab">제철 · <span class="sig-badge high">최근보다 높아요</span> TOP 2</p>' +
+      '<div class="msum-row"><p class="msum-lab">제철 · <span class="sig-badge high">최근보다 높아요</span> 상승률 TOP 2</p>' +
         (highTop.length ? highTop.map(msumItemHTML).join('') : '<p class="msum-empty">지금 ' + esc(scopeLabel) + ' 제철 품목 중 최근 7~10거래일 중앙값보다 10% 이상 높은 품목이 없어요.</p>') +
       '</div>' +
-      '<p class="msum-basis">기준: 가락시장 상 등급 경락가(' + esc(state.priceDate) + ') vs 직전 ' + esc(nTxt) + ' 중앙값 · 품질·소매가 보장 아님</p>' +
+      '<p class="msum-basis">기준: 가락시장 상 등급 경락가(' + esc(state.priceDate) + ') · 동일 품목·시장·등급·단위의 직전 ' + esc(nTxt) + ' 중앙값 대비 등락률 · 가격순 아님 · 품질·소매가 보장 아님</p>' +
     '</section>';
   }
   function quoteFoldHTML(items, cardsHtml) {
@@ -1716,13 +1716,23 @@
       if (n > days) days = n;
     });
     var lab = state.filter === 'all' ? '전체 시세' : state.filter + ' 시세';
+    var base = esc(lab) + ' ' + count + '표·' + days + '거래일 추이';
     return '<details class="fold fold-q" id="quoteFold"' + (quoteFoldOpen ? ' open' : '') + '>' +
-      '<summary id="quoteFoldSum">' + esc(lab) + ' ' + count + '표·' + days + '거래일 추이 펼쳐 보기</summary>' +
+      '<summary id="quoteFoldSum" data-base="' + base + '" aria-expanded="' + (quoteFoldOpen ? 'true' : 'false') + '">' + base + (quoteFoldOpen ? ' 접어 두기' : ' 펼쳐 보기') + '</summary>' +
       '<div class="fold-body">' + cardsHtml + '</div></details>';
+  }
+  function syncQuoteFold() {
+    var qf = document.getElementById('quoteFold');
+    if (!qf) return;
+    var sm = document.getElementById('quoteFoldSum');
+    if (!sm) return;
+    var base = sm.getAttribute('data-base') || '';
+    sm.setAttribute('aria-expanded', qf.open ? 'true' : 'false');
+    sm.textContent = base + (qf.open ? ' 접어 두기' : ' 펼쳐 보기');
   }
   function focusProduceCard(name) {
     var fold = document.getElementById('quoteFold');
-    if (fold) { if (!fold.open) fold.open = true; quoteFoldOpen = true; }
+    if (fold) { if (!fold.open) fold.open = true; quoteFoldOpen = true; syncQuoteFold(); }
     var cards = board.querySelectorAll('.card:not(.vcard)');
     var hit = null;
     for (var i = 0; i < cards.length; i++) {
@@ -2366,7 +2376,7 @@
       livestockTrendHTML() +
       '<p class="kintro-text"><b>' + esc(k.source) + '</b> <span class="dot">·</span> 일별 도·소매 가격정보(15156057) <span class="dot">·</span> 기준일 <b>' + esc(dot(k.survey_date)) + '</b> <span class="dot">·</span> 전일 <b>' + esc(dot(k.prev_survey_date)) + '</b></p>' +
       '<p class="kintro-text">전국 시군구·시장 조사값을 품목·품종·등급·단위별로 단순 평균한 값이라, 서울 가락시장 경락가와는 기준이 다릅니다. ' + esc(k.prev_note || '') + '</p>' +
-      '<p class="kintro-text kintro-sig">최근 7거래일 이상 시계열 누적 전이라 가격 비교 신호는 도매 과채에만 표시됩니다.</p>' +
+      '<p class="kintro-text kintro-sig">가격 비교는 데이터가 더 쌓이면 보여드릴게요 (최근 7거래일 이상 시계열 누적 전). 가격 비교 신호는 도매 과채에만 표시됩니다.</p>' +
       subHtml +
       kamisBarsHTML(rows, cur, k) +
       '<p class="ssummary" aria-live="polite"><b>' + esc(cur.short) + ' ' + names.length + '개 품목 · ' + rows.length + '개 조사표</b> <span>(' + esc(cur.scope) + ')</span></p>' +
@@ -2438,7 +2448,10 @@
     var cardsHtml = groups.map(cardHTML).join('');
     board.innerHTML = nextHtml + marketSummaryHTML(state.filter) + quoteFoldHTML(items, cardsHtml) + summaryHTML(state.filter);
     var qf = document.getElementById('quoteFold');
-    if (qf) qf.addEventListener('toggle', function () { quoteFoldOpen = qf.open; });
+    if (qf) {
+      qf.addEventListener('toggle', function () { quoteFoldOpen = qf.open; syncQuoteFold(); });
+      syncQuoteFold();
+    }
   }
 
   function setFilter(filter, opts) {

@@ -373,6 +373,7 @@ main{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 .rec-badge.high{background:#F5E5DF;color:#8B3E2E;border-color:#DDB8AC}
 .rec-badge.season{background:#F4EFE4;color:#6B5433;border-color:#E0D3BB}
 .rec-notice{margin:0 0 2px;padding:9px 11px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper-2);font-size:var(--fs-sm);font-weight:700;color:var(--ink2);line-height:1.5}
+.rec-notice-sub{font-size:var(--fs-xs);font-weight:600;color:var(--muted)}
 .rec-basis{margin:6px 0 0;font-size:var(--fs-xs);color:var(--muted);line-height:1.55}
 .rec-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 10px}
 
@@ -441,7 +442,7 @@ main{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
     <section class="rec" id="recSec" aria-label="오늘의 내 추천">
       <div class="rec-head">
         <div>
-          <h2 class="rec-title">오늘의 내 추천</h2>
+          <h2 class="rec-title" id="recTitle">오늘 장보기 한눈에</h2>
           <p class="rec-date" id="recDate">–</p>
         </div>
         <button type="button" class="rec-set" id="recToggle" aria-expanded="false" aria-controls="recPrefs">내 지역·관심 설정 ▾</button>
@@ -471,8 +472,9 @@ main{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
         <p class="rec-note">설정은 이 기기 브라우저에만 저장돼요 (회원가입·서버 전송 없음)</p>
       </div>
       <div class="rec-sec" id="recMarketSec">
-        <div class="rec-sh"><h3>오늘 열리는 시장</h3><span id="recMarketMeta">–</span></div>
+        <div class="rec-sh"><h3 id="recMarketTitle">오늘 열리는 전국 장터</h3><span id="recMarketMeta">–</span></div>
         <div id="recMarkets"><p class="rec-basis">오늘 오일장을 찾는 중…</p></div>
+        <p class="rec-basis" id="recMarketBasis" hidden>기준일 <span id="recBasisDate">–</span> 자료 · 휴장·일정 변경은 방문 전 확인해 주세요</p>
         <p class="rec-weekend" id="recWeekend" hidden></p>
         <a class="rec-link" id="recMore" href="#findSec">전국 전체 379곳 보기 →</a>
       </div>
@@ -488,7 +490,7 @@ main{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
     </section>
 
     <details class="fold" id="foldFeat">
-      <summary id="foldFeatSum">권역별 대표 오일장 25곳 펼치기</summary>
+      <summary id="foldFeatSum" aria-expanded="false">권역별 대표 오일장 25곳 펼치기</summary>
       <div class="fold-b">
     <div class="sec">
       <div class="sec-h">
@@ -513,7 +515,7 @@ main{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 
     <!-- ───────────── 전국 379곳 지역·장날별 보기 (구 '장터 찾기' 탭 → 오일장 화면 안으로 이동) ───────────── -->
     <details class="fold" id="foldFind">
-      <summary id="foldFindSum">전국 379곳 지역·장날 찾기</summary>
+      <summary id="foldFindSum" aria-expanded="false">전국 379곳 지역·장날 찾기 펼치기</summary>
       <div class="fold-b">
     <section class="sec" id="findSec" aria-label="전국 379곳 지역·장날별 보기">
     <div class="sec-h">
@@ -544,7 +546,7 @@ main{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
     </details>
 
     <details class="fold" id="foldCal">
-      <summary id="foldCalSum">월별 오일장 달력 펼치기</summary>
+      <summary id="foldCalSum" aria-expanded="false">월별 오일장 달력 펼치기</summary>
       <div class="fold-b">
     <div class="sec" id="calSec">
       <div class="sec-h">
@@ -1875,6 +1877,15 @@ if (config.runsInWidget) {
     if(recPrefs.region==='전체') return '내 관심: '+recPrefs.interest;
     return recPrefs.region+' · '+recPrefs.interest;
   }
+  function recHeadingText(){
+    return (recPrefs.region==='전체'&&recPrefs.interest==='전체')?'오늘 장보기 한눈에':'오늘의 내 추천';
+  }
+  function syncRecHeading(){
+    var h=document.getElementById('recTitle');
+    if(h) h.textContent=recHeadingText();
+    var mt=document.getElementById('recMarketTitle');
+    if(mt) mt.textContent=recPrefs.region==='전체'?'오늘 열리는 전국 장터':'선택 권역의 오늘 장터';
+  }
   function syncRecPrefsUI(){
     var tg=document.getElementById('recToggle'),pf=document.getElementById('recPrefs');
     if(tg){ tg.textContent=recToggleLabel()+((pf&&!pf.hidden)?' ▴':' ▾'); }
@@ -1882,6 +1893,7 @@ if (config.runsInWidget) {
       var k=c.getAttribute('data-pref'),v=c.getAttribute('data-val');
       c.setAttribute('aria-pressed',recPrefs[k]===v?'true':'false');
     });
+    syncRecHeading();
   }
   function toggleRecPrefs(){
     var tg=document.getElementById('recToggle'),pf=document.getElementById('recPrefs');
@@ -1893,7 +1905,22 @@ if (config.runsInWidget) {
 
   /* 첫 화면 접기(<details>) */
   function foldEl(name){ return document.getElementById(name==='find'?'foldFind':name==='cal'?'foldCal':name==='feat'?'foldFeat':null); }
-  function openFold(name){ var d=foldEl(name); if(d) d.open=true; }
+  function syncFoldState(name){
+    var d=foldEl(name); if(!d) return;
+    var sm=d.querySelector('summary'); if(!sm) return;
+    var open=!!d.open;
+    sm.setAttribute('aria-expanded',open?'true':'false');
+    if(name==='feat') sm.textContent='권역별 대표 오일장 '+document.querySelectorAll('#fcards .fc').length+'곳 '+(open?'접어 두기':'펼치기');
+    else if(name==='find') sm.textContent='전국 '+MK.length+'곳 지역·장날 찾기 '+(open?'접어 두기':'펼치기');
+    else if(name==='cal'){
+      var digit=today.getDate()%5;
+      var cnt=MK.filter(function(m){return inRegion(m)&&m.dows.indexOf(digit)>=0;}).length;
+      sm.textContent='월별 오일장 달력 '+(open?'접어 두기':'펼치기')+' ('+(state.region==='전체'?'':state.region+' · ')+state.m+'월 · 오늘 '+CYC[digit]+'장 '+cnt+'곳)';
+    }
+  }
+  function updateFoldSummaries(){ ['feat','find','cal'].forEach(syncFoldState); }
+  ['feat','find','cal'].forEach(function(n){ var fd=foldEl(n); if(fd) fd.addEventListener('toggle',function(){ syncFoldState(n); }); });
+  function openFold(name){ var d=foldEl(name); if(d){ d.open=true; syncFoldState(name); } }
   function openDetailsFor(el){
     var n=el;
     while(n&&n!==document.body){ if(n.tagName==='DETAILS') n.open=true; n=n.parentElement; }
@@ -1901,18 +1928,6 @@ if (config.runsInWidget) {
   function scrollToEl(el){
     if(!el) return;
     setTimeout(function(){ try{ el.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){ try{ el.scrollIntoView(); }catch(e2){} } },30);
-  }
-  function updateFoldSummaries(){
-    var featSum=document.getElementById('foldFeatSum');
-    if(featSum) featSum.textContent='권역별 대표 오일장 '+document.querySelectorAll('#fcards .fc').length+'곳 펼치기';
-    var findSum=document.getElementById('foldFindSum');
-    if(findSum) findSum.textContent='전국 '+MK.length+'곳 지역·장날 찾기';
-    var calSum=document.getElementById('foldCalSum');
-    if(calSum){
-      var digit=today.getDate()%5;
-      var cnt=MK.filter(function(m){return inRegion(m)&&m.dows.indexOf(digit)>=0;}).length;
-      calSum.textContent='월별 오일장 달력 펼치기 ('+(state.region==='전체'?'':state.region+' · ')+state.m+'월 · 오늘 '+CYC[digit]+'장 '+cnt+'곳)';
-    }
   }
   function recShowRegion(){
     state.region=recPrefs.region;
@@ -1970,6 +1985,14 @@ if (config.runsInWidget) {
   }
   function recWon(n){ return Number(n).toLocaleString('ko-KR'); }
   function recPctTxt(v){ var r=Math.round(Number(v)*10)/10; if(r===0) return '0.0%'; return (r>0?'+':'-')+Math.abs(r).toFixed(1)+'%'; }
+  function oilBasisDate(){
+    var rows=document.querySelectorAll('#mklist .mk .kv > div');
+    for(var i=0;i<rows.length;i++){
+      var dt=rows[i].querySelector('dt'),dd=rows[i].querySelector('dd');
+      if(dt&&dd&&dt.textContent.trim()==='기준일') return dd.textContent.trim();
+    }
+    return '';
+  }
   function renderRecMarkets(){
     var digit=today.getDate()%5;
     var region=recPrefs.region;
@@ -2077,7 +2100,7 @@ if (config.runsInWidget) {
       var sea=(data.varieties||[]).filter(function(v){
         return v&&v.group==='수산물'&&Object.prototype.toString.call(v.months)==='[object Array]'&&v.months.indexOf(month)>=0;
       }).slice(0,3);
-      var sh='<p class="rec-notice">가격 비교 신호 준비 중 (시계열 7거래일 누적 전)</p>';
+      var sh='<p class="rec-notice"><b>가격 비교는 데이터가 더 쌓이면 보여드릴게요</b> <span class="rec-notice-sub">(최근 7거래일 이상 시계열 누적 전 · 제철 품종 참고)</span></p>';
       sh+=sea.map(function(v){
         return '<button type="button" class="rec-it" data-go-variety="'+esc(v.name)+'">'+
           '<span class="rec-it-top"><span class="rec-it-n">'+(v.emoji?esc(v.emoji)+' ':'')+esc(v.name)+'</span>'+
@@ -2087,7 +2110,7 @@ if (config.runsInWidget) {
       box.innerHTML=sh;
       if(basis){
         basis.hidden=false;
-        basis.textContent='기준: 수산·축산 가격 비교 신호는 준비 중 · 제철 품종은 도감의 월별 제철 기준 · 소매가 보장 아님';
+        basis.textContent='기준: 수산·축산 가격 비교는 데이터가 더 쌓이면 제공 · 제철 품종은 도감의 월별 제철 기준 · 소매가 보장 아님';
       }
       return;
     }
@@ -2137,6 +2160,11 @@ if (config.runsInWidget) {
   }
 
   /* ---------- 시작 ---------- */
+  (function(){
+    var bdEl=document.getElementById('recBasisDate'),bdP=document.getElementById('recMarketBasis');
+    var bdStr=oilBasisDate();
+    if(bdEl&&bdP&&bdStr){ bdEl.textContent=bdStr; bdP.hidden=false; }
+  })();
   loadMK();applySort();syncChips();renderFeatured();renderCal();renderDay();renderFind();
   renderFM();
   loadRecPrefs();syncRecPrefsUI();renderRecMarkets();renderRecItems();loadRecData();
