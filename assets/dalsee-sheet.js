@@ -171,7 +171,7 @@
           '<p class="ds-kicker">오늘의 달씨 한마디</p>' +
           '<div id="dsTodayBody" aria-live="polite"><p class="ds-loading" role="status">오늘 정보를 불러오는 중…</p></div>' +
           '<div class="ds-links">' +
-            '<a class="ds-link" id="dsGoOil" href="' + URL_HOME + '">오늘 오일장 보기 →</a>' +
+            '<a class="ds-link" id="dsGoOil" href="' + URL_HOME + '?view=cal">오늘 오일장 보기 →</a>' +
             '<a class="ds-link" id="dsGoMarket" href="' + URL_MARKET + '">오늘 시세 보기 →</a>' +
           '</div>' +
         '</section>' +

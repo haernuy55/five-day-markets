@@ -855,7 +855,7 @@
   .copy {
     margin-top: 20px !important;
     text-align: center;
-    color: #8C877E;
+    color: var(--muted);
     font-size: var(--fs-sm);
     letter-spacing: 0.01em;
   }
@@ -1107,6 +1107,40 @@
   .sig-more { appearance: none; -webkit-appearance: none; border: 0; background: none; margin: -3px -2px; padding: 4px 2px; color: var(--accent-deep); font: inherit; font-size: var(--fs-sm); font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
   .sig-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
   .kintro-text.kintro-sig { margin-top: 2px; color: var(--muted); font-size: var(--fs-sm); }
+
+  /* ── 오늘 시세 요약 (A안) + 접히는 시세 카드 ── */
+  .msum { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px 12px; }
+  .msum-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .msum-title { margin: 0; font-size: var(--fs-lg); font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; color: var(--ink); }
+  .msum-pref { flex: none; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-pill); background: #FBFAF6; color: var(--ink); font-size: var(--fs-sm); font-weight: 700; white-space: nowrap; cursor: pointer; }
+  .msum-pref:active { background: var(--accent-wash); }
+  .msum-pref:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .msum-sub { margin: 2px 0 0; font-size: var(--fs-sm); color: var(--muted); line-height: 1.5; }
+  .msum-row { margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--line-soft); }
+  .msum-lab { margin: 0 0 2px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: var(--fs-sm); font-weight: 750; color: var(--ink); letter-spacing: -0.01em; line-height: 1.5; }
+  .msum-it { appearance: none; -webkit-appearance: none; display: flex; align-items: baseline; gap: 7px; width: 100%; min-height: 44px; padding: 6px 0; border: 0; border-top: 1px dashed var(--line); border-radius: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+  .msum-it:active { background: #FBFAF6; }
+  .msum-lab + .msum-it { border-top: none; }
+  .msum-it:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); }
+  .msum-n { flex: 0 0 auto; font-size: var(--fs-md); font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+  .msum-u { flex: 1 1 auto; min-width: 0; font-size: var(--fs-sm); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+  .msum-p { flex: none; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--fs-sm); font-weight: 700; color: var(--ink); letter-spacing: -0.03em; white-space: nowrap; }
+  .msum-pc { flex: none; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--fs-xs); font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; min-width: 44px; text-align: right; }
+  .msum-pc.low { color: #335042; }
+  .msum-pc.high { color: #8B3E2E; }
+  .msum-basis { margin: 10px 0 0; padding-top: 9px; border-top: 1px solid var(--line-soft); font-size: var(--fs-xs); color: var(--muted); line-height: 1.5; }
+  .msum-empty { margin: 4px 0 0; font-size: var(--fs-sm); color: var(--muted); line-height: 1.55; word-break: keep-all; }
+  .msum-empty.lead { margin-top: 10px; }
+  .msum-empty.lead b { color: var(--ink); font-weight: 700; }
+  .fold-q { background: transparent; border: 0; border-radius: 0; overflow: visible; }
+  .fold-q > summary { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); border-bottom: 1px solid var(--line); padding: 10px 16px; }
+  .fold-q .fold-body { display: flex; flex-direction: column; gap: 14px; padding-top: 14px; }
+  .fold { overflow: visible; }
+  .fold > summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 48px; font-size: var(--fs-md); font-weight: 700; letter-spacing: -0.01em; line-height: 1.4; color: var(--ink); cursor: pointer; }
+  .fold > summary::-webkit-details-marker { display: none; }
+  .fold > summary::before { content: "▸"; flex: none; color: var(--accent-deep); font-size: var(--fs-md); line-height: 1; }
+  .fold[open] > summary::before { content: "▾"; }
+  .fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); }
 </style>
 </head>
 <body>
@@ -1213,6 +1247,29 @@
     { key: 'livestock_retail', label: '🥩 축산물 소매', short: '축산물 소매', scope: '전국 18개 시·도', live: true }
   ];
   var state = { items: [], varieties: [], kamis: null, filter: 'all', studyGroup: '전체', studyMonth: NOW_MONTH, kamisMode: 'seafood_retail', priceDate: '', prevDate: '' };
+  /* A안: 홈 「오늘의 내 추천」과 같은 localStorage 관심 설정(회원가입·서버 전송 없음) + 첫 화면 접기 상태 */
+  var PREF_KEY = 'ppurisoban_prefs_v1';
+  var PREF_INTERESTS = ['전체', '국산 과일', '국산 채소', '수산·축산'];
+  var quoteFoldOpen = false;
+  var DEEP_Q = false;
+  try {
+    new URLSearchParams(location.search).forEach(function (v, k) { if (k === 'q' && String(v).trim()) DEEP_Q = true; });
+  } catch (e) {}
+  function readInterest() {
+    try {
+      var o = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
+      if (o && PREF_INTERESTS.indexOf(o.interest) >= 0) return o.interest;
+    } catch (e) {}
+    return '전체';
+  }
+  function writeInterest(v) {
+    try {
+      var o = {};
+      try { o = JSON.parse(localStorage.getItem(PREF_KEY) || '{}') || {}; } catch (e) {}
+      var region = (o && typeof o.region === 'string' && o.region) ? o.region : '전체';
+      localStorage.setItem(PREF_KEY, JSON.stringify({ region: region, interest: v }));
+    } catch (e) {}
+  }
   var VAR_BY_NAME = {};
   var sigGuideEl = document.getElementById('sigGuide');
   /* 상단 3탭(오일장·제철시세·품종공부)과 필터 상태를 맞춘다. 품종공부는 시세 칩이 아니라 상단 탭에서 연다. */
@@ -1589,6 +1646,93 @@
       divBarSVG(rows, { label: title + ' 전일 대비 등락률' }) +
       '<p class="pulsefoot">오른쪽(+)이 오름·왼쪽(−)이 내림, 막대 길이는 전일 대비 등락률입니다. 상승 ' + up + ' · 하락 ' + dn + ' · 보합 ' + fl + '종.</p>' +
     '</section>';
+  }
+
+  /* ── 오늘 시세 요약 (A안) + 접히는 시세 카드 ── */
+  function produceSignalRows(scope) {
+    var rows = [];
+    (state.items || []).forEach(function (it) {
+      if (it.market !== '가락시장' || it.grade !== '상') return;
+      if (it.category !== '국산 과일' && it.category !== '국산 채소') return;
+      if (scope !== '전체' && it.category !== scope) return;
+      var sig = computePriceSignal(it, VAR_BY_NAME);
+      if (sig.season !== 'in') return;
+      rows.push({ it: it, sig: sig });
+    });
+    var low = rows.filter(function (r) { return r.sig.status === 'low'; }).sort(function (a, b) { return a.sig.diffPct - b.sig.diffPct; });
+    var high = rows.filter(function (r) { return r.sig.status === 'high'; }).sort(function (a, b) { return b.sig.diffPct - a.sig.diffPct; });
+    return { all: rows, low: low, high: high };
+  }
+  function msumItemHTML(r) {
+    var it = r.it, sig = r.sig, low = sig.status === 'low';
+    return '<button type="button" class="msum-it" data-ms-name="' + esc(it.name) + '" aria-label="' + esc(it.name) + ' 시세 카드로 이동">' +
+      '<span class="msum-n">' + esc(it.name) + '</span>' +
+      '<span class="msum-u">' + esc(it.grade + ' · ' + it.unit) + '</span>' +
+      '<span class="msum-p">' + won(it.price) + '원</span>' +
+      '<span class="msum-pc ' + (low ? 'low' : 'high') + '">' + (low ? '▼ ' : '▲ ') + Math.abs(sig.diffPct).toFixed(1) + '%</span>' +
+    '</button>';
+  }
+  function marketSummaryHTML(filter) {
+    if (filter === 'study' || filter === 'kamis') return '';
+    var interest = readInterest();
+    var scope = (filter === '국산 과일' || filter === '국산 채소') ? filter :
+      ((interest === '국산 과일' || interest === '국산 채소') ? interest : '전체');
+    var scopeLabel = scope === '전체' ? '전체' : scope;
+    var head = '<div class="msum-head"><h2 class="msum-title">오늘 시세 요약</h2>' +
+      '<button type="button" class="msum-pref" id="msumPref" aria-label="관심 분류 바꾸기">관심: ' + esc(interest) + ' ▾</button></div>';
+    if (interest === '수산·축산') {
+      return '<section class="msum" id="todaySummary" aria-label="오늘 시세 요약">' + head +
+        '<p class="msum-empty lead"><b>가격 비교 신호 준비 중 (시계열 7거래일 누적 전)</b></p>' +
+        '<p class="msum-sub">수산·축산은 KAMIS 전국 평균(소매·중도매) 시세표에서 확인하세요.</p>' +
+        '<button type="button" class="msum-it" data-ms-kamis="1" aria-label="수산·축산 시세 보기">' +
+          '<span class="msum-n">수산·축산 시세 보기</span><span class="msum-u">KAMIS 전국 평균 소매·중도매</span>' +
+          '<span class="msum-p" aria-hidden="true">→</span><span class="msum-pc high" aria-hidden="true"></span>' +
+        '</button>' +
+        '<p class="msum-basis">기준: 가락시장 상 등급 경락가(' + esc(state.priceDate) + ') · 품질·소매가 보장 아님</p>' +
+      '</section>';
+    }
+    var sg = produceSignalRows(scope);
+    var nset = {};
+    sg.all.forEach(function (r) { if (r.sig.n) nset[r.sig.n] = 1; });
+    var ns = Object.keys(nset).map(Number).sort(function (a, b) { return a - b; });
+    var nTxt = ns.length ? (ns.length === 1 ? ns[0] + '거래일' : ns[0] + '~' + ns[ns.length - 1] + '거래일') : '7~10거래일';
+    var lowTop = sg.low.slice(0, 3), highTop = sg.high.slice(0, 2);
+    return '<section class="msum" id="todaySummary" aria-label="오늘 시세 요약">' + head +
+      '<p class="msum-sub">가락시장 상 등급 · ' + esc(scopeLabel) + ' 제철 · 기준 ' + esc(dotDate(state.priceDate)) + '</p>' +
+      '<div class="msum-row"><p class="msum-lab">제철 · <span class="sig-badge low">최근보다 낮아요</span> TOP 3</p>' +
+        (lowTop.length ? lowTop.map(msumItemHTML).join('') : '<p class="msum-empty">지금 ' + esc(scopeLabel) + ' 제철 품목 중 최근 7~10거래일 중앙값보다 10% 이상 낮은 품목이 없어요.</p>') +
+      '</div>' +
+      '<div class="msum-row"><p class="msum-lab">제철 · <span class="sig-badge high">최근보다 높아요</span> TOP 2</p>' +
+        (highTop.length ? highTop.map(msumItemHTML).join('') : '<p class="msum-empty">지금 ' + esc(scopeLabel) + ' 제철 품목 중 최근 7~10거래일 중앙값보다 10% 이상 높은 품목이 없어요.</p>') +
+      '</div>' +
+      '<p class="msum-basis">기준: 가락시장 상 등급 경락가(' + esc(state.priceDate) + ') vs 직전 ' + esc(nTxt) + ' 중앙값 · 품질·소매가 보장 아님</p>' +
+    '</section>';
+  }
+  function quoteFoldHTML(items, cardsHtml) {
+    var count = items.length;
+    var days = 0;
+    items.forEach(function (it) {
+      var n = (it.series || []).filter(function (p) { return p && p.length >= 2; }).length;
+      if (n > days) days = n;
+    });
+    var lab = state.filter === 'all' ? '전체 시세' : state.filter + ' 시세';
+    return '<details class="fold fold-q" id="quoteFold"' + (quoteFoldOpen ? ' open' : '') + '>' +
+      '<summary id="quoteFoldSum">' + esc(lab) + ' ' + count + '표·' + days + '거래일 추이 펼쳐 보기</summary>' +
+      '<div class="fold-body">' + cardsHtml + '</div></details>';
+  }
+  function focusProduceCard(name) {
+    var fold = document.getElementById('quoteFold');
+    if (fold) { if (!fold.open) fold.open = true; quoteFoldOpen = true; }
+    var cards = board.querySelectorAll('.card:not(.vcard)');
+    var hit = null;
+    for (var i = 0; i < cards.length; i++) {
+      var nm = cards[i].querySelector('.card-name');
+      if (nm && nm.textContent.trim() === name) { hit = cards[i]; break; }
+    }
+    if (!hit) return;
+    hit.classList.add('us-hit');
+    setTimeout(function () { try { hit.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { hit.scrollIntoView(); } catch (e2) {} } }, 80);
+    setTimeout(function () { hit.classList.remove('us-hit'); }, 2600);
   }
 
   /* ── 확대 추이 모달 ── */
@@ -2043,7 +2187,7 @@
       listHtml = '<div class="sgcards">' + list.map(studyCardHTML).join('') + '</div>';
     }
 
-    board.innerHTML = '<p class="study-lead">농수산물 제철 도감 — 국산 과일·채소 13종, 수산물 10종, 수입 과채 17종의 제철 시기·고르는 법·손질·보관법과 궁금증을 정리했습니다. 달을 누르면 그 달에 제철인 품목을 한 번에 보고, 분류로 좁혀 볼 수 있어요.</p>' +
+    board.innerHTML = '<p class="study-lead">달을 누르면 그 달 제철 품목을 모아 보고, 눌러서 고르는 법·보관법을 확인할 수 있어요.</p>' +
       monthsHtml + subHtml + summary + listHtml;
 
     var mbar = board.querySelector('.smonths');
@@ -2291,12 +2435,18 @@
       map[key].quotes.push(item);
     });
     var nextHtml = (state.filter === '국산 과일' || state.filter === '국산 채소') ? produceNextHTML(state.filter) : '';
-    board.innerHTML = nextHtml + summaryHTML(state.filter) + groups.map(cardHTML).join('');
+    var cardsHtml = groups.map(cardHTML).join('');
+    board.innerHTML = nextHtml + marketSummaryHTML(state.filter) + quoteFoldHTML(items, cardsHtml) + summaryHTML(state.filter);
+    var qf = document.getElementById('quoteFold');
+    if (qf) qf.addEventListener('toggle', function () { quoteFoldOpen = qf.open; });
   }
 
   function setFilter(filter, opts) {
     state.filter = filter || 'all';
     if (state.filter === 'study') state.studyGroup = '전체';
+    var subFilter = (state.filter === '국산 과일' || state.filter === '국산 채소');
+    if (DEEP_Q) { quoteFoldOpen = true; DEEP_Q = false; }
+    else { quoteFoldOpen = subFilter; }
     /* 품종공부(catalog) 활성 시 중복 시세용 4칩 숨김, 제철시세 복귀 시 다시 노출 */
     if (filtersEl) filtersEl.hidden = state.filter === 'study';
     syncFilterH();
@@ -2333,6 +2483,20 @@
       loadData();
       return;
     }
+    var msPref = ev.target.closest('#msumPref');
+    if (msPref) {
+      var curI = readInterest();
+      var nextI = PREF_INTERESTS[(PREF_INTERESTS.indexOf(curI) + 1) % PREF_INTERESTS.length];
+      writeInterest(nextI);
+      if (nextI === '수산·축산') setFilter('kamis');
+      else if (nextI === '전체') setFilter('all');
+      else setFilter(nextI);
+      return;
+    }
+    var msKamis = ev.target.closest('[data-ms-kamis]');
+    if (msKamis) { setFilter('kamis'); return; }
+    var msName = ev.target.closest('[data-ms-name]');
+    if (msName) { focusProduceCard(msName.getAttribute('data-ms-name')); return; }
     var gvEl = ev.target.closest('[data-go-variety]');
     if (gvEl) {
       goVariety(gvEl.getAttribute('data-go-variety'));
