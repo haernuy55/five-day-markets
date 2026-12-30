@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "title": "제철 과채 도매시세",
- "updated_at": "2026-12-30T11:42:25+09:00",
- "price_date": "2026-12-30",
- "prev_date": "2026-12-29",
+ "updated_at": "2026-12-31T07:06:50+09:00",
+ "price_date": "2026-12-31",
+ "prev_date": "2026-12-30",
  "disclaimer": "공영도매시장 경락가 기준 · 소매·납품 가격은 별도",
  "source_notes": {
-  "garak": "서울시농수산식품공사 가락시장 종합시황정보 · 품목별 가격(경매제). 12/30(수) 11:35 조회 기준으로 국산 과일·수입 과일·바나나·국산 야채·수입 야채 모두 2026-12-30 확정(전일 12-29 화 대비)을 싣습니다. 등급(특·상·보통·하)은 경락가를 높은 순으로 물량 비중 5%·35%·40%·20%로 나눈 구간 평균이며, 표에는 통상 기준가로 쓰는 '상' 등급을 싣습니다.",
-  "guri": "구리농수산물공사 실시간 가격정보(2026-12-30 11:40 재조회 · 126행, 과일 중심 부분 집계). 같은 품목·규격의 낙찰 건을 수량으로 가중 평균한 전체 등급 값이며, 등급 표기는 출하자 표기 기준입니다. 전일 비교는 2026-12-29(화) 구리 자료(115행) 기준입니다. 2026-12-30 11:40 조회 시점에도 배추·무·시금치·대파·애호박·오이의 구리 집계가 아직 올라오기 전이라 가락 시세만 싣습니다.",
+  "garak": "서울시농수산식품공사 가락시장 종합시황정보 · 품목별 가격(경매제). 12/31(목) 06:53 조회 기준으로 국산 야채·수입 야채는 2026-12-31 확정(전일 12-30 수 대비), 국산 과일·수입 과일은 2026-12-30(수) 확정(전일 12-29 화 대비)을 싣습니다(12/31 과일 경락은 오전 11시 이후 확정). 등급(특·상·보통·하)은 경락가를 높은 순으로 물량 비중 5%·35%·40%·20%로 나눈 구간 평균이며, 표에는 통상 기준가로 쓰는 '상' 등급을 싣습니다.",
+  "guri": "구리농수산물공사 실시간 가격정보(2026-12-31 06:56 조회 · 142행, 오전 부분 집계). 같은 품목·규격의 낙찰 건을 수량으로 가중 평균한 전체 등급 값이며, 등급 표기는 출하자 표기 기준입니다. 전일 비교는 2026-12-30(수) 구리 자료(126행) 기준입니다. 2026-12-31 06:56 조회 시점에도 배추·무·시금치·대파의 구리 집계가 아직 올라오기 전이라 가락 시세만 싣습니다.",
   "unit_note": "가격은 표시된 규격 1단위(상자·망·단) 기준입니다. 가락과 구리는 규격·등급 집계 방식이 달라 같은 품목이라도 금액이 다를 수 있습니다."
  },
  "sources": [
@@ -169,31 +169,31 @@
    "market": "구리시장",
    "grade": "전체 등급",
    "unit": "5kg 상자",
-   "price": 14686,
-   "price_date": "2026-12-30",
-   "prev_date": "2026-12-29",
-   "prev_price": 11261,
-   "change_amount": 3425,
-   "change_pct": 30.4,
-   "low": 4000,
+   "price": 14522,
+   "price_date": "2026-12-31",
+   "prev_date": "2026-12-30",
+   "prev_price": 14686,
+   "change_amount": -164,
+   "change_pct": -1.1,
+   "low": 2000,
    "high": 35000,
-   "volume": 7298,
+   "volume": 9091,
    "volume_unit": "상자",
    "variety_note": "조생귤 중심(가락은 온주)",
    "grades": [
     {
      "grade": "특",
-     "price": 14713,
-     "volume": 7256,
-     "low": 4000,
+     "price": 14559,
+     "volume": 9006,
+     "low": 2000,
      "high": 35000
     },
     {
      "grade": "없음",
-     "price": 10000,
-     "volume": 42,
+     "price": 10510,
+     "volume": 85,
      "low": 10000,
-     "high": 10000
+     "high": 11000
     }
    ],
    "series": [
@@ -244,6 +244,10 @@
     [
      "2026-12-30",
      14686
+    ],
+    [
+     "2026-12-31",
+     14522
     ]
    ]
   },
@@ -371,24 +375,24 @@
    "market": "구리시장",
    "grade": "전체 등급",
    "unit": "2kg 상자",
-   "price": 33258,
-   "price_date": "2026-12-30",
-   "prev_date": "2026-12-29",
-   "prev_price": 33293,
-   "change_amount": -35,
-   "change_pct": -0.1,
-   "low": 11000,
-   "high": 58000,
-   "volume": 7863,
+   "price": 30499,
+   "price_date": "2026-12-31",
+   "prev_date": "2026-12-30",
+   "prev_price": 33258,
+   "change_amount": -2759,
+   "change_pct": -8.3,
+   "low": 5000,
+   "high": 70000,
+   "volume": 11943,
    "volume_unit": "상자",
    "variety_note": "설향(논산3호)",
    "grades": [
     {
      "grade": "특",
-     "price": 33258,
-     "volume": 7863,
-     "low": 11000,
-     "high": 58000
+     "price": 30499,
+     "volume": 11943,
+     "low": 5000,
+     "high": 70000
     }
    ],
    "series": [
@@ -439,6 +443,10 @@
     [
      "2026-12-30",
      33258
+    ],
+    [
+     "2026-12-31",
+     30499
     ]
    ]
   },
@@ -566,31 +574,31 @@
    "market": "구리시장",
    "grade": "전체 등급",
    "unit": "10kg 상자",
-   "price": 29888,
-   "price_date": "2026-12-30",
-   "prev_date": "2026-12-29",
-   "prev_price": 38878,
-   "change_amount": -8990,
-   "change_pct": -23.1,
-   "low": 12000,
-   "high": 65000,
-   "volume": 1553,
+   "price": 39753,
+   "price_date": "2026-12-31",
+   "prev_date": "2026-12-30",
+   "prev_price": 29888,
+   "change_amount": 9865,
+   "change_pct": 33.0,
+   "low": 15000,
+   "high": 81000,
+   "volume": 1456,
    "volume_unit": "상자",
    "variety_note": "부사·미시마·미안마·후지후브락스·로얄부사 등 품종 전체",
    "grades": [
     {
      "grade": "특",
-     "price": 29675,
-     "volume": 1522,
-     "low": 12000,
-     "high": 65000
+     "price": 41494,
+     "volume": 1216,
+     "low": 15000,
+     "high": 81000
     },
     {
      "grade": "없음",
-     "price": 40350,
-     "volume": 31,
-     "low": 30000,
-     "high": 45000
+     "price": 30934,
+     "volume": 240,
+     "low": 17000,
+     "high": 39000
     }
    ],
    "series": [
@@ -641,6 +649,10 @@
     [
      "2026-12-30",
      29888
+    ],
+    [
+     "2026-12-31",
+     39753
     ]
    ]
   },
@@ -768,24 +780,24 @@
    "market": "구리시장",
    "grade": "전체 등급",
    "unit": "15kg 상자",
-   "price": 30975,
-   "price_date": "2026-12-30",
-   "prev_date": "2026-12-29",
-   "prev_price": 61320,
-   "change_amount": -30345,
-   "change_pct": -49.5,
-   "low": 10000,
-   "high": 45000,
-   "volume": 181,
+   "price": 61135,
+   "price_date": "2026-12-31",
+   "prev_date": "2026-12-30",
+   "prev_price": 30975,
+   "change_amount": 30160,
+   "change_pct": 97.4,
+   "low": 20000,
+   "high": 75000,
+   "volume": 143,
    "volume_unit": "상자",
    "variety_note": "신고 15kg",
    "grades": [
     {
      "grade": "특",
-     "price": 30975,
-     "volume": 181,
-     "low": 10000,
-     "high": 45000
+     "price": 61135,
+     "volume": 143,
+     "low": 20000,
+     "high": 75000
     }
    ],
    "series": [
@@ -832,6 +844,10 @@
     [
      "2026-12-30",
      30975
+    ],
+    [
+     "2026-12-31",
+     61135
     ]
    ]
   },
@@ -959,24 +975,24 @@
    "market": "구리시장",
    "grade": "전체 등급",
    "unit": "10kg 상자",
-   "price": 25947,
-   "price_date": "2026-12-30",
-   "prev_date": "2026-12-29",
-   "prev_price": 24305,
-   "change_amount": 1642,
-   "change_pct": 6.8,
+   "price": 24650,
+   "price_date": "2026-12-31",
+   "prev_date": "2026-12-30",
+   "prev_price": 25947,
+   "change_amount": -1297,
+   "change_pct": -5.0,
    "low": 7000,
-   "high": 55000,
-   "volume": 1018,
+   "high": 59000,
+   "volume": 1260,
    "volume_unit": "상자",
    "variety_note": "부유 10kg",
    "grades": [
     {
      "grade": "특",
-     "price": 25947,
-     "volume": 1018,
+     "price": 24650,
+     "volume": 1260,
      "low": 7000,
-     "high": 55000
+     "high": 59000
     }
    ],
    "series": [
@@ -1027,6 +1043,10 @@
     [
      "2026-12-30",
      25947
+    ],
+    [
+     "2026-12-31",
+     24650
     ]
    ]
   },
@@ -1154,24 +1174,24 @@
    "market": "구리시장",
    "grade": "전체 등급",
    "unit": "2kg 상자",
-   "price": 8953,
-   "price_date": "2026-12-30",
-   "prev_date": "2026-12-29",
-   "prev_price": 8182,
-   "change_amount": 771,
-   "change_pct": 9.4,
+   "price": 9631,
+   "price_date": "2026-12-31",
+   "prev_date": "2026-12-30",
+   "prev_price": 8953,
+   "change_amount": 678,
+   "change_pct": 7.6,
    "low": 4000,
-   "high": 13000,
-   "volume": 2253,
+   "high": 14500,
+   "volume": 3280,
    "volume_unit": "상자",
    "variety_note": "2kg 상자",
    "grades": [
     {
      "grade": "특",
-     "price": 8953,
-     "volume": 2253,
+     "price": 9631,
+     "volume": 3280,
      "low": 4000,
-     "high": 13000
+     "high": 14500
     }
    ],
    "series": [
@@ -1222,6 +1242,10 @@
     [
      "2026-12-30",
      8953
+    ],
+    [
+     "2026-12-31",
+     9631
     ]
    ]
   },
@@ -1232,51 +1256,51 @@
    "market": "가락시장",
    "grade": "상",
    "unit": "10kg 망대",
-   "price": 4399,
-   "price_date": "2026-12-30",
-   "prev_date": "2026-12-29",
-   "prev_price": 4474,
-   "change_amount": -75,
-   "change_pct": -1.7,
-   "low": 4100,
-   "high": 5000,
-   "variety_note": "쌈배추 8kg 상 16,442원(+49.5%) · 배추얼갈이 8kg 상 15,599원(-10.7%) · 알배기배추 8kg 상 17,596원(+12.0%). 12/30(수) 상 4,399원(-1.7%)·특 5,075원(+1.4%)으로 전일(12/29, 상 4,474원)과 비슷해 상은 소폭 내리고 특은 올랐으며, 보통 -4.0%·하 -4.1%로 내렸습니다. 반면 쌈배추(+49.5%)·알배기(+12.0%)는 올랐고 배추얼갈이(-10.7%)는 내렸습니다.",
+   "price": 3602,
+   "price_date": "2026-12-31",
+   "prev_date": "2026-12-30",
+   "prev_price": 4399,
+   "change_amount": -797,
+   "change_pct": -18.1,
+   "low": 3100,
+   "high": 4200,
+   "variety_note": "쌈배추 8kg 상 16,199원(-1.5%) · 배추얼갈이 8kg 상 14,821원(-5.0%) · 알배기배추 8kg 상 14,815원(-15.8%). 12/31(목) 상 3,602원(-18.1%)·특 4,286원(-15.5%)으로 전일(12/30, 상 4,399원)보다 크게 내렸고, 보통 -27.8%·하 -40.6%까지 전 등급이 내렸습니다. 12/30 저녁 마지막 채소 경매 반영분입니다.",
    "grades": [
     {
      "grade": "특",
-     "price": 5075,
-     "prev_price": 5005,
-     "change_amount": 70,
-     "change_pct": 1.4,
-     "low": 5000,
-     "high": 5100
+     "price": 4286,
+     "prev_price": 5075,
+     "change_amount": -789,
+     "change_pct": -15.5,
+     "low": 4200,
+     "high": 4300
     },
     {
      "grade": "상",
-     "price": 4399,
-     "prev_price": 4474,
-     "change_amount": -75,
-     "change_pct": -1.7,
-     "low": 4100,
-     "high": 5000
+     "price": 3602,
+     "prev_price": 4399,
+     "change_amount": -797,
+     "change_pct": -18.1,
+     "low": 3100,
+     "high": 4200
     },
     {
      "grade": "중",
-     "price": 3720,
-     "prev_price": 3874,
-     "change_amount": -154,
-     "change_pct": -4.0,
-     "low": 3400,
-     "high": 4100
+     "price": 2687,
+     "prev_price": 3720,
+     "change_amount": -1033,
+     "change_pct": -27.8,
+     "low": 2200,
+     "high": 3100
     },
     {
      "grade": "하",
-     "price": 3220,
-     "prev_price": 3356,
-     "change_amount": -136,
-     "change_pct": -4.1,
-     "low": 2500,
-     "high": 3400
+     "price": 1912,
+     "prev_price": 3220,
+     "change_amount": -1308,
+     "change_pct": -40.6,
+     "low": 1000,
+     "high": 2200
     }
    ],
    "series": [
@@ -1339,6 +1363,10 @@
     [
      "2026-12-30",
      4399
+    ],
+    [
+     "2026-12-31",
+     3602
     ]
    ]
   },
@@ -1349,51 +1377,51 @@
    "market": "가락시장",
    "grade": "상",
    "unit": "20kg 상자",
-   "price": 12541,
-   "price_date": "2026-12-30",
-   "prev_date": "2026-12-29",
-   "prev_price": 10944,
-   "change_amount": 1597,
-   "change_pct": 14.6,
-   "low": 11600,
-   "high": 13800,
-   "variety_note": "다발무 10kg 상 2,728원(보합) · 열무 4kg 상 19,507원(+7.0%) · 열무 1.5kg단 상 6,668원(+4.4%). 12/30 상 12,541원(+14.6%)으로 전일(12/29, 10,944원)보다 크게 올랐고, 특 14,059원(+11.3%)·보통 10,221원(+16.3%)·하 6,476원(+5.8%)까지 전 등급이 올랐습니다.",
+   "price": 15464,
+   "price_date": "2026-12-31",
+   "prev_date": "2026-12-30",
+   "prev_price": 12541,
+   "change_amount": 2923,
+   "change_pct": 23.3,
+   "low": 14500,
+   "high": 16800,
+   "variety_note": "다발무 10kg 상 2,728원(보합) · 열무 4kg 상 21,132원(+8.3%) · 열무 1.5kg단 상 5,167원(-22.5%). 12/31 상 15,464원(+23.3%)으로 전일(12/30, 12,541원)보다 크게 올랐고, 특 17,230원(+22.6%)·보통 13,055원(+27.7%)·하 7,115원(+9.9%)까지 전 등급이 올랐습니다.",
    "grades": [
     {
      "grade": "특",
-     "price": 14059,
-     "prev_price": 12626,
-     "change_amount": 1433,
-     "change_pct": 11.3,
-     "low": 13800,
-     "high": 14500
+     "price": 17230,
+     "prev_price": 14059,
+     "change_amount": 3171,
+     "change_pct": 22.6,
+     "low": 16800,
+     "high": 17800
     },
     {
      "grade": "상",
-     "price": 12541,
-     "prev_price": 10944,
-     "change_amount": 1597,
-     "change_pct": 14.6,
-     "low": 11600,
-     "high": 13800
+     "price": 15464,
+     "prev_price": 12541,
+     "change_amount": 2923,
+     "change_pct": 23.3,
+     "low": 14500,
+     "high": 16800
     },
     {
      "grade": "중",
-     "price": 10221,
-     "prev_price": 8790,
-     "change_amount": 1431,
-     "change_pct": 16.3,
-     "low": 8300,
-     "high": 11600
+     "price": 13055,
+     "prev_price": 10221,
+     "change_amount": 2834,
+     "change_pct": 27.7,
+     "low": 10000,
+     "high": 14500
     },
     {
      "grade": "하",
-     "price": 6476,
-     "prev_price": 6120,
-     "change_amount": 356,
-     "change_pct": 5.8,
-     "low": 4800,
-     "high": 8300
+     "price": 7115,
+     "prev_price": 6476,
+     "change_amount": 639,
+     "change_pct": 9.9,
+     "low": 5000,
+     "high": 10000
     }
    ],
    "series": [
@@ -1456,6 +1484,10 @@
     [
      "2026-12-30",
      12541
+    ],
+    [
+     "2026-12-31",
+     15464
     ]
    ]
   },
@@ -1466,51 +1498,51 @@
    "market": "가락시장",
    "grade": "상",
    "unit": "4kg 상자",
-   "price": 25775,
-   "price_date": "2026-12-30",
-   "prev_date": "2026-12-29",
-   "prev_price": 19524,
-   "change_amount": 6251,
-   "change_pct": 32.0,
-   "low": 24100,
+   "price": 25979,
+   "price_date": "2026-12-31",
+   "prev_date": "2026-12-30",
+   "prev_price": 25775,
+   "change_amount": 204,
+   "change_pct": 0.8,
+   "low": 24200,
    "high": 28100,
-   "variety_note": "500g 단(상 3,649원, +1.5%)도 거래. 포항초 500g 상 4,696원(+9.7%) · 섬초 8kg 상 158,806원(+50.2%) · 보물초 8kg 상 79,746원(+15.4%). 12/30 4kg 상자는 25,775원(+32.0%)으로 전일(12/29, 19,524원)보다 크게 올랐고, 특 28,692원(+18.3%)·보통 21,896원(+29.6%)·하 17,725원(+23.7%)까지 전 등급이 올랐습니다. 500g 단은 소폭(+1.5%) 올랐고 포항초·섬초·보물초 계통도 모두 올랐습니다.",
+   "variety_note": "500g 단(상 3,674원, +0.7%)도 거래. 포항초 500g 상 4,522원(-3.7%) · 섬초 8kg 상 160,330원(+1.0%) · 보물초 8kg 상 86,040원(+7.9%). 12/31 4kg 상자는 25,979원(+0.8%)으로 전일(12/30, 25,775원)과 비슷해 급등세가 멈췄고, 특 29,110원(+1.5%)·보통 22,122원(+1.0%)은 소폭 올랐으나 하 16,736원(-5.6%)은 내렸습니다.",
    "grades": [
     {
      "grade": "특",
-     "price": 28692,
-     "prev_price": 24263,
-     "change_amount": 4429,
-     "change_pct": 18.3,
+     "price": 29110,
+     "prev_price": 28692,
+     "change_amount": 418,
+     "change_pct": 1.5,
      "low": 28100,
-     "high": 29200
+     "high": 32600
     },
     {
      "grade": "상",
-     "price": 25775,
-     "prev_price": 19524,
-     "change_amount": 6251,
-     "change_pct": 32.0,
-     "low": 24100,
+     "price": 25979,
+     "prev_price": 25775,
+     "change_amount": 204,
+     "change_pct": 0.8,
+     "low": 24200,
      "high": 28100
     },
     {
      "grade": "중",
-     "price": 21896,
-     "prev_price": 16898,
-     "change_amount": 4998,
-     "change_pct": 29.6,
-     "low": 19700,
-     "high": 24100
+     "price": 22122,
+     "prev_price": 21896,
+     "change_amount": 226,
+     "change_pct": 1.0,
+     "low": 19800,
+     "high": 24200
     },
     {
      "grade": "하",
-     "price": 17725,
-     "prev_price": 14324,
-     "change_amount": 3401,
-     "change_pct": 23.7,
-     "low": 8000,
-     "high": 19700
+     "price": 16736,
+     "prev_price": 17725,
+     "change_amount": -989,
+     "change_pct": -5.6,
+     "low": 8900,
+     "high": 19800
     }
    ],
    "series": [
@@ -1573,6 +1605,10 @@
     [
      "2026-12-30",
      25775
+    ],
+    [
+     "2026-12-31",
+     25979
     ]
    ]
   },
@@ -1583,42 +1619,42 @@
    "market": "가락시장",
    "grade": "상",
    "unit": "15kg 상자",
-   "price": 40671,
-   "price_date": "2026-12-30",
-   "prev_date": "2026-12-29",
-   "prev_price": 31103,
-   "change_amount": 9568,
-   "change_pct": 30.8,
-   "low": 40000,
+   "price": 36109,
+   "price_date": "2026-12-31",
+   "prev_date": "2026-12-30",
+   "prev_price": 40671,
+   "change_amount": -4562,
+   "change_pct": -11.2,
+   "low": 33000,
    "high": 42000,
-   "variety_note": "특 등급 미산출(상·중·하만). 12/30 상 40,671원(+30.8%) · 보통 38,254원(+38.0%) · 하 31,199원(+24.6%)로 전일(12/29, 상 31,103원)보다 크게 올랐습니다. 15kg 기준 kg당 2,711원.",
+   "variety_note": "특 등급 미산출(상·중·하만). 12/31 상 36,109원(-11.2%) · 보통 31,652원(-17.3%) · 하 24,169원(-22.5%)로 전일(12/30, 상 40,671원)보다 내렸습니다. 15kg 기준 kg당 2,407원.",
    "grades": [
     {
      "grade": "상",
-     "price": 40671,
-     "prev_price": 31103,
-     "change_amount": 9568,
-     "change_pct": 30.8,
-     "low": 40000,
+     "price": 36109,
+     "prev_price": 40671,
+     "change_amount": -4562,
+     "change_pct": -11.2,
+     "low": 33000,
      "high": 42000
     },
     {
      "grade": "중",
-     "price": 38254,
-     "prev_price": 27722,
-     "change_amount": 10532,
-     "change_pct": 38.0,
-     "low": 36000,
-     "high": 40000
+     "price": 31652,
+     "prev_price": 38254,
+     "change_amount": -6602,
+     "change_pct": -17.3,
+     "low": 27000,
+     "high": 33000
     },
     {
      "grade": "하",
-     "price": 31199,
-     "prev_price": 25049,
-     "change_amount": 6150,
-     "change_pct": 24.6,
-     "low": 25000,
-     "high": 36000
+     "price": 24169,
+     "prev_price": 31199,
+     "change_amount": -7030,
+     "change_pct": -22.5,
+     "low": 21500,
+     "high": 27000
     }
    ],
    "series": [
@@ -1681,6 +1717,10 @@
     [
      "2026-12-30",
      40671
+    ],
+    [
+     "2026-12-31",
+     36109
     ]
    ]
   },
@@ -1691,51 +1731,51 @@
    "market": "가락시장",
    "grade": "상",
    "unit": "1kg 단",
-   "price": 2013,
-   "price_date": "2026-12-30",
-   "prev_date": "2026-12-29",
-   "prev_price": 1957,
-   "change_amount": 56,
-   "change_pct": 2.9,
-   "low": 1900,
-   "high": 2160,
-   "variety_note": "10kg단 상 20,128원(+2.8%) · 쪽파 10kg 상 59,582원(+0.4%) · 깐쪽파 10kg 상 160,755원(+36.1%). 12/30 1kg 단 상은 2,013원(+2.9%)으로 전일(12/29, 1,957원)보다 소폭 올랐고(특 2,316원 +2.8%·보통 1,765원 +6.0%·하 1,464원 +3.3%), 10kg단도 올랐습니다. 쪽파는 보합 수준, 깐쪽파는 크게 올랐습니다.",
+   "price": 1896,
+   "price_date": "2026-12-31",
+   "prev_date": "2026-12-30",
+   "prev_price": 2013,
+   "change_amount": -117,
+   "change_pct": -5.8,
+   "low": 1730,
+   "high": 2100,
+   "variety_note": "10kg단 상 18,963원(-5.8%) · 쪽파 10kg 상 100,278원(+68.3%) · 깐쪽파 10kg 상 239,827원(+49.2%). 12/31 1kg 단 상은 1,896원(-5.8%)으로 전일(12/30, 2,013원)보다 내렸고(특 2,219원 -4.2%·보통 1,530원 -13.3%·하 1,136원 -22.4%), 10kg단도 내렸습니다. 반면 쪽파·깐쪽파는 크게 올랐습니다.",
    "grades": [
     {
      "grade": "특",
-     "price": 2316,
-     "prev_price": 2252,
-     "change_amount": 64,
-     "change_pct": 2.8,
-     "low": 2160,
-     "high": 2460
+     "price": 2219,
+     "prev_price": 2316,
+     "change_amount": -97,
+     "change_pct": -4.2,
+     "low": 2100,
+     "high": 2300
     },
     {
      "grade": "상",
-     "price": 2013,
-     "prev_price": 1957,
-     "change_amount": 56,
-     "change_pct": 2.9,
-     "low": 1900,
-     "high": 2160
+     "price": 1896,
+     "prev_price": 2013,
+     "change_amount": -117,
+     "change_pct": -5.8,
+     "low": 1730,
+     "high": 2100
     },
     {
      "grade": "중",
-     "price": 1765,
-     "prev_price": 1665,
-     "change_amount": 100,
-     "change_pct": 6.0,
-     "low": 1610,
-     "high": 1900
+     "price": 1530,
+     "prev_price": 1765,
+     "change_amount": -235,
+     "change_pct": -13.3,
+     "low": 1300,
+     "high": 1730
     },
     {
      "grade": "하",
-     "price": 1464,
-     "prev_price": 1417,
-     "change_amount": 47,
-     "change_pct": 3.3,
-     "low": 650,
-     "high": 1610
+     "price": 1136,
+     "prev_price": 1464,
+     "change_amount": -328,
+     "change_pct": -22.4,
+     "low": 730,
+     "high": 1300
     }
    ],
    "series": [
@@ -1798,6 +1838,10 @@
     [
      "2026-12-30",
      2013
+    ],
+    [
+     "2026-12-31",
+     1896
     ]
    ]
   },
@@ -1808,51 +1852,51 @@
    "market": "가락시장",
    "grade": "상",
    "unit": "20개",
-   "price": 51364,
-   "price_date": "2026-12-30",
-   "prev_date": "2026-12-29",
-   "prev_price": 52963,
-   "change_amount": -1599,
-   "change_pct": -3.0,
-   "low": 48500,
-   "high": 55000,
-   "variety_note": "개당 환산은 20개 기준. 둥근 애호박 10kg 상 31,667원(보합) · 쥬키니호박 10kg 상 43,153원(-2.0%). 12/30 20개 상 51,364원(-3.0%)으로 전일(12/29, 52,963원)보다 소폭 내렸습니다(특 57,273원 -3.2%·보통 44,757원 +2.5%·하 28,652원 +3.1%). 둥근 애호박은 보합, 쥬키니호박은 내렸습니다.",
+   "price": 50917,
+   "price_date": "2026-12-31",
+   "prev_date": "2026-12-30",
+   "prev_price": 51364,
+   "change_amount": -447,
+   "change_pct": -0.9,
+   "low": 47500,
+   "high": 54000,
+   "variety_note": "개당 환산은 20개 기준. 둥근 애호박 10kg 상 31,667원(보합) · 쥬키니호박 10kg 상 32,542원(-24.6%). 12/31 20개 상 50,917원(-0.9%)으로 전일(12/30, 51,364원)과 비슷합니다(특 56,049원 -2.1%·보통 42,186원 -5.7%·하 24,792원 -13.5%).",
    "grades": [
     {
      "grade": "특",
-     "price": 57273,
-     "prev_price": 59194,
-     "change_amount": -1921,
-     "change_pct": -3.2,
-     "low": 55000,
-     "high": 60000
+     "price": 56049,
+     "prev_price": 57273,
+     "change_amount": -1224,
+     "change_pct": -2.1,
+     "low": 54000,
+     "high": 62000
     },
     {
      "grade": "상",
-     "price": 51364,
-     "prev_price": 52963,
-     "change_amount": -1599,
-     "change_pct": -3.0,
-     "low": 48500,
-     "high": 55000
+     "price": 50917,
+     "prev_price": 51364,
+     "change_amount": -447,
+     "change_pct": -0.9,
+     "low": 47500,
+     "high": 54000
     },
     {
      "grade": "중",
-     "price": 44757,
-     "prev_price": 43676,
-     "change_amount": 1081,
-     "change_pct": 2.5,
-     "low": 38500,
-     "high": 48500
+     "price": 42186,
+     "prev_price": 44757,
+     "change_amount": -2571,
+     "change_pct": -5.7,
+     "low": 36000,
+     "high": 47500
     },
     {
      "grade": "하",
-     "price": 28652,
-     "prev_price": 27803,
-     "change_amount": 849,
-     "change_pct": 3.1,
-     "low": 6500,
-     "high": 38500
+     "price": 24792,
+     "prev_price": 28652,
+     "change_amount": -3860,
+     "change_pct": -13.5,
+     "low": 4000,
+     "high": 36000
     }
    ],
    "series": [
@@ -1915,6 +1959,60 @@
     [
      "2026-12-30",
      51364
+    ],
+    [
+     "2026-12-31",
+     50917
+    ]
+   ]
+  },
+  {
+   "id": "guri-zucchini",
+   "category": "국산 채소",
+   "name": "애호박",
+   "market": "구리시장",
+   "grade": "전체 등급",
+   "unit": "8kg 상자",
+   "price": 40760,
+   "price_date": "2026-12-31",
+   "prev_date": null,
+   "prev_price": null,
+   "change_amount": null,
+   "change_pct": null,
+   "low": 7000,
+   "high": 50000,
+   "volume": 248,
+   "volume_unit": "상자",
+   "variety_note": "애호박 8kg 상자",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 40760,
+     "volume": 248,
+     "low": 7000,
+     "high": 50000
+    }
+   ],
+   "series": [
+    [
+     "2026-12-17",
+     37500
+    ],
+    [
+     "2026-12-18",
+     39728
+    ],
+    [
+     "2026-12-19",
+     41784
+    ],
+    [
+     "2026-12-21",
+     40298
+    ],
+    [
+     "2026-12-31",
+     40760
     ]
    ]
   },
@@ -1925,51 +2023,51 @@
    "market": "가락시장",
    "grade": "상",
    "unit": "50개",
-   "price": 74770,
-   "price_date": "2026-12-30",
-   "prev_date": "2026-12-29",
-   "prev_price": 72259,
-   "change_amount": 2511,
-   "change_pct": 3.5,
-   "low": 68500,
-   "high": 81000,
-   "variety_note": "100개 규격은 특 143,044 / 상 97,515 / 보통 78,262 / 하 50,594원. 취청 50개 상 106,268원(-9.1%) · 가시 50개 상 17,756원(보합). 12/30 50개 상 74,770원(+3.5%)으로 전일(12/29, 72,259원)보다 올랐고, 특 87,213원(+1.8%)·보통 57,039원(+4.4%)도 올랐으나 하 37,088원(-0.2%)은 보합 수준입니다(100개 상 97,515원 -6.5%, 취청은 내렸고 가시는 보합).",
+   "price": 59098,
+   "price_date": "2026-12-31",
+   "prev_date": "2026-12-30",
+   "prev_price": 74770,
+   "change_amount": -15672,
+   "change_pct": -21.0,
+   "low": 53500,
+   "high": 68000,
+   "variety_note": "100개 규격은 특 130,176 / 상 96,369 / 보통 70,526 / 하 48,771원. 취청 50개 상 92,669원(-12.8%) · 가시 50개 상 17,756원(보합). 12/31 50개 상 59,098원(-21.0%)으로 전일(12/30, 74,770원)보다 크게 내렸고, 특 74,875원(-14.1%)·보통 45,615원(-20.0%)·하 31,875원(-14.1%)까지 전 등급이 내렸습니다(100개 상 96,369원 -1.2%).",
    "grades": [
     {
      "grade": "특",
-     "price": 87213,
-     "prev_price": 85647,
-     "change_amount": 1566,
-     "change_pct": 1.8,
-     "low": 81000,
-     "high": 96000
+     "price": 74875,
+     "prev_price": 87213,
+     "change_amount": -12338,
+     "change_pct": -14.1,
+     "low": 68000,
+     "high": 83000
     },
     {
      "grade": "상",
-     "price": 74770,
-     "prev_price": 72259,
-     "change_amount": 2511,
-     "change_pct": 3.5,
-     "low": 68500,
-     "high": 81000
+     "price": 59098,
+     "prev_price": 74770,
+     "change_amount": -15672,
+     "change_pct": -21.0,
+     "low": 53500,
+     "high": 68000
     },
     {
      "grade": "중",
-     "price": 57039,
-     "prev_price": 54619,
-     "change_amount": 2420,
-     "change_pct": 4.4,
-     "low": 47000,
-     "high": 68500
+     "price": 45615,
+     "prev_price": 57039,
+     "change_amount": -11424,
+     "change_pct": -20.0,
+     "low": 39000,
+     "high": 53500
     },
     {
      "grade": "하",
-     "price": 37088,
-     "prev_price": 37155,
-     "change_amount": -67,
-     "change_pct": -0.2,
-     "low": 10000,
-     "high": 46500
+     "price": 31875,
+     "prev_price": 37088,
+     "change_amount": -5213,
+     "change_pct": -14.1,
+     "low": 2000,
+     "high": 39000
     }
    ],
    "series": [
@@ -2032,6 +2130,56 @@
     [
      "2026-12-30",
      74770
+    ],
+    [
+     "2026-12-31",
+     59098
+    ]
+   ]
+  },
+  {
+   "id": "guri-cucumber",
+   "category": "국산 채소",
+   "name": "오이",
+   "market": "구리시장",
+   "grade": "전체 등급",
+   "unit": "10kg 상자",
+   "price": 46360,
+   "price_date": "2026-12-31",
+   "prev_date": null,
+   "prev_price": null,
+   "change_amount": null,
+   "change_pct": null,
+   "low": 18000,
+   "high": 70000,
+   "volume": 332,
+   "volume_unit": "상자",
+   "variety_note": "백다다기 10kg 상자(가락은 50개 단위)",
+   "grades": [
+    {
+     "grade": "특",
+     "price": 46360,
+     "volume": 332,
+     "low": 18000,
+     "high": 70000
+    }
+   ],
+   "series": [
+    [
+     "2026-12-17",
+     64130
+    ],
+    [
+     "2026-12-18",
+     56042
+    ],
+    [
+     "2026-12-21",
+     83350
+    ],
+    [
+     "2026-12-31",
+     46360
     ]
    ]
   }
@@ -4039,8 +4187,8 @@
   "source": "한국농수산식품유통공사 KAMIS (공공데이터포털)",
   "dataset": "15156057 한국농수산식품유통공사_일별 도,소매 가격정보 조회",
   "endpoint": "https://apis.data.go.kr/B552845/perDay/price",
-  "survey_date": "2026-12-29",
-  "prev_survey_date": "2026-12-28",
+  "survey_date": "2026-12-30",
+  "prev_survey_date": "2026-12-29",
   "note": "KAMIS 일별 도·소매 가격정보(공공데이터포털 15156057). 전국 시군구·시장 조사값을 품목·품종·등급·단위별로 단순 평균한 값이며, 서울 가락시장 경락가와는 기준이 다릅니다.",
   "prev_note": "",
   "seafood_retail": [
@@ -4051,11 +4199,11 @@
     "grade": "-",
     "unit": "손",
     "unit_sz": "1",
-    "avg_price": 6053.2,
+    "avg_price": 6061.3,
     "min_price": 3950,
     "max_price": 9000,
-    "market_count": 38,
-    "prev_avg_price": 5961.6
+    "market_count": 39,
+    "prev_avg_price": 6053.2
    },
    {
     "item_cd": "611",
@@ -4064,11 +4212,11 @@
     "grade": "大",
     "unit": "마리",
     "unit_sz": "1",
-    "avg_price": 4688.5,
+    "avg_price": 4635.1,
     "min_price": 3000,
     "max_price": 6000,
-    "market_count": 39,
-    "prev_avg_price": 4677.0
+    "market_count": 37,
+    "prev_avg_price": 4688.5
    },
    {
     "item_cd": "611",
@@ -4090,11 +4238,11 @@
     "grade": "-",
     "unit": "마리",
     "unit_sz": "5",
-    "avg_price": 8016.0,
+    "avg_price": 8024.6,
     "min_price": 5980,
     "max_price": 11500,
     "market_count": 35,
-    "prev_avg_price": 8030.3
+    "prev_avg_price": 8016.0
    },
    {
     "item_cd": "613",
@@ -4103,11 +4251,11 @@
     "grade": "大",
     "unit": "마리",
     "unit_sz": "1",
-    "avg_price": 13547.5,
+    "avg_price": 13564.4,
     "min_price": 9730,
     "max_price": 16300,
     "market_count": 16,
-    "prev_avg_price": 13668.7
+    "prev_avg_price": 13547.5
    },
    {
     "item_cd": "613",
@@ -4116,11 +4264,11 @@
     "grade": "中",
     "unit": "마리",
     "unit_sz": "1",
-    "avg_price": 7472.6,
+    "avg_price": 7475.0,
     "min_price": 4960,
     "max_price": 11600,
-    "market_count": 27,
-    "prev_avg_price": 7568.1
+    "market_count": 26,
+    "prev_avg_price": 7472.6
    },
    {
     "item_cd": "613",
@@ -4129,10 +4277,10 @@
     "grade": "小",
     "unit": "마리",
     "unit_sz": "1",
-    "avg_price": 4623.0,
+    "avg_price": 4710.0,
     "min_price": 3400,
     "max_price": 5190,
-    "market_count": 10,
+    "market_count": 8,
     "prev_avg_price": 4623.0
    },
    {
@@ -4142,8 +4290,8 @@
     "grade": "大",
     "unit": "마리",
     "unit_sz": "1",
-    "avg_price": 9615.0,
-    "min_price": 6940,
+    "avg_price": 9735.0,
+    "min_price": 7920,
     "max_price": 12900,
     "market_count": 8,
     "prev_avg_price": 9615.0
@@ -4155,11 +4303,24 @@
     "grade": "中",
     "unit": "마리",
     "unit_sz": "1",
-    "avg_price": 5283.9,
+    "avg_price": 5320.5,
     "min_price": 3190,
     "max_price": 9520,
-    "market_count": 18,
-    "prev_avg_price": 5184.1
+    "market_count": 19,
+    "prev_avg_price": 5283.9
+   },
+   {
+    "item_cd": "613",
+    "name": "갈치",
+    "variety": "국산(냉동)",
+    "grade": "小",
+    "unit": "마리",
+    "unit_sz": "1",
+    "avg_price": 3297.5,
+    "min_price": 2500,
+    "max_price": 4790,
+    "market_count": 8,
+    "prev_avg_price": null
    },
    {
     "item_cd": "614",
@@ -4168,7 +4329,7 @@
     "grade": "中",
     "unit": "마리",
     "unit_sz": "1",
-    "avg_price": 1803.1,
+    "avg_price": 1820.0,
     "min_price": 1260,
     "max_price": 2580,
     "market_count": 16,
@@ -4194,11 +4355,11 @@
     "grade": "中",
     "unit": "마리",
     "unit_sz": "1",
-    "avg_price": 1737.8,
+    "avg_price": 1665.5,
     "min_price": 1290,
-    "max_price": 3330,
-    "market_count": 23,
-    "prev_avg_price": 1756.1
+    "max_price": 2580,
+    "market_count": 22,
+    "prev_avg_price": 1737.8
    },
    {
     "item_cd": "614",
@@ -4207,7 +4368,7 @@
     "grade": "中",
     "unit": "마리",
     "unit_sz": "1",
-    "avg_price": 2535.0,
+    "avg_price": 2552.9,
     "min_price": 1290,
     "max_price": 4080,
     "market_count": 28,
@@ -4220,11 +4381,11 @@
     "grade": "-",
     "unit": "마리",
     "unit_sz": "1",
-    "avg_price": 4727.8,
+    "avg_price": 4653.5,
     "min_price": 3660,
     "max_price": 6000,
-    "market_count": 18,
-    "prev_avg_price": 4709.4
+    "market_count": 17,
+    "prev_avg_price": 4727.8
    },
    {
     "item_cd": "615",
@@ -4233,11 +4394,11 @@
     "grade": "大",
     "unit": "마리",
     "unit_sz": "1",
-    "avg_price": 3688.2,
+    "avg_price": 3810.6,
     "min_price": 2960,
-    "max_price": 4990,
-    "market_count": 34,
-    "prev_avg_price": 3681.8
+    "max_price": 7970,
+    "market_count": 35,
+    "prev_avg_price": 3688.2
    },
    {
     "item_cd": "615",
@@ -4246,11 +4407,11 @@
     "grade": "中",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 6471.8,
+    "avg_price": 6432.4,
     "min_price": 3500,
     "max_price": 9200,
     "market_count": 17,
-    "prev_avg_price": 6601.2
+    "prev_avg_price": 6471.8
    },
    {
     "item_cd": "616",
@@ -4259,11 +4420,11 @@
     "grade": "大",
     "unit": "마리",
     "unit_sz": "1",
-    "avg_price": 7727.8,
+    "avg_price": 7798.8,
     "min_price": 4330,
-    "max_price": 11900,
-    "market_count": 18,
-    "prev_avg_price": 7710.6
+    "max_price": 9990,
+    "market_count": 17,
+    "prev_avg_price": 7727.8
    },
    {
     "item_cd": "619",
@@ -4272,11 +4433,11 @@
     "grade": "大",
     "unit": "마리",
     "unit_sz": "1",
-    "avg_price": 7293.9,
+    "avg_price": 7268.1,
     "min_price": 5920,
     "max_price": 8980,
-    "market_count": 28,
-    "prev_avg_price": 7257.7
+    "market_count": 27,
+    "prev_avg_price": 7293.9
    },
    {
     "item_cd": "619",
@@ -4285,11 +4446,11 @@
     "grade": "大",
     "unit": "마리",
     "unit_sz": "1",
-    "avg_price": 6262.0,
+    "avg_price": 6370.0,
     "min_price": 5160,
     "max_price": 7330,
     "market_count": 10,
-    "prev_avg_price": 6182.2
+    "prev_avg_price": 6262.0
    },
    {
     "item_cd": "619",
@@ -4298,11 +4459,11 @@
     "grade": "中",
     "unit": "마리",
     "unit_sz": "1",
-    "avg_price": 4287.9,
+    "avg_price": 4237.5,
     "min_price": 2940,
     "max_price": 6980,
-    "market_count": 19,
-    "prev_avg_price": 4382.7
+    "market_count": 20,
+    "prev_avg_price": 4287.9
    },
    {
     "item_cd": "619",
@@ -4311,11 +4472,11 @@
     "grade": "中",
     "unit": "마리",
     "unit_sz": "1",
-    "avg_price": 5262.2,
+    "avg_price": 5224.2,
     "min_price": 3680,
-    "max_price": 6250,
-    "market_count": 27,
-    "prev_avg_price": 5246.8
+    "max_price": 6160,
+    "market_count": 26,
+    "prev_avg_price": 5262.2
    },
    {
     "item_cd": "619",
@@ -4324,11 +4485,11 @@
     "grade": "小",
     "unit": "마리",
     "unit_sz": "1",
-    "avg_price": 3754.4,
+    "avg_price": 3712.0,
     "min_price": 2660,
     "max_price": 5000,
-    "market_count": 9,
-    "prev_avg_price": 3645.0
+    "market_count": 10,
+    "prev_avg_price": 3754.4
    },
    {
     "item_cd": "638",
@@ -4337,12 +4498,12 @@
     "grade": "대멸",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 2548.1,
+    "avg_price": 2586.8,
     "min_price": 1110,
-    "max_price": 3980,
-    "market_count": 52,
+    "max_price": 4600,
+    "market_count": 53,
     "prev_avg_price": 2548.1,
-    "kg_price": 25480.8
+    "kg_price": 25867.9
    },
    {
     "item_cd": "638",
@@ -4351,12 +4512,12 @@
     "grade": "중멸",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 2632.3,
+    "avg_price": 2617.2,
     "min_price": 1580,
     "max_price": 4600,
-    "market_count": 52,
-    "prev_avg_price": 2626.5,
-    "kg_price": 26323.1
+    "market_count": 53,
+    "prev_avg_price": 2632.3,
+    "kg_price": 26171.7
    },
    {
     "item_cd": "638",
@@ -4365,12 +4526,12 @@
     "grade": "세멸",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 3565.5,
+    "avg_price": 3565.7,
     "min_price": 2000,
     "max_price": 4990,
     "market_count": 53,
     "prev_avg_price": 3565.5,
-    "kg_price": 35654.7
+    "kg_price": 35656.6
    },
    {
     "item_cd": "640",
@@ -4383,7 +4544,7 @@
     "min_price": 56000,
     "max_price": 99200,
     "market_count": 34,
-    "prev_avg_price": 81688.2
+    "prev_avg_price": 81114.7
    },
    {
     "item_cd": "641",
@@ -4392,9 +4553,9 @@
     "grade": "-",
     "unit": "장",
     "unit_sz": "10",
-    "avg_price": 1438.8,
+    "avg_price": 1454.2,
     "min_price": 1120,
-    "max_price": 1760,
+    "max_price": 1960,
     "market_count": 26,
     "prev_avg_price": 1438.8
    },
@@ -4409,7 +4570,7 @@
     "min_price": 1360,
     "max_price": 2970,
     "market_count": 53,
-    "prev_avg_price": 2087.4
+    "prev_avg_price": 2092.5
    },
    {
     "item_cd": "642",
@@ -4432,11 +4593,11 @@
     "grade": "-",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 18960.4,
-    "min_price": 12400,
+    "avg_price": 19109.4,
+    "min_price": 13200,
     "max_price": 25800,
     "market_count": 53,
-    "prev_avg_price": 19030.2
+    "prev_avg_price": 18960.4
    },
    {
     "item_cd": "650",
@@ -4445,7 +4606,7 @@
     "grade": "-",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 22177.4,
+    "avg_price": 22267.9,
     "min_price": 12400,
     "max_price": 29000,
     "market_count": 53,
@@ -4458,11 +4619,11 @@
     "grade": "-",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 5913.2,
+    "avg_price": 5905.7,
     "min_price": 3490,
     "max_price": 8260,
     "market_count": 53,
-    "prev_avg_price": 5875.5
+    "prev_avg_price": 5913.2
    },
    {
     "item_cd": "652",
@@ -4471,12 +4632,12 @@
     "grade": "-",
     "unit": "kg",
     "unit_sz": "5",
-    "avg_price": 11674.8,
-    "min_price": 2500,
+    "avg_price": 12007.5,
+    "min_price": 3660,
     "max_price": 26900,
     "market_count": 52,
     "prev_avg_price": 11674.8,
-    "kg_price": 2335.0
+    "kg_price": 2401.5
    },
    {
     "item_cd": "653",
@@ -4485,11 +4646,11 @@
     "grade": "-",
     "unit": "마리",
     "unit_sz": "5",
-    "avg_price": 12679.0,
+    "avg_price": 12774.2,
     "min_price": 8000,
     "max_price": 18500,
     "market_count": 31,
-    "prev_avg_price": 12696.7
+    "prev_avg_price": 12679.0
    },
    {
     "item_cd": "654",
@@ -4498,11 +4659,11 @@
     "grade": "-",
     "unit": "마리",
     "unit_sz": "10",
-    "avg_price": 5340.0,
+    "avg_price": 5436.1,
     "min_price": 3320,
     "max_price": 8900,
     "market_count": 38,
-    "prev_avg_price": 5350.0
+    "prev_avg_price": 5340.0
    },
    {
     "item_cd": "656",
@@ -4511,11 +4672,11 @@
     "grade": "-",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 17438.9,
+    "avg_price": 17152.5,
     "min_price": 9900,
     "max_price": 27800,
     "market_count": 36,
-    "prev_avg_price": 17405.6
+    "prev_avg_price": 17438.9
    },
    {
     "item_cd": "658",
@@ -4524,12 +4685,12 @@
     "grade": "-",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 2910.7,
+    "avg_price": 2909.0,
     "min_price": 1300,
     "max_price": 5320,
     "market_count": 29,
     "prev_avg_price": 2910.7,
-    "kg_price": 29106.9
+    "kg_price": 29089.7
    },
    {
     "item_cd": "658",
@@ -4538,11 +4699,11 @@
     "grade": "-",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 3764.5,
+    "avg_price": 3678.9,
     "min_price": 1800,
     "max_price": 7470,
-    "market_count": 49,
-    "prev_avg_price": 3740.8
+    "market_count": 47,
+    "prev_avg_price": 3764.5
    },
    {
     "item_cd": "659",
@@ -4551,11 +4712,11 @@
     "grade": "-",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 6744.5,
-    "min_price": 4950,
+    "avg_price": 6770.8,
+    "min_price": 4980,
     "max_price": 10800,
     "market_count": 38,
-    "prev_avg_price": 6859.2
+    "prev_avg_price": 6744.5
    },
    {
     "item_cd": "660",
@@ -4568,7 +4729,7 @@
     "min_price": 1360,
     "max_price": 7370,
     "market_count": 52,
-    "prev_avg_price": 3293.7,
+    "prev_avg_price": 3289.8,
     "kg_price": 32898.1
    }
   ],
@@ -4581,7 +4742,7 @@
     "unit": "kg",
     "unit_sz": "20",
     "avg_price": 180200.0,
-    "min_price": 170000,
+    "min_price": 173000,
     "max_price": 190000,
     "market_count": 5,
     "prev_avg_price": 180200.0,
@@ -4594,12 +4755,12 @@
     "grade": "중품",
     "unit": "kg",
     "unit_sz": "10",
-    "avg_price": 62280.0,
+    "avg_price": 62760.0,
     "min_price": 55300,
     "max_price": 67300,
     "market_count": 5,
     "prev_avg_price": 62280.0,
-    "kg_price": 6228.0
+    "kg_price": 6276.0
    },
    {
     "item_cd": "611",
@@ -4608,12 +4769,12 @@
     "grade": "중품",
     "unit": "kg",
     "unit_sz": "10",
-    "avg_price": 43980.0,
-    "min_price": 36300,
+    "avg_price": 43920.0,
+    "min_price": 37000,
     "max_price": 47000,
     "market_count": 5,
     "prev_avg_price": 43980.0,
-    "kg_price": 4398.0
+    "kg_price": 4392.0
    },
    {
     "item_cd": "613",
@@ -4622,11 +4783,11 @@
     "grade": "大",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 31033.3,
+    "avg_price": 31133.3,
     "min_price": 30500,
-    "max_price": 31300,
+    "max_price": 31600,
     "market_count": 3,
-    "prev_avg_price": 30600.0
+    "prev_avg_price": 31033.3
    },
    {
     "item_cd": "613",
@@ -4635,11 +4796,11 @@
     "grade": "中",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 24450.0,
+    "avg_price": 24275.0,
     "min_price": 21000,
-    "max_price": 26300,
+    "max_price": 26000,
     "market_count": 4,
-    "prev_avg_price": 24200.0
+    "prev_avg_price": 24450.0
    },
    {
     "item_cd": "613",
@@ -4648,8 +4809,8 @@
     "grade": "大",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 20700.0,
-    "min_price": 19600,
+    "avg_price": 20600.0,
+    "min_price": 19300,
     "max_price": 23600,
     "market_count": 4,
     "prev_avg_price": 20700.0
@@ -4661,7 +4822,7 @@
     "grade": "中",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 13775.0,
+    "avg_price": 13825.0,
     "min_price": 12600,
     "max_price": 15300,
     "market_count": 4,
@@ -4674,12 +4835,12 @@
     "grade": "大",
     "unit": "kg",
     "unit_sz": "20",
-    "avg_price": 57280.0,
+    "avg_price": 58040.0,
     "min_price": 51600,
-    "max_price": 61200,
+    "max_price": 65000,
     "market_count": 5,
-    "prev_avg_price": 57160.0,
-    "kg_price": 2864.0
+    "prev_avg_price": 57280.0,
+    "kg_price": 2902.0
    },
    {
     "item_cd": "615",
@@ -4688,12 +4849,12 @@
     "grade": "中",
     "unit": "kg",
     "unit_sz": "20",
-    "avg_price": 53860.0,
+    "avg_price": 54120.0,
     "min_price": 46600,
     "max_price": 61600,
     "market_count": 5,
-    "prev_avg_price": 53740.0,
-    "kg_price": 2693.0
+    "prev_avg_price": 53860.0,
+    "kg_price": 2706.0
    },
    {
     "item_cd": "616",
@@ -4702,7 +4863,7 @@
     "grade": "中",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 5986.0,
+    "avg_price": 6006.0,
     "min_price": 5160,
     "max_price": 7330,
     "market_count": 5,
@@ -4715,10 +4876,10 @@
     "grade": "중품",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 16600.0,
-    "min_price": 14600,
+    "avg_price": 18600.0,
+    "min_price": 18600,
     "max_price": 18600,
-    "market_count": 2,
+    "market_count": 1,
     "prev_avg_price": 16600.0
    },
    {
@@ -4728,8 +4889,8 @@
     "grade": "중품",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 14620.0,
-    "min_price": 13000,
+    "avg_price": 14640.0,
+    "min_price": 13100,
     "max_price": 15900,
     "market_count": 5,
     "prev_avg_price": 14620.0
@@ -4758,7 +4919,7 @@
     "min_price": 12600,
     "max_price": 16200,
     "market_count": 5,
-    "prev_avg_price": 14360.0,
+    "prev_avg_price": 14460.0,
     "kg_price": 7230.0
    },
    {
@@ -4768,12 +4929,12 @@
     "grade": "중멸",
     "unit": "kg",
     "unit_sz": "2",
-    "avg_price": 17380.0,
+    "avg_price": 17120.0,
     "min_price": 13600,
-    "max_price": 20600,
+    "max_price": 19300,
     "market_count": 5,
-    "prev_avg_price": 17240.0,
-    "kg_price": 8690.0
+    "prev_avg_price": 17380.0,
+    "kg_price": 8560.0
    },
    {
     "item_cd": "638",
@@ -4786,7 +4947,7 @@
     "min_price": 25500,
     "max_price": 34300,
     "market_count": 5,
-    "prev_avg_price": 27700.0,
+    "prev_avg_price": 27900.0,
     "kg_price": 13950.0
    },
    {
@@ -4848,11 +5009,11 @@
     "grade": "상품",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 12920.0,
-    "min_price": 10500,
-    "max_price": 15200,
+    "avg_price": 12880.0,
+    "min_price": 11300,
+    "max_price": 15000,
     "market_count": 5,
-    "prev_avg_price": 13120.0
+    "prev_avg_price": 12920.0
    },
    {
     "item_cd": "653",
@@ -4861,11 +5022,11 @@
     "grade": "중품",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 32720.0,
-    "min_price": 27600,
-    "max_price": 41700,
+    "avg_price": 32380.0,
+    "min_price": 27000,
+    "max_price": 41000,
     "market_count": 5,
-    "prev_avg_price": 32780.0
+    "prev_avg_price": 32720.0
    },
    {
     "item_cd": "654",
@@ -4901,9 +5062,9 @@
     "grade": "상품",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 4614.0,
+    "avg_price": 4648.0,
     "min_price": 3000,
-    "max_price": 5250,
+    "max_price": 5330,
     "market_count": 5,
     "prev_avg_price": 4614.0
    },
@@ -4914,7 +5075,7 @@
     "grade": "상품",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 13440.0,
+    "avg_price": 13540.0,
     "min_price": 12500,
     "max_price": 15000,
     "market_count": 5,
@@ -4929,11 +5090,11 @@
     "grade": "1++등급",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 20227.8,
+    "avg_price": 20067.8,
     "min_price": 18015,
-    "max_price": 22967,
+    "max_price": 21405,
     "market_count": 18,
-    "prev_avg_price": 20218.1
+    "prev_avg_price": 20227.8
    },
    {
     "item_cd": "4301",
@@ -4942,11 +5103,11 @@
     "grade": "1+등급",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 17900.0,
-    "min_price": 16796,
-    "max_price": 19725,
+    "avg_price": 17930.6,
+    "min_price": 16515,
+    "max_price": 20123,
     "market_count": 18,
-    "prev_avg_price": 17975.7
+    "prev_avg_price": 17900.0
    },
    {
     "item_cd": "4301",
@@ -4955,11 +5116,11 @@
     "grade": "1등급",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 15322.3,
-    "min_price": 14005,
-    "max_price": 17684,
+    "avg_price": 15086.3,
+    "min_price": 13634,
+    "max_price": 17260,
     "market_count": 18,
-    "prev_avg_price": 15238.3
+    "prev_avg_price": 15322.3
    },
    {
     "item_cd": "4301",
@@ -4968,11 +5129,11 @@
     "grade": "1++등급",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 16488.5,
-    "min_price": 14732,
-    "max_price": 19875,
+    "avg_price": 16653.3,
+    "min_price": 15560,
+    "max_price": 17578,
     "market_count": 18,
-    "prev_avg_price": 16441.2
+    "prev_avg_price": 16488.5
    },
    {
     "item_cd": "4301",
@@ -4981,11 +5142,11 @@
     "grade": "1+등급",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 13926.0,
-    "min_price": 13072,
-    "max_price": 14678,
+    "avg_price": 14078.9,
+    "min_price": 13011,
+    "max_price": 14799,
     "market_count": 18,
-    "prev_avg_price": 13944.4
+    "prev_avg_price": 13926.0
    },
    {
     "item_cd": "4301",
@@ -4994,11 +5155,11 @@
     "grade": "1등급",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 10402.6,
-    "min_price": 9549,
-    "max_price": 11572,
+    "avg_price": 10301.9,
+    "min_price": 9416,
+    "max_price": 11859,
     "market_count": 18,
-    "prev_avg_price": 10371.4
+    "prev_avg_price": 10402.6
    },
    {
     "item_cd": "4301",
@@ -5007,11 +5168,11 @@
     "grade": "1++등급",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 6501.4,
-    "min_price": 5862,
-    "max_price": 7175,
+    "avg_price": 6472.5,
+    "min_price": 5809,
+    "max_price": 6990,
     "market_count": 18,
-    "prev_avg_price": 6504.8
+    "prev_avg_price": 6501.4
    },
    {
     "item_cd": "4301",
@@ -5020,11 +5181,11 @@
     "grade": "1+등급",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 5692.0,
-    "min_price": 5254,
+    "avg_price": 5684.2,
+    "min_price": 5325,
     "max_price": 6011,
     "market_count": 18,
-    "prev_avg_price": 5675.1
+    "prev_avg_price": 5692.0
    },
    {
     "item_cd": "4301",
@@ -5033,11 +5194,11 @@
     "grade": "1등급",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 5313.4,
+    "avg_price": 5302.3,
     "min_price": 4507,
-    "max_price": 5803,
+    "max_price": 5898,
     "market_count": 18,
-    "prev_avg_price": 5308.9
+    "prev_avg_price": 5313.4
    },
    {
     "item_cd": "4301",
@@ -5046,11 +5207,11 @@
     "grade": "1++등급",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 8212.7,
-    "min_price": 7295,
+    "avg_price": 8198.4,
+    "min_price": 7237,
     "max_price": 9466,
     "market_count": 18,
-    "prev_avg_price": 8244.8
+    "prev_avg_price": 8212.7
    },
    {
     "item_cd": "4301",
@@ -5059,11 +5220,11 @@
     "grade": "1+등급",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 7366.3,
-    "min_price": 6838,
-    "max_price": 8009,
+    "avg_price": 7326.2,
+    "min_price": 6852,
+    "max_price": 7899,
     "market_count": 18,
-    "prev_avg_price": 7364.7
+    "prev_avg_price": 7366.3
    },
    {
     "item_cd": "4301",
@@ -5072,11 +5233,11 @@
     "grade": "1등급",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 7073.1,
-    "min_price": 6457,
+    "avg_price": 7043.8,
+    "min_price": 6519,
     "max_price": 7639,
     "market_count": 18,
-    "prev_avg_price": 7076.0
+    "prev_avg_price": 7073.1
    },
    {
     "item_cd": "4301",
@@ -5124,11 +5285,11 @@
     "grade": "앞다리",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 1603.2,
-    "min_price": 1531,
-    "max_price": 1658,
+    "avg_price": 1608.3,
+    "min_price": 1535,
+    "max_price": 1679,
     "market_count": 18,
-    "prev_avg_price": 1605.2
+    "prev_avg_price": 1603.2
    },
    {
     "item_cd": "4304",
@@ -5137,11 +5298,11 @@
     "grade": "삼겹살",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 2778.5,
-    "min_price": 2579,
-    "max_price": 2917,
+    "avg_price": 2771.9,
+    "min_price": 2572,
+    "max_price": 2913,
     "market_count": 18,
-    "prev_avg_price": 2775.7
+    "prev_avg_price": 2778.5
    },
    {
     "item_cd": "4304",
@@ -5150,11 +5311,11 @@
     "grade": "갈비",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 1569.8,
-    "min_price": 1475,
+    "avg_price": 1567.3,
+    "min_price": 1468,
     "max_price": 1734,
     "market_count": 18,
-    "prev_avg_price": 1570.4
+    "prev_avg_price": 1569.8
    },
    {
     "item_cd": "4304",
@@ -5163,11 +5324,11 @@
     "grade": "목심",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 2600.7,
-    "min_price": 2427,
-    "max_price": 2810,
+    "avg_price": 2602.8,
+    "min_price": 2447,
+    "max_price": 2715,
     "market_count": 18,
-    "prev_avg_price": 2598.1
+    "prev_avg_price": 2600.7
    },
    {
     "item_cd": "4401",
@@ -5176,11 +5337,11 @@
     "grade": "미국산",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 4833.1,
+    "avg_price": 4832.7,
     "min_price": 4521,
     "max_price": 5135,
     "market_count": 18,
-    "prev_avg_price": 4831.3
+    "prev_avg_price": 4833.1
    },
    {
     "item_cd": "4401",
@@ -5193,7 +5354,7 @@
     "min_price": 4350,
     "max_price": 5040,
     "market_count": 18,
-    "prev_avg_price": 4754.1
+    "prev_avg_price": 4752.8
    },
    {
     "item_cd": "4401",
@@ -5228,11 +5389,11 @@
     "grade": "삼겹살",
     "unit": "g",
     "unit_sz": "100",
-    "avg_price": 1516.9,
-    "min_price": 1330,
+    "avg_price": 1527.2,
+    "min_price": 1333,
     "max_price": 1688,
     "market_count": 18,
-    "prev_avg_price": 1521.1
+    "prev_avg_price": 1516.9
    },
    {
     "item_cd": "9901",
@@ -5246,6 +5407,19 @@
     "max_price": 938,
     "market_count": 3,
     "prev_avg_price": 913.3
+   },
+   {
+    "item_cd": "9901",
+    "name": "닭",
+    "variety": "육계9호",
+    "grade": "육계9호",
+    "unit": "kg",
+    "unit_sz": "1",
+    "avg_price": 556.0,
+    "min_price": 556,
+    "max_price": 556,
+    "market_count": 2,
+    "prev_avg_price": null
    },
    {
     "item_cd": "9901",
@@ -5267,10 +5441,10 @@
     "grade": "육계11호",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 479.5,
+    "avg_price": 469.7,
     "min_price": 382,
     "max_price": 591,
-    "market_count": 12,
+    "market_count": 11,
     "prev_avg_price": 479.5
    },
    {
@@ -5293,7 +5467,7 @@
     "grade": "육계(kg)",
     "unit": "kg",
     "unit_sz": "1",
-    "avg_price": 4986.8,
+    "avg_price": 4972.8,
     "min_price": 3872,
     "max_price": 6583,
     "market_count": 18,
@@ -5310,7 +5484,7 @@
     "min_price": 3470,
     "max_price": 4350,
     "market_count": 18,
-    "prev_avg_price": 4045.4
+    "prev_avg_price": 4031.8
    },
    {
     "item_cd": "9903",
@@ -5332,7 +5506,7 @@
     "grade": "일반란",
     "unit": "구",
     "unit_sz": "30",
-    "avg_price": 7115.2,
+    "avg_price": 7041.0,
     "min_price": 5641,
     "max_price": 7869,
     "market_count": 18,
@@ -5358,11 +5532,11 @@
     "grade": "흰우유",
     "unit": "L",
     "unit_sz": "1",
-    "avg_price": 2922.2,
+    "avg_price": 2921.4,
     "min_price": 2868,
     "max_price": 3034,
     "market_count": 18,
-    "prev_avg_price": 2922.8
+    "prev_avg_price": 2922.2
    }
   ]
  }
